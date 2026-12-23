@@ -320,7 +320,7 @@ def _summarise(db: Session, campaigns: Sequence[Campaign]) -> list[CampaignSumma
     ]
 
 
-def _get_campaign(db: Session, organisation_id: int, campaign_id: int) -> Campaign:
+def find_campaign(db: Session, organisation_id: int, campaign_id: int) -> Campaign:
     campaign = db.scalar(
         select(Campaign).where(
             Campaign.id == campaign_id, Campaign.organisation_id == organisation_id
@@ -334,7 +334,7 @@ def _get_campaign(db: Session, organisation_id: int, campaign_id: int) -> Campai
 def get_campaign(
     db: Session, *, organisation_id: int, campaign_id: int, page: int
 ) -> CampaignDetails:
-    campaign = _get_campaign(db, organisation_id, campaign_id)
+    campaign = find_campaign(db, organisation_id, campaign_id)
     [summary] = _summarise(db, [campaign])
     position = find_page(page, summary.total)
     # What will be removed matters most, then what is kept, then what is still open.
@@ -380,7 +380,7 @@ def get_campaign(
 def close_campaign(db: Session, *, organisation_id: int, actor_id: int, campaign_id: int) -> None:
     # Locked first, so that no decision can change while the campaign closes.
     audit.lock_organisation(db, organisation_id)
-    campaign = _get_campaign(db, organisation_id, campaign_id)
+    campaign = find_campaign(db, organisation_id, campaign_id)
     if not campaign.is_open:
         raise Conflict("This campaign is already closed.")
     [summary] = _summarise(db, [campaign])

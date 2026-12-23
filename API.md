@@ -23,7 +23,7 @@ All routes need a session except `/login`, `/sso/*`, `/invite/{token}`, `/health
 | GET, POST `/campaigns/new` | Launch; `snapshot` chooses the snapshot, the newest one by default | Admin |
 | GET `/campaigns/{id}` | Progress and results | Admin, auditor |
 | POST `/campaigns/{id}/close` | Close | Admin |
-| GET `/campaigns/{id}/revocations.csv` | Revoke list | Admin, auditor |
+| GET `/campaigns/{id}/revocations.csv` | Revoke list, closed campaigns only | Admin, auditor |
 | GET `/campaigns/{id}/evidence.zip` | Evidence pack, closed campaigns only | Admin, auditor |
 | GET `/reviews` | My queue | Admin, reviewer |
 | GET `/reviews/{id}` | One item | Assigned user or delegate |
@@ -75,7 +75,18 @@ Every problem is listed with its file, row and column, up to the first 200, alon
 Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavailable"}` with status 503.
 
 ### Evidence pack
-`decisions.csv`, `findings.csv`, `revocations.csv`, `removals.csv`, `audit_events.jsonl`, `manifest.json` (file hashes and the final audit hash).
+| File | Contents |
+|---|---|
+| decisions.csv | Every decision in the campaign. `final` is false for those that were changed later |
+| findings.csv | What the checks found in the campaign's applications |
+| revocations.csv | The access to remove, the same as the separate revoke list |
+| removals.csv | Results of automatic removal, from phase 13 on |
+| audit_events.jsonl | The organisation's whole audit log, because the hash chain can only be checked from its start. The last event is this export |
+| manifest.json | SHA-256 hash of each file, the final audit hash, and whether the log was intact |
+
+To check a pack, unzip it, run `sha256sum *` and compare the results with `manifest.json`. Keep a copy of the manifest somewhere else, because someone who changes a file could also change the manifest beside it.
+
+CSV files are UTF-8 with a byte order mark, and times are UTC. A cell that a spreadsheet could run as a formula starts with an apostrophe.
 
 ## 5. Errors
 
@@ -84,7 +95,7 @@ Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavail
 | 400 | Missing or wrong CSRF token |
 | 403 | Role not allowed |
 | 404 | Not found, or an item assigned to someone else |
-| 409 | Campaign already closed, or closing with undecided items; removal batch changed |
+| 409 | Campaign already closed, or closing with undecided items; downloads from an open campaign; removal batch changed |
 | 413 | File too large, or a form above 64 KB |
 | 422 | Invalid input or a wrong email or password; the form is shown again with messages |
 | 429 | Too many attempts |

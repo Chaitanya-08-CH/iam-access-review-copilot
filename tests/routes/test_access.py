@@ -40,6 +40,8 @@ EXPECTED: dict[tuple[str, str], frozenset[Role] | None] = {
     ("POST", "/campaigns/new"): ADMIN,
     ("GET", "/campaigns/{campaign_id}"): ADMIN_AND_AUDITOR,
     ("POST", "/campaigns/{campaign_id}/close"): ADMIN,
+    ("GET", "/campaigns/{campaign_id}/revocations.csv"): ADMIN_AND_AUDITOR,
+    ("GET", "/campaigns/{campaign_id}/evidence.zip"): ADMIN_AND_AUDITOR,
     ("GET", "/reviews"): ADMIN_AND_REVIEWER,
     ("GET", "/reviews/{item_id}"): ADMIN_AND_REVIEWER,
     ("POST", "/reviews/{item_id}/decision"): ADMIN_AND_REVIEWER,
@@ -106,7 +108,7 @@ def test_each_role_can_open_only_its_routes(
             data["snapshot"] = str(snapshot_id)
         response = client.request(method, address, data=data)
         if role in roles:
-            # 409: the campaign has undecided items, so an allowed admin still can't close it.
+            # 409: the campaign has undecided items, so it can't be closed or exported yet.
             assert response.status_code in (200, 303, 409, 422), (method, path)
         else:
             assert response.status_code == 403, (method, path)

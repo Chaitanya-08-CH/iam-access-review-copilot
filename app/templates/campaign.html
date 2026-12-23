@@ -16,6 +16,12 @@
   <dt>Launched</dt><dd>{{ campaign.created_at.strftime("%Y-%m-%d %H:%M") }} UTC by {{ details.launched_by }}</dd>
   {% if campaign.closed_at %}<dt>Closed</dt><dd>{{ campaign.closed_at.strftime("%Y-%m-%d %H:%M") }} UTC by {{ details.closed_by }}</dd>{% endif %}
 </dl>
+{% if not campaign.is_open %}
+<p class="actions">
+  <a class="button button-primary" href="/campaigns/{{ campaign.id }}/evidence.zip" download>Download the evidence pack</a>
+  <a class="button" href="/campaigns/{{ campaign.id }}/revocations.csv" download>Download the revoke list</a>
+</p>
+{% endif %}
 <h2>Reviewers</h2>
 <table class="table">
   <thead><tr><th scope="col">Reviewer</th><th scope="col">Left to decide</th><th scope="col">Decided</th></tr></thead>

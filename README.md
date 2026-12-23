@@ -2,7 +2,7 @@
 
 Finds stale and excessive access, then helps managers decide what to remove. A person makes every decision.
 
-**Status: early development.** Phases 1 to 5 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log, CSV import, six checks for risky access, and review campaigns from launch to closing. Exporting the evidence is not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+**Status: early development.** Phases 1 to 6 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log, CSV import, six checks for risky access, review campaigns from launch to closing, and an evidence pack that shows if a file was changed. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Try it
 

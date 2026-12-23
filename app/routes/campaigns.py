@@ -10,6 +10,7 @@ from app.models import Scope
 from app.routes.ids import MAX_ID, parse_id
 from app.security.access import AdminOnly, AdminOrAuditor, SignedIn
 from app.services import campaigns as service
+from app.services import evidence
 from app.services.paging import parse_page
 from app.templating import templates
 
@@ -118,3 +119,30 @@ def close_campaign(signed_in: AdminOnly, campaign_id: CampaignId) -> Response:
         campaign_id=campaign_id,
     )
     return RedirectResponse(f"/campaigns/{campaign_id}", status_code=303)
+
+
+@router.get("/campaigns/{campaign_id}/revocations.csv")
+def download_revocations(signed_in: AdminOrAuditor, campaign_id: CampaignId) -> Response:
+    content = evidence.export_revocations(
+        signed_in.db,
+        organisation_id=signed_in.viewer.organisation_id,
+        actor_id=signed_in.viewer.user_id,
+        campaign_id=campaign_id,
+    )
+    return _download(content, "text/csv", f"revocations-campaign-{campaign_id}.csv")
+
+
+@router.get("/campaigns/{campaign_id}/evidence.zip")
+def download_evidence(signed_in: AdminOrAuditor, campaign_id: CampaignId) -> Response:
+    content = evidence.export_pack(
+        signed_in.db,
+        organisation_id=signed_in.viewer.organisation_id,
+        actor_id=signed_in.viewer.user_id,
+        campaign_id=campaign_id,
+    )
+    return _download(content, "application/zip", f"evidence-campaign-{campaign_id}.zip")
+
+
+def _download(content: bytes, media_type: str, filename: str) -> Response:
+    disposition = f'attachment; filename="{filename}"'
+    return Response(content, media_type=media_type, headers={"Content-Disposition": disposition})

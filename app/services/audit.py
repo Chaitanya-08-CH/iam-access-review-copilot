@@ -27,6 +27,7 @@ class Action(StrEnum):
     CAMPAIGN_LAUNCHED = "campaign_launched"
     CAMPAIGN_CLOSED = "campaign_closed"
     DECISION_SAVED = "decision_saved"
+    EVIDENCE_EXPORTED = "evidence_exported"
     USER_CREATED = "user_created"
     USER_CHANGED = "user_changed"
 
@@ -69,8 +70,9 @@ def lock_organisation(db: Session, organisation_id: int) -> None:
     )
 
 
-def calculate_hash(event: AuditEvent) -> str:
-    content = {
+def hashed_content(event: AuditEvent) -> dict[str, object]:
+    """Everything the hash of an event covers."""
+    return {
         "organisation_id": event.organisation_id,
         "sequence": event.sequence,
         "occurred_at": event.occurred_at.astimezone(UTC).isoformat(timespec="microseconds"),
@@ -81,7 +83,10 @@ def calculate_hash(event: AuditEvent) -> str:
         "details": event.details,
         "previous_hash": event.previous_hash,
     }
-    encoded = json.dumps(content, sort_keys=True, separators=(",", ":")).encode()
+
+
+def calculate_hash(event: AuditEvent) -> str:
+    encoded = json.dumps(hashed_content(event), sort_keys=True, separators=(",", ":")).encode()
     return hashlib.sha256(encoded).hexdigest()
 
 
