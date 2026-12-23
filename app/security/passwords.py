@@ -15,6 +15,12 @@ _slots = BoundedSemaphore(4)
 _unknown_user_hash = _hasher.hash(secrets.token_hex(32))
 
 
+def password_length_problem(password: str) -> str | None:
+    if MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH:
+        return None
+    return f"Use {MIN_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters for the password."
+
+
 def hash_password(password: str) -> str:
     with _slots:
         return _hasher.hash(password)

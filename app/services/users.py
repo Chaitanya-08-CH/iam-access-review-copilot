@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app.errors import Conflict, Invalid, NotFound
 from app.models import Role, User
 from app.models.audit import Details
-from app.security.passwords import MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, hash_password
+from app.security.passwords import hash_password, password_length_problem
 from app.services import audit, sessions
 from app.services.audit import Action
 
@@ -48,10 +48,9 @@ def build_user(
         fields["display_name"] = f"Enter a name of up to {MAX_NAME_LENGTH} characters."
     if not clean_role:
         fields["role"] = "Choose a role."
-    if not MIN_PASSWORD_LENGTH <= len(password) <= MAX_PASSWORD_LENGTH:
-        fields["password"] = (
-            f"Use {MIN_PASSWORD_LENGTH} to {MAX_PASSWORD_LENGTH} characters for the password."
-        )
+    length_problem = password_length_problem(password)
+    if length_problem:
+        fields["password"] = length_problem
     if fields or not clean_email or not clean_role:
         raise Invalid(fields=fields)
     return User(

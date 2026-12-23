@@ -13,7 +13,7 @@ Each phase ends with a working, tested application. Phases 1 to 8 make release 1
 
 ## Phase 2: Organisations, sign-in, roles and audit log
 - **Goal:** every later feature is protected and recorded.
-- **Tasks:** 2.0 organisations, row-level security and the cross-organisation test helper. 2.1 users and sessions. 2.2 sign-in, sign-out, expiry, rate limit. 2.3 role declarations and CSRF. 2.4 hash-chained audit log. 2.5 user management.
+- **Tasks:** 2.0 organisations, row-level security and the cross-organisation test helper. 2.1 users and sessions. 2.2 sign-in, sign-out, expiry, rate limit. 2.3 role declarations and CSRF. 2.4 hash-chained audit log. 2.5 user management. 2.6 changing your own password.
 - **Modules:** `security/`, `services/audit.py`, `routes/auth.py`, `routes/users.py`
 - **Needs:** phase 1
 - **Database/API:** organisations, users, sessions, audit_events; `/login`, `/logout`, `/users`, `/audit`

@@ -16,6 +16,7 @@
     <div class="who">
       <span>{{ viewer.organisation_name }}</span>
       <span>{{ viewer.display_name }}</span>
+      <a href="/password">Change password</a>
       <form method="post" action="/logout">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <button class="button">Sign out</button>

@@ -14,6 +14,7 @@ All routes need a session except `/login`, `/sso/*`, `/invite/{token}`, `/health
 |---|---|---|
 | GET, POST `/login` | Sign in | Public |
 | POST `/logout` | End the session | All |
+| GET, POST `/password` | Change your own password; ends your other sessions | All |
 | GET `/` | Redirect to the role's first page | All |
 | GET `/snapshots` | List | Admin, auditor |
 | GET, POST `/snapshots/new` | Import three files, or start a sync | Admin |
@@ -92,6 +93,7 @@ Lists show 50 rows. Parameters: `page`, plus `severity` and `rule` on findings, 
 ## 7. Rate limits
 
 - Sign-in: 5 failures per email and 20 per address in 15 minutes.
+- Changing a password: 5 wrong current passwords per user in 15 minutes.
 - AI drafts: 10 per user per minute. AI scoring: one running job per campaign.
 - Company sign-in and invitations: 20 per address in 15 minutes.
 - Connector tests: 5 per minute per organisation.

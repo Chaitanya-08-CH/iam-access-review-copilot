@@ -73,7 +73,7 @@ One session per request. Services commit once per action, with the audit event i
 - Email and password sign-in. Server-side sessions with a random token in a `Secure`, `HttpOnly`, `SameSite=Lax` cookie. Only the token's hash is stored. `Secure` can be turned off for local HTTP only.
 - Sessions end after 30 minutes idle or 8 hours in total.
 - Every route declares its allowed roles in `security/access.py`. The app refuses to start if one doesn't.
-- An admin sets a new user's first password. There is no screen yet for changing a password.
+- An admin sets a new user's first password. People change it themselves afterwards, which ends all their other sessions.
 - Services check that a review item belongs to the reviewer or their current delegate. Any other item returns 404.
 - Company sign-in uses OpenID Connect with the authorization code flow, PKCE, state and nonce. Users are matched by issuer and subject, never by email, because some providers don't verify email addresses.
 - When company sign-in is required, password sign-in is refused for everyone except the emergency admin.

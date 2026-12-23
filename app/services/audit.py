@@ -22,6 +22,7 @@ class Action(StrEnum):
     SIGNED_IN = "signed_in"
     SIGN_IN_FAILED = "sign_in_failed"
     SIGNED_OUT = "signed_out"
+    PASSWORD_CHANGED = "password_changed"  # noqa: S105  # an event name
     USER_CREATED = "user_created"
     USER_CHANGED = "user_changed"
 

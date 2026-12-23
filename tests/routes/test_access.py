@@ -20,6 +20,8 @@ EXPECTED: dict[tuple[str, str], frozenset[Role] | None] = {
     ("POST", "/login"): None,
     ("POST", "/logout"): ALL,
     ("GET", "/"): ALL,
+    ("GET", "/password"): ALL,
+    ("POST", "/password"): ALL,
     ("GET", "/users"): ADMIN,
     ("POST", "/users"): ADMIN,
     ("POST", "/users/{user_id}"): ADMIN,
@@ -78,7 +80,7 @@ def test_signed_out_visitors_go_to_sign_in(client: TestClient, route: tuple[str,
     assert response.headers["location"] == "/login"
 
 
-@pytest.mark.parametrize("path", ["/login", "/logout", "/users", "/users/1"])
+@pytest.mark.parametrize("path", ["/login", "/logout", "/password", "/users", "/users/1"])
 @pytest.mark.parametrize("token", [None, "", "0" * 64, "é"])
 def test_forms_need_a_valid_token(
     alpha: DemoOrganisation, signed_in_as: SignInAs, path: str, token: str | None

@@ -77,6 +77,7 @@ The tool reads access from CSV files or directly from Okta, Microsoft Entra ID a
 
 ### Evidence
 - FR12: Record sign-ins, imports, syncs, launches, decisions, delegations, closures, removals, setting changes and exports in an append-only, hash-chained audit log, one chain per organisation.
+- FR12a: Users can change their own password after entering the current one. This ends their other sessions.
 - FR13: Export a ZIP with decisions, findings, the revoke list, removal results, the audit events and a manifest of SHA-256 hashes.
 
 ### Live connectors

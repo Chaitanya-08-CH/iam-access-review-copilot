@@ -45,7 +45,7 @@ There is a light theme only. Text must reach 4.5:1 contrast on both `paper` and 
 
 ## 5. Navigation
 
-A left sidebar lists only the areas the role can open. The top bar shows the page title, the organisation, the signed-in user and Sign out. Detail pages have a breadcrumb.
+A left sidebar lists only the areas the role can open. The top bar shows the page title, the organisation, the signed-in user, Change password and Sign out. Detail pages have a breadcrumb.
 
 ## 6. Components
 
