@@ -1,20 +1,16 @@
 """Sends each role to its first page."""
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter
 from fastapi.responses import RedirectResponse, Response
 
 from app.models import Role
 from app.security.access import Everyone
-from app.templating import templates
 
 router = APIRouter()
 
-FIRST_PAGE = {Role.ADMIN: "/snapshots", Role.AUDITOR: "/audit"}
+FIRST_PAGE = {Role.ADMIN: "/snapshots", Role.REVIEWER: "/reviews", Role.AUDITOR: "/audit"}
 
 
 @router.get("/")
-def home(request: Request, signed_in: Everyone) -> Response:
-    first_page = FIRST_PAGE.get(signed_in.viewer.role)
-    if first_page:
-        return RedirectResponse(first_page, status_code=303)
-    return templates.TemplateResponse(request, "home.html")
+def home(signed_in: Everyone) -> Response:
+    return RedirectResponse(FIRST_PAGE[signed_in.viewer.role], status_code=303)

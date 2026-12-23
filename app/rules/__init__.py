@@ -3,12 +3,26 @@
 import csv
 from pathlib import Path
 
-from app.rules import dormant_access, leaver_active, orphan_account, priv_no_mfa, sod_conflict
+from app.rules import (
+    dormant_access,
+    leaver_active,
+    orphan_account,
+    priv_no_mfa,
+    revoked_still_present,
+    sod_conflict,
+)
 from app.rules.base import Conflict, Facts, Rule, RuleName
 
 RULES: dict[RuleName, Rule] = {
     module.RULE.name: module.RULE
-    for module in (leaver_active, priv_no_mfa, sod_conflict, orphan_account, dormant_access)
+    for module in (
+        leaver_active,
+        priv_no_mfa,
+        sod_conflict,
+        orphan_account,
+        revoked_still_present,
+        dormant_access,
+    )
 }
 
 CONFLICT_RULES_FILE = Path(__file__).parent / "conflict_rules.csv"

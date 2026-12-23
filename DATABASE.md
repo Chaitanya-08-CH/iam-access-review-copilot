@@ -6,7 +6,7 @@ PostgreSQL 17. IDs are `bigint` identity columns. Times are `timestamptz` in UTC
 
 **Every table except `organisations` and `jobs` has `organisation_id`** (FK organisations, required), even where it is not repeated below. Foreign keys between these tables include it, so a row can never point into another organisation. "Unique" means unique within the organisation unless stated.
 
-Columns and tables marked for release 2.0 below are added by the phase that uses them: `removal_batch_limit`, `sso_required`, `sso_subject`, `is_emergency_admin`, `connector_id` and `external_id`. Until company sign-in exists, `password_hash` is required.
+Columns and tables marked for release 2.0 below are added by the phase that uses them: `removal_batch_limit`, `sso_required`, `sso_subject`, `is_emergency_admin`, `connector_id`, `external_id` and `delegation_id`. Until company sign-in exists, `password_hash` is required.
 
 ## 2. ER diagram
 
@@ -289,7 +289,8 @@ Only one active delegation per reviewer and campaign.
 - No decisions after a campaign closes.
 - A removal needs a closed campaign and a current revoke decision.
 - A delegate must be active, in the same organisation, and not the subject of the item.
-- REVOKED_STILL_PRESENT matches earlier revokes by application, username and entitlement.
+- REVOKED_STILL_PRESENT matches earlier revokes by application, username and entitlement. The latest closed campaign counts, so access that a later campaign kept is not flagged. Only the day of an export is known, so a campaign that closed on that day counts as earlier.
+- A campaign covers grants. An account without any grants can have findings, but it has nothing to review.
 
 ## 6. Ownership and authorization
 

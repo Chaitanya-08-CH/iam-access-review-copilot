@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "components.html" import pages, progress, words %}
+{% block title %}Campaigns{% endblock %}
+{% block content %}
+{% if viewer.role.value == "admin" %}<p><a class="button button-primary" href="/campaigns/new">Launch a campaign</a></p>{% endif %}
+{% if page.campaigns %}
+<table class="table">
+  <thead><tr><th scope="col">Name</th><th scope="col">Snapshot</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col">Progress</th></tr></thead>
+  <tbody>
+    {% for summary in page.campaigns %}
+    <tr>
+      <td data-label="Name"><a href="/campaigns/{{ summary.campaign.id }}">{{ summary.campaign.name }}</a></td>
+      <td data-label="Snapshot">{{ summary.snapshot_name }}</td>
+      <td data-label="Status">{{ words(summary.campaign.status) }}</td>
+      <td data-label="Due">{{ summary.campaign.due_on }}</td>
+      <td data-label="Progress">{{ progress(summary.decided, summary.total) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{{ pages(page.position, "/campaigns?") }}
+{% else %}
+<p>A campaign asks managers to confirm that people still need their access. There are none yet.</p>
+{% endif %}
+{% endblock %}

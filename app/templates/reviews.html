@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "components.html" import notice, pages, severity, words %}
+{% block title %}My reviews{% endblock %}
+{% block content %}
+{% if just_saved %}{{ notice("Decision saved.", "success") }}{% endif %}
+<nav class="tabs" aria-label="Reviews">
+  <a href="/reviews"{% if not show_decided %} aria-current="page"{% endif %}>Waiting ({{ queue.waiting }})</a>
+  <a href="/reviews?status=decided"{% if show_decided %} aria-current="page"{% endif %}>Decided ({{ queue.decided }})</a>
+</nav>
+{% if queue.items %}
+<table class="table">
+  <thead><tr><th scope="col">Person</th><th scope="col">Access</th><th scope="col">Severity</th><th scope="col">Campaign</th>{% if show_decided %}<th scope="col">Decision</th>{% else %}<th scope="col">Due</th>{% endif %}</tr></thead>
+  <tbody>
+    {% for listed in queue.items %}
+    <tr>
+      <td data-label="Person">{{ listed.person or "Nobody" }}</td>
+      <td data-label="Access"><div><a href="/reviews/{{ listed.item.id }}">{{ listed.account.application }}: {{ listed.grant.entitlement }}</a><br><code>{{ listed.account.username }}</code></div></td>
+      <td data-label="Severity">{% if listed.severity %}{{ severity(listed.severity.value) }}{% else %}Not flagged{% endif %}</td>
+      <td data-label="Campaign">{{ listed.campaign.name }}</td>
+      {% if show_decided %}<td data-label="Decision">{{ words(listed.decision.outcome) }}{% if not listed.campaign.is_open %}, final{% endif %}</td>{% else %}<td data-label="Due">{{ listed.campaign.due_on }}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{{ pages(queue.position, "/reviews?" ~ ("status=decided&" if show_decided else "")) }}
+{% elif show_decided %}
+<p>You haven't decided anything yet.</p>
+{% else %}
+<p>Nothing waiting for you.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, error_summary, field_error, text_field %}
+{% block title %}Launch a campaign{% endblock %}
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/campaigns">Campaigns</a></nav>{% endblock %}
+{% block content %}
+{% if not choices.snapshot %}
+<p>A campaign reviews the access in a snapshot. <a href="/snapshots/new">Import a snapshot</a> first.</p>
+{% else %}
+{{ error_summary(errors) }}
+<form class="filter" method="get" action="/campaigns/new">
+  <label for="snapshot">Snapshot</label>
+  <select id="snapshot" name="snapshot">
+    {% for snapshot in choices.snapshots %}<option value="{{ snapshot.id }}"{% if snapshot.id == choices.snapshot.id %} selected{% endif %}>{{ snapshot.name }}, {{ snapshot.taken_on }}</option>{% endfor %}
+  </select>
+  <button class="button">Use this snapshot</button>
+</form>
+<form class="form" method="post" action="/campaigns/new" data-busy-text="Launching">
+  {{ csrf(csrf_token) }}
+  <input type="hidden" name="snapshot" value="{{ choices.snapshot.id }}">
+  <p>This campaign reviews <strong>{{ choices.snapshot.name }}</strong>.</p>
+  {{ text_field("name", "Name", errors, typed.name, help="For example: Q4 2026 access review") }}
+  <fieldset class="field" id="applications" tabindex="-1"{% if errors.applications %} aria-describedby="applications-error"{% endif %}>
+    <legend>Applications</legend>
+    {% for application in choices.applications %}
+    <label class="choice"><input type="checkbox" name="applications" value="{{ application }}"{% if application in typed.applications %} checked{% endif %}> {{ application }}</label>
+    {% endfor %}
+    {{ field_error("applications", errors) }}
+  </fieldset>
+  <fieldset class="field" id="scope" tabindex="-1"{% if errors.scope %} aria-describedby="scope-error"{% endif %}>
+    <legend>What to review</legend>
+    <label class="choice"><input type="radio" name="scope" value="flagged_and_privileged"{% if typed.scope == "flagged_and_privileged" %} checked{% endif %}> Flagged and privileged access only</label>
+    <label class="choice"><input type="radio" name="scope" value="all"{% if typed.scope == "all" %} checked{% endif %}> All access</label>
+    {{ field_error("scope", errors) }}
+  </fieldset>
+  {{ text_field("due_on", "Due date", errors, typed.due_on, "date") }}
+  <div class="field">
+    <label for="fallback_reviewer">Fallback reviewer</label>
+    <p class="help" id="fallback_reviewer-help">Managers review their own team. This person reviews the rest, such as accounts without an owner.</p>
+    <select id="fallback_reviewer" name="fallback_reviewer" required aria-describedby="fallback_reviewer-help{% if errors.fallback_reviewer %} fallback_reviewer-error{% endif %}"{% if errors.fallback_reviewer %} aria-invalid="true"{% endif %}>
+      <option value="">Choose a person</option>
+      {% for user in choices.reviewers %}<option value="{{ user.id }}"{% if user.id == typed.fallback_reviewer_id %} selected{% endif %}>{{ user.display_name }}, {{ user.email }}</option>{% endfor %}
+    </select>
+    {{ field_error("fallback_reviewer", errors) }}
+  </div>
+  <button class="button button-primary">Launch</button>
+</form>
+{% endif %}
+{% endblock %}

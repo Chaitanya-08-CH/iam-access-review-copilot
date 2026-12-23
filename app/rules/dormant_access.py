@@ -40,5 +40,7 @@ RULE = Rule(
         "days_unused": "Days unused",
         "limit_days": "Limit in days",
     },
+    suggests_revoke=True,
+    draft="This account has not been used for {days_unused} days.",
     find=find,
 )

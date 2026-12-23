@@ -20,7 +20,7 @@ All routes need a session except `/login`, `/sso/*`, `/invite/{token}`, `/health
 | GET, POST `/snapshots/new` | Import three files (release 2.0 adds starting a sync) | Admin |
 | GET `/snapshots/{id}` | Counts, missing data and findings | Admin, auditor |
 | GET `/campaigns` | List | Admin, auditor |
-| GET, POST `/campaigns/new` | Launch | Admin |
+| GET, POST `/campaigns/new` | Launch; `snapshot` chooses the snapshot, the newest one by default | Admin |
 | GET `/campaigns/{id}` | Progress and results | Admin, auditor |
 | POST `/campaigns/{id}/close` | Close | Admin |
 | GET `/campaigns/{id}/revocations.csv` | Revoke list | Admin, auditor |
@@ -69,7 +69,7 @@ Blank `mfa_enabled` and `last_sign_in_on` mean the system gave no data. Write `n
 Every problem is listed with its file, row and column, up to the first 200, along with the total. An `employee_id` in accounts.csv that has no identity marks the account as orphaned; it is not an import error.
 
 ### Decision form
-`outcome` (`keep` or `revoke`), `reason`, `used_ai_draft`, `csrf_token`.
+`outcome` (`keep` or `revoke`), `reason`, `csrf_token`. Phase 7 adds `used_ai_draft`.
 
 ### Draft response
 Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavailable"}` with status 503.

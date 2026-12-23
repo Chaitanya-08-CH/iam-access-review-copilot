@@ -11,6 +11,7 @@
   <dt>Grants</dt><dd>{{ "{:,}".format(summary.grants) }}</dd>
   <dt>Missing data</dt><dd>Accounts with unknown MFA: {{ summary.unknown_mfa }}. Accounts with an unknown last sign-in: {{ summary.unknown_sign_in }}. The checks that need this data will skip them.</dd>
 </dl>
+{% if viewer.role.value == "admin" %}<p><a class="button button-primary" href="/campaigns/new?snapshot={{ summary.snapshot.id }}">Launch a campaign</a></p>{% endif %}
 <h2>Findings</h2>
 {% if rules | sum(attribute=1) == 0 %}
 <p>No findings in this snapshot.</p>

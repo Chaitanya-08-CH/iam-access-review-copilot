@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, error_summary, field_error, notice, severity, words, yes_no %}
+{% set listed = review.listed %}
+{% set account = listed.account %}
+{% block title %}{{ review.listed.account.application }}: {{ review.listed.grant.entitlement }}{% endblock %}
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/reviews">My reviews</a></nav>{% endblock %}
+{% block content %}
+{% if just_saved %}{{ notice("Decision saved. This is the next one.", "success") }}{% endif %}
+{{ error_summary(errors) }}
+<dl class="facts">
+  <dt>Person</dt><dd>{% if review.identity %}{{ review.identity.full_name }}, {{ review.identity.department }}{% if review.identity.status == "terminated" %} (has left){% endif %}{% else %}Nobody. This account matches no person.{% endif %}</dd>
+  <dt>Username</dt><dd><code>{{ account.username }}</code></dd>
+  <dt>Campaign</dt><dd>{{ listed.campaign.name }}, {% if listed.campaign.is_open %}due {{ listed.campaign.due_on }}{% else %}closed{% endif %}</dd>
+</dl>
+<div class="review">
+  <section aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence</h2>
+    {% for rule, evidence in review.findings %}
+    <div class="panel">
+      <h3>{{ severity(rule.severity.value) }} {{ rule.title }}</h3>
+      <p>{{ rule.explanation }}</p>
+      <dl class="evidence">{% for label, value in evidence %}<div><dt>{{ label }}:</dt> <dd>{{ value }}</dd></div>{% endfor %}</dl>
+    </div>
+    {% else %}
+    <p>No check flagged this access.</p>
+    {% endfor %}
+    <h3>About this access</h3>
+    <dl class="facts">
+      <dt>Privileged</dt><dd>{{ yes_no(listed.grant.is_privileged) }}</dd>
+      <dt>Account enabled</dt><dd>{{ yes_no(account.is_enabled) }}</dd>
+      <dt>MFA on</dt><dd>{{ yes_no(account.mfa_enabled) }}</dd>
+      <dt>Last sign-in</dt><dd>{% if not account.last_sign_in_known %}Unknown{% else %}{{ account.last_sign_in_on or "Never" }}{% endif %}</dd>
+      <dt>Account created</dt><dd>{{ account.created_on }}</dd>
+    </dl>
+  </section>
+  <section aria-labelledby="decision-title">
+    <h2 id="decision-title">Decision</h2>
+    {% if listed.campaign.is_open %}
+    {% if listed.item.suggestion %}<p>Suggested by the checks: <strong>{{ listed.item.suggestion }}</strong>. The decision is yours.</p>
+    {% elif listed.is_flagged %}<p>There is no suggestion, because the right answer depends on the situation.</p>{% endif %}
+    <form method="post" action="/reviews/{{ listed.item.id }}/decision">
+      {{ csrf(csrf_token) }}
+      <fieldset class="field" id="outcome" tabindex="-1"{% if errors.outcome %} aria-describedby="outcome-error"{% endif %}>
+        <legend>Is this access still needed?</legend>
+        <label class="choice"><input type="radio" name="outcome" value="keep" required{% if typed.outcome == "keep" %} checked{% endif %}> Keep</label>
+        <label class="choice"><input type="radio" name="outcome" value="revoke" required{% if typed.outcome == "revoke" %} checked{% endif %}> Revoke</label>
+        {{ field_error("outcome", errors) }}
+      </fieldset>
+      <div class="field">
+        <label for="reason">Reason</label>
+        <p class="help" id="reason-help">{{ minimum_length }} to {{ maximum_length }} characters. {% if listed.is_flagged %}Needed, because this access is flagged.{% else %}Needed only if you revoke.{% endif %}</p>
+        <textarea id="reason" name="reason" rows="5" aria-describedby="reason-help{% if errors.reason %} reason-error{% endif %}"{% if errors.reason %} aria-invalid="true"{% endif %}>{{ "\n" ~ typed.reason if typed.reason else "" }}</textarea>
+        <p class="help" data-count-for="reason" hidden></p>
+        {{ field_error("reason", errors) }}
+      </div>
+      {% if listed.item.template_draft %}
+      <div class="panel">
+        <h3>Standard text</h3>
+        <p id="draft">{{ listed.item.template_draft }}</p>
+        <button type="button" class="button" data-copy-from="draft" data-copy-to="reason" hidden>Use this text</button>
+      </div>
+      {% endif %}
+      <button class="button button-primary">Save decision</button>
+    </form>
+    {% else %}
+    <p>This campaign is closed, so the decision is final.</p>
+    {% endif %}
+    {% if review.history %}
+    <h3>History</h3>
+    <ol class="history">
+      {% for decision, name in review.history %}
+      <li><strong>{{ words(decision.outcome) }}</strong> by {{ name }}, {{ decision.decided_at.strftime("%Y-%m-%d %H:%M") }} UTC{% if decision.reason %}<br><span class="reason">{{ decision.reason }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

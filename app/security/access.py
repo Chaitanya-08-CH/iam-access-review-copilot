@@ -57,6 +57,7 @@ class Public:
 Everyone = Annotated[SignedIn, Depends(Access(*Role))]
 AdminOnly = Annotated[SignedIn, Depends(Access(Role.ADMIN))]
 AdminOrAuditor = Annotated[SignedIn, Depends(Access(Role.ADMIN, Role.AUDITOR))]
+AdminOrReviewer = Annotated[SignedIn, Depends(Access(Role.ADMIN, Role.REVIEWER))]
 public = Depends(Public())
 
 

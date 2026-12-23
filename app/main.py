@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.config import Settings, get_settings
 from app.db import build_engine, build_session_factory
 from app.error_pages import register_error_handlers
-from app.routes import audit, auth, health, home, password, snapshots, users
+from app.routes import audit, auth, campaigns, health, home, password, reviews, snapshots, users
 from app.security.access import check_every_route
 from app.security.headers import add_security_headers
 from app.security.rate_limit import RateLimiter
@@ -47,7 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.middleware("http")(add_security_headers)
     register_error_handlers(app)
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
-    for area in (health, auth, home, password, snapshots, users, audit):
+    for area in (health, auth, home, password, snapshots, campaigns, reviews, users, audit):
         app.include_router(area.router)
     check_every_route(app)
     return app

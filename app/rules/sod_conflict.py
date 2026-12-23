@@ -48,5 +48,7 @@ RULE = Rule(
         "Each of the two is listed."
     ),
     labels={"entitlement": "Entitlement", "conflicts_with": "Conflicts with", "reason": "Why"},
+    suggests_revoke=False,
+    draft="This access conflicts with {conflicts_with}. {reason}",
     find=find,
 )

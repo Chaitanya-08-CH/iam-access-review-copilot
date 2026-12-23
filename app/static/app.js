@@ -24,3 +24,26 @@ for (const form of document.querySelectorAll("form[data-busy-text]")) {
     submit.textContent = text;
   });
 }
+
+// Shows how long a text is while someone types it.
+for (const counter of document.querySelectorAll("[data-count-for]")) {
+  const text = document.getElementById(counter.dataset.countFor);
+  const show = () => {
+    counter.textContent = `${text.value.trim().length} characters`;
+  };
+  text.addEventListener("input", show);
+  counter.hidden = false;
+  show();
+}
+
+// Copies a prepared text into a field, after anything that is already there.
+for (const copy of document.querySelectorAll("[data-copy-from]")) {
+  const source = document.getElementById(copy.dataset.copyFrom);
+  const target = document.getElementById(copy.dataset.copyTo);
+  copy.hidden = false;
+  copy.addEventListener("click", () => {
+    target.value = [target.value.trim(), source.textContent].filter(Boolean).join("\n");
+    target.dispatchEvent(new Event("input"));
+    target.focus();
+  });
+}

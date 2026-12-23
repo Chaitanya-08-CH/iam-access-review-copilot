@@ -15,5 +15,7 @@ RULE = Rule(
     severity=Severity.CRITICAL,
     explanation="This person has left, but the account still works.",
     labels={"person_status": "Person's status", "account_enabled": "Account enabled"},
+    suggests_revoke=True,
+    draft="This person has left the company, so they no longer need this access.",
     find=find,
 )

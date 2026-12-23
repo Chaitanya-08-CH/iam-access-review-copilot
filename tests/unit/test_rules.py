@@ -6,7 +6,8 @@ from datetime import date, timedelta
 import pytest
 
 from app.rules import RULES, describe, read_conflict_rules
-from app.rules.base import AccountData, Conflict, GrantData, Match, RuleName, SnapshotData
+from app.rules.advice import suggests_revoke, write_draft
+from app.rules.base import AccountData, Conflict, Facts, GrantData, Match, RuleName, SnapshotData
 
 DAY = date(2026, 12, 1)
 VIEW = GrantData(1, "View", False)
@@ -53,6 +54,13 @@ def test_priv_no_mfa() -> None:
         replace(risky, mfa_enabled=None),
     ):
         assert run(RuleName.PRIV_NO_MFA, harmless) == []
+
+
+def test_revoked_still_present() -> None:
+    back = replace(CLEAN, grants=(VIEW, replace(ADMIN, revoked_on=date(2026, 11, 1))))
+    [match] = run(RuleName.REVOKED_STILL_PRESENT, back)
+    assert (match.account_id, match.grant_id) == (10, ADMIN.id)
+    assert match.facts == {"entitlement": "Admin", "revoked_on": "2026-11-01"}
 
 
 def test_orphan_account() -> None:
@@ -117,7 +125,7 @@ def test_every_fact_has_a_label(rule: RuleName) -> None:
         application="ERP",
         mfa_enabled=False,
         last_sign_in_on=date(2020, 1, 1),
-        grants=(ADMIN, GrantData(3, "Create", False)),
+        grants=(replace(ADMIN, revoked_on=DAY), GrantData(3, "Create", False)),
     )
     accounts = [
         replace(risky, identity_status="terminated"),
@@ -129,6 +137,30 @@ def test_every_fact_has_a_label(rule: RuleName) -> None:
     for match in found:
         assert match.facts.keys() == RULES[rule].labels.keys()
         assert len(describe(RULES[rule], match.facts)) == len(match.facts)
+        draft = write_draft([(RULES[rule], match.facts)])
+        assert draft is not None and "{" not in draft
+
+
+def test_only_clear_cases_suggest_revoking() -> None:
+    assert {name for name, rule in RULES.items() if rule.suggests_revoke} == {
+        RuleName.LEAVER_ACTIVE,
+        RuleName.ORPHAN_ACCOUNT,
+        RuleName.REVOKED_STILL_PRESENT,
+        RuleName.DORMANT_ACCESS,
+    }
+    assert not suggests_revoke([])
+    facts: Facts = {}
+    unclear = (RULES[RuleName.PRIV_NO_MFA], facts)
+    clear = (RULES[RuleName.LEAVER_ACTIVE], facts)
+    assert not suggests_revoke([unclear])
+    assert suggests_revoke([unclear, clear])
+
+
+def test_a_draft_never_gets_longer_than_a_reason_may_be() -> None:
+    long: Facts = {"conflicts_with": "x" * 400, "reason": "Why."}
+    draft = write_draft([(RULES[RuleName.SOD_CONFLICT], long)] * 3)
+    assert draft is not None and len(draft) <= 500
+    assert write_draft([]) is None
 
 
 def test_the_conflict_file_is_readable() -> None:

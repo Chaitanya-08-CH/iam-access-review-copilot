@@ -8,6 +8,12 @@
 
 {% macro words(value) %}{{ value | replace("_", " ") | capitalize }}{% endmacro %}
 
+{% macro yes_no(value) %}{{ "Unknown" if value is none else ("Yes" if value else "No") }}{% endmacro %}
+
+{% macro progress(decided, total) %}
+<label class="progress"><progress max="{{ total }}" value="{{ decided }}"></progress> <span>{{ "{:,}".format(decided) }} of {{ "{:,}".format(total) }} decided</span></label>
+{% endmacro %}
+
 {% macro pages(position, address) %}
 <nav class="pages" aria-label="Pages">
   {% if position.number > 1 %}<a href="{{ address }}page={{ position.number - 1 }}">Newer</a>{% endif %}

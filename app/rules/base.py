@@ -17,6 +17,7 @@ class RuleName(StrEnum):
     PRIV_NO_MFA = "PRIV_NO_MFA"
     SOD_CONFLICT = "SOD_CONFLICT"
     ORPHAN_ACCOUNT = "ORPHAN_ACCOUNT"
+    REVOKED_STILL_PRESENT = "REVOKED_STILL_PRESENT"
     DORMANT_ACCESS = "DORMANT_ACCESS"
 
 
@@ -25,6 +26,7 @@ class GrantData:
     id: int
     entitlement: str
     is_privileged: bool
+    revoked_on: date | None = None  # the day an earlier campaign closed with a revoke
 
 
 @dataclass(frozen=True)
@@ -76,4 +78,6 @@ class Rule:
     severity: Severity
     explanation: str
     labels: Mapping[str, str]  # for each fact, in the order to show them
+    suggests_revoke: bool  # False when the right answer depends on the situation
+    draft: str  # a standard reason, filled in with the facts
     find: Callable[[SnapshotData], Iterator[Match]]

@@ -32,7 +32,7 @@ def test_sign_in_opens_the_first_page_of_the_role(
 
 
 def test_reviewers_start_on_their_reviews(alpha: DemoOrganisation, signed_in_as: SignInAs) -> None:
-    assert "My reviews" in signed_in_as(alpha, Role.REVIEWER).get("/").text
+    assert "My reviews" in signed_in_as(alpha, Role.REVIEWER).get("/reviews").text
 
 
 def test_email_ignores_case_and_spaces(alpha: DemoOrganisation, client: TestClient) -> None:

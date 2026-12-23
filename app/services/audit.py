@@ -24,6 +24,9 @@ class Action(StrEnum):
     SIGNED_OUT = "signed_out"
     PASSWORD_CHANGED = "password_changed"  # noqa: S105  # an event name
     SNAPSHOT_IMPORTED = "snapshot_imported"
+    CAMPAIGN_LAUNCHED = "campaign_launched"
+    CAMPAIGN_CLOSED = "campaign_closed"
+    DECISION_SAVED = "decision_saved"
     USER_CREATED = "user_created"
     USER_CHANGED = "user_changed"
 

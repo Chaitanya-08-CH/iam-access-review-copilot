@@ -3,14 +3,39 @@
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import UTC, date, datetime, time, timedelta
 
-from sqlalchemy import case, func, insert, select
+from sqlalchemy import case, func, insert, or_, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
-from app.models import Account, ConflictRule, Finding, Grant, Identity, Snapshot
+from app.models import (
+    Account,
+    Campaign,
+    CampaignStatus,
+    ConflictRule,
+    Decision,
+    Finding,
+    Grant,
+    Identity,
+    Outcome,
+    ReviewItem,
+    Snapshot,
+)
 from app.rules import RULES, describe
-from app.rules.base import AccountData, Conflict, GrantData, Rule, RuleName, Severity, SnapshotData
+from app.rules.base import (
+    AccountData,
+    Conflict,
+    Facts,
+    GrantData,
+    Rule,
+    RuleName,
+    Severity,
+    SnapshotData,
+)
 from app.services.paging import PAGE_SIZE, PagePosition, find_page
+
+_RULE_ORDER = case({name.value: index for index, name in enumerate(RULES)}, value=Finding.rule)
 
 
 @dataclass(frozen=True)
@@ -50,14 +75,18 @@ def analyse(db: Session, snapshot: Snapshot, dormant_days: int) -> int:
 
 
 def _load(db: Session, snapshot: Snapshot, dormant_days: int) -> SnapshotData:
+    revoked = _earlier_revokes(db, snapshot.taken_on)
     grants: dict[int, list[GrantData]] = defaultdict(list)
-    for grant_id, account_id, entitlement, is_privileged in db.execute(
-        select(Grant.id, Grant.account_id, Grant.entitlement, Grant.is_privileged)
+    for grant, application, username in db.execute(
+        select(Grant, Account.application, Account.username)
         .join(Account, Account.id == Grant.account_id)
         .where(Account.snapshot_id == snapshot.id)
         .order_by(Grant.id)
     ):
-        grants[account_id].append(GrantData(grant_id, entitlement, is_privileged))
+        revoked_on = revoked.get((application, username, grant.entitlement))
+        grants[grant.account_id].append(
+            GrantData(grant.id, grant.entitlement, grant.is_privileged, revoked_on)
+        )
     accounts = [
         AccountData(
             id=account.id,
@@ -91,6 +120,65 @@ def _load(db: Session, snapshot: Snapshot, dormant_days: int) -> SnapshotData:
     return SnapshotData(snapshot.taken_on, dormant_days, accounts, conflicts)
 
 
+def _earlier_revokes(db: Session, taken_on: date) -> dict[tuple[str, str, str], date]:
+    """The day each access was last revoked, unless a later campaign decided to keep it.
+
+    Only the day of the export is known, so a campaign that closed on that day counts as earlier.
+    """
+    next_day = datetime.combine(taken_on + timedelta(days=1), time(), UTC)
+    access = (Account.application, Account.username, Grant.entitlement)
+    last_decisions = db.execute(
+        select(*access, Decision.outcome, Campaign.closed_at)
+        .join(ReviewItem, ReviewItem.id == Decision.review_item_id)
+        .join(Campaign, Campaign.id == ReviewItem.campaign_id)
+        .join(Grant, Grant.id == ReviewItem.grant_id)
+        .join(Account, Account.id == Grant.account_id)
+        .where(Campaign.status == CampaignStatus.CLOSED.value, Campaign.closed_at < next_day)
+        .ext(distinct_on(*access))
+        .order_by(*access, Campaign.closed_at.desc(), Decision.id.desc())
+    )
+    return {
+        (application, username, entitlement): closed_at.astimezone(UTC).date()
+        for application, username, entitlement, outcome, closed_at in last_decisions
+        if outcome == Outcome.REVOKE and closed_at is not None
+    }
+
+
+def group_by_grant(db: Session, snapshot_id: int) -> dict[int, list[tuple[Rule, Facts]]]:
+    """What was found about each grant, most serious first.
+
+    A finding about a whole account counts for each of its grants.
+    """
+    found: dict[int, list[tuple[Rule, Facts]]] = defaultdict(list)
+    rows = db.execute(
+        select(Grant.id, Finding)
+        .join(
+            Finding,
+            (Finding.account_id == Grant.account_id)
+            & or_(Finding.grant_id.is_(None), Finding.grant_id == Grant.id),
+        )
+        .where(Finding.snapshot_id == snapshot_id)
+        .order_by(Grant.id, _RULE_ORDER, Finding.id)
+    )
+    for grant_id, finding in rows:
+        found[grant_id].append((RULES[RuleName(finding.rule)], finding.facts))
+    return found
+
+
+def list_for_grant(db: Session, grant: Grant) -> list[tuple[Rule, list[tuple[str, str]]]]:
+    """The findings about one grant, each with its evidence in words."""
+    rows = db.scalars(
+        select(Finding)
+        .where(
+            Finding.account_id == grant.account_id,
+            or_(Finding.grant_id.is_(None), Finding.grant_id == grant.id),
+        )
+        .order_by(_RULE_ORDER, Finding.id)
+    )
+    rules = [(RULES[RuleName(finding.rule)], finding.facts) for finding in rows]
+    return [(rule, describe(rule, facts)) for rule, facts in rules]
+
+
 def count_by_rule(db: Session, snapshot_id: int) -> dict[RuleName, int]:
     """Every rule, including those that found nothing."""
     counted = db.execute(
@@ -113,13 +201,12 @@ def list_findings(
         conditions.append(Finding.rule == rule.value)
     total = db.scalar(select(func.count()).select_from(Finding).where(*conditions))
     position = find_page(page, total or 0)
-    rule_order = case({name.value: index for index, name in enumerate(RULES)}, value=Finding.rule)
     rows = db.execute(
         select(Finding, Account.application, Account.username, Identity.full_name)
         .join(Account, Account.id == Finding.account_id)
         .outerjoin(Identity, Identity.id == Account.identity_id)
         .where(*conditions)
-        .order_by(rule_order, Identity.full_name, Account.application, Finding.id)
+        .order_by(_RULE_ORDER, Identity.full_name, Account.application, Finding.id)
         .limit(PAGE_SIZE)
         .offset(position.offset)
     )

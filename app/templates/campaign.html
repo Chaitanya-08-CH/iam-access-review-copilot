@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, pages, progress, severity, words %}
+{% set summary = details.summary %}
+{% set campaign = summary.campaign %}
+{% block title %}{{ details.summary.campaign.name }}{% endblock %}
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/campaigns">Campaigns</a></nav>{% endblock %}
+{% block content %}
+{{ progress(summary.decided, summary.total) }}
+<dl class="facts">
+  <dt>Status</dt><dd>{{ words(campaign.status) }}</dd>
+  <dt>Decisions</dt><dd>{{ "{:,}".format(summary.revoked) }} to revoke, {{ "{:,}".format(summary.kept) }} to keep</dd>
+  <dt>Due</dt><dd>{{ campaign.due_on }}</dd>
+  <dt>Snapshot</dt><dd><a href="/snapshots/{{ campaign.snapshot_id }}">{{ summary.snapshot_name }}</a></dd>
+  <dt>Applications</dt><dd>{{ campaign.applications | join(", ") }}</dd>
+  <dt>Reviewed</dt><dd>{{ "All access" if campaign.scope == "all" else "Flagged and privileged access only" }}</dd>
+  <dt>Launched</dt><dd>{{ campaign.created_at.strftime("%Y-%m-%d %H:%M") }} UTC by {{ details.launched_by }}</dd>
+  {% if campaign.closed_at %}<dt>Closed</dt><dd>{{ campaign.closed_at.strftime("%Y-%m-%d %H:%M") }} UTC by {{ details.closed_by }}</dd>{% endif %}
+</dl>
+<h2>Reviewers</h2>
+<table class="table">
+  <thead><tr><th scope="col">Reviewer</th><th scope="col">Left to decide</th><th scope="col">Decided</th></tr></thead>
+  <tbody>
+    {% for reviewer in details.reviewers %}
+    <tr>
+      <td data-label="Reviewer">{{ reviewer.name }}</td>
+      <td data-label="Left to decide">{{ reviewer.total - reviewer.decided }}</td>
+      <td data-label="Decided">{{ reviewer.decided }} of {{ reviewer.total }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% if campaign.is_open and viewer.role.value == "admin" %}
+{% if summary.undecided %}
+<p>You can close this campaign when every item has a decision.</p>
+{% else %}
+<p><button type="button" class="button button-primary" popovertarget="confirm-close">Close campaign</button></p>
+<dialog id="confirm-close" class="dialog" popover aria-labelledby="confirm-close-title">
+  <h2 id="confirm-close-title">Close this campaign?</h2>
+  <p>Its {{ summary.total }} decision{{ "" if summary.total == 1 else "s" }} become final and can't be changed or reopened.</p>
+  <form class="actions" method="post" action="/campaigns/{{ campaign.id }}/close">
+    {{ csrf(csrf_token) }}
+    <button class="button button-primary">Close campaign</button>
+    <button type="button" class="button" popovertarget="confirm-close" popovertargetaction="hide" autofocus>Go back</button>
+  </form>
+</dialog>
+{% endif %}
+{% endif %}
+<h2>Results</h2>
+<table class="table">
+  <thead><tr><th scope="col">Person</th><th scope="col">Access</th><th scope="col">Severity</th><th scope="col">Reviewer</th><th scope="col">Decision</th></tr></thead>
+  <tbody>
+    {% for listed in details.items %}
+    <tr>
+      <td data-label="Person">{{ listed.person or "Nobody" }}</td>
+      <td data-label="Access"><div>{{ listed.account.application }}: {{ listed.grant.entitlement }}<br><code>{{ listed.account.username }}</code></div></td>
+      <td data-label="Severity">{% if listed.severity %}{{ severity(listed.severity.value) }}{% else %}Not flagged{% endif %}</td>
+      <td data-label="Reviewer">{{ listed.reviewer }}</td>
+      <td data-label="Decision">{% if listed.decision %}<div><strong>{{ words(listed.decision.outcome) }}</strong>{% if listed.decision.reason %}<br><span class="reason">{{ listed.decision.reason }}</span>{% endif %}</div>{% else %}Not decided{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{{ pages(details.position, "?") }}
+{% endblock %}

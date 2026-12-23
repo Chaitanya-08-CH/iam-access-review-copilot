@@ -23,5 +23,7 @@ RULE = Rule(
     severity=Severity.CRITICAL,
     explanation="A stolen password is enough to use this powerful access.",
     labels={"entitlement": "Entitlement", "privileged": "Privileged", "mfa_enabled": "MFA on"},
+    suggests_revoke=False,
+    draft="This is privileged access on an account without MFA.",
     find=find,
 )

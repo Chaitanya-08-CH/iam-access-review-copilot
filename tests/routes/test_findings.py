@@ -13,20 +13,26 @@ from app.models import Role
 from app.services.imports import SnapshotFiles
 from app.services.snapshots import import_snapshot
 from sample_data.generate import TAKEN_ON, TRUTH, as_files, generate
+from tests.campaigns import assignments, close, decide_all, launch, move_closing
 from tests.conftest import DemoOrganisation, SignInAs
 from tests.routes.test_snapshots import add_snapshot
 
 type Key = tuple[str, str, str, str | None]
 
 
-def add_sample(factory: SessionFactory, organisation: DemoOrganisation, people: int = 320) -> int:
+def add_sample(
+    factory: SessionFactory,
+    organisation: DemoOrganisation,
+    people: int = 320,
+    name: str = "Sample",
+) -> int:
     files = as_files(generate(people=people))
     with organisation_session(factory, organisation.id) as db:
         return import_snapshot(
             db,
             organisation_id=organisation.id,
             actor_id=None,
-            name="Sample",
+            name=name,
             taken_on=TAKEN_ON.isoformat(),
             files=SnapshotFiles(*(files[name].encode() for name in files)),
             dormant_days=90,
@@ -37,9 +43,6 @@ def expected_findings() -> set[Key]:
     """The planted problems, as one entry per account, or per grant for rules about grants."""
     expected: set[Key] = set()
     for planted in json.loads(TRUTH.read_text(encoding="utf-8"))["findings"]:
-        # This rule needs an earlier campaign, so it is added with campaigns in phase 5.
-        if planted["rule"] == "REVOKED_STILL_PRESENT":
-            continue
         if planted["grants"]:
             expected |= {(planted["rule"], a, u, e) for a, u, e in planted["grants"]}
         else:
@@ -50,18 +53,31 @@ def expected_findings() -> set[Key]:
 def test_the_rules_find_every_planted_problem_and_nothing_else(
     alpha: DemoOrganisation, factory: SessionFactory, superuser: Engine
 ) -> None:
-    add_sample(factory, alpha)
+    # Some of the planted access was revoked earlier, so an earlier campaign has to say so.
+    revoked = {key[2:] for key in expected_findings() if key[0] == "REVOKED_STILL_PRESENT"}
+    assert len(revoked) == 3
+    earlier = add_sample(factory, alpha, name="Earlier")
+    campaign_id = launch(factory, alpha, earlier, applications=("Travel",))
+    items = assignments(superuser, campaign_id)
+    revoked_items = {items[f"{username}: {entitlement}"][0] for username, entitlement in revoked}
+    decide_all(factory, alpha, campaign_id, frozenset(revoked_items))
+    close(factory, alpha, campaign_id)
+    move_closing(superuser, campaign_id, "2026-11-01 12:00+00")
+
+    snapshot_id = add_sample(factory, alpha)
     with superuser.connect() as connection:
         rows = connection.execute(
             text("""
             SELECT f.rule, a.application, a.username, g.entitlement FROM findings f
             JOIN accounts a ON a.id = f.account_id LEFT JOIN grants g ON g.id = f.grant_id
-            """)
+            WHERE f.snapshot_id = :id
+            """),
+            {"id": snapshot_id},
         ).all()
     found = Counter[Key]((rule, app, user, grant) for rule, app, user, grant in rows)
     assert set(found) == expected_findings()
     assert set(found.values()) == {1}
-    assert len(rows) == 34  # 29 planted problems; each of the 5 conflicts has two sides
+    assert len(rows) == 37  # 32 planted problems; each of the 5 conflicts has two sides
 
 
 def test_the_page_groups_and_filters_findings(

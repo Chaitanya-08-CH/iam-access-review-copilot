@@ -15,5 +15,7 @@ RULE = Rule(
     severity=Severity.HIGH,
     explanation="This account works, but nobody in the company data owns it.",
     labels={"matching_person": "Matches a person", "account_enabled": "Account enabled"},
+    suggests_revoke=True,
+    draft="Nobody in the company data owns this account.",
     find=find,
 )
