@@ -2,7 +2,28 @@
 
 Finds stale and excessive access, then helps managers decide what to remove. A person makes every decision.
 
-**Status: early development.** Phases 1 to 7 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log, CSV import, six checks for risky access, review campaigns from launch to closing, an evidence pack that shows if a file was changed, and optional AI drafts, which are off by default. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+![A list of six checks with how many problems each one found](docs/findings.png)
+
+Companies must confirm regularly that people still need the access they have. This app takes a list of who can use what, points out the risky parts and asks each manager to keep or revoke it. At the end there is a list of what to remove and proof of who decided what, and why.
+
+**Status: release 1.0.** Everything below works. Company sign-in, email reminders, connections to Okta, Entra ID and AWS, and automatic removal are planned for 2.0. Until then you import CSV files, and someone removes the access by hand. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+
+## What it does
+
+- **Import:** three CSV files with people, accounts and grants. If any row is wrong, nothing is saved and every problem is listed.
+- **Six checks:** leavers with working accounts, powerful access without MFA, accounts nobody owns, unused accounts, conflicting access, and access that was revoked but is still there. Each finding shows its evidence.
+- **Reviews:** managers review their own team, a person you choose reviews the rest, and nobody is assigned their own access. The app suggests, but only a person decides.
+- **Evidence pack:** decisions, findings, revoke list and audit events, with a hash of each file that shows if it was changed.
+- **Audit log:** each event contains the hash of the one before it, so a changed event is noticed.
+- **Separate organisations:** the database itself refuses to show one organisation's data to another.
+
+| Deciding on one item | A closed campaign |
+|---|---|
+| ![Evidence on the left, and keep or revoke with a reason on the right](docs/review.png) | ![Results of a campaign, with buttons to download the evidence pack and revoke list](docs/campaign.png) |
+
+## How it is built
+
+Python, FastAPI and PostgreSQL, with pages rendered on the server and very little JavaScript. The checks are plain functions without database access. The tests compare them with a list of problems planted in the sample data: all are found, and nothing else is flagged. They also ask for one organisation's records as a user of another, and check every page for accessibility.
 
 ## Try it
 
@@ -42,6 +63,13 @@ make test
 ```
 
 The tests create their own database and accounts on that server, and remove them afterwards. Some use a real browser: they run a full campaign, make a decision with only the keyboard, and check every page with axe at 1280 and 320 pixels wide. To use a Chromium that is already installed, skip the `playwright install` line and set `BROWSER_PATH`.
+
+## Known limits
+
+- It is made to run as a demo on your computer. Read [ARCHITECTURE.md](ARCHITECTURE.md) section 12 before you put it on a server.
+- If a reviewer leaves during a campaign, an admin can't pass their items to someone else yet, and the campaign can't close until they are decided.
+- An admin can't reset a forgotten password. Users can change a password they know.
+- Five wrong passwords block sign-in for that email address for 15 minutes, so someone else can lock a user out for that time.
 
 ## Sample data
 

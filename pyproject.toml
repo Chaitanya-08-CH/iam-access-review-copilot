@@ -1,6 +1,6 @@
 [project]
 name = "iam-access-review-copilot"
-version = "0.1.0"
+version = "1.0.0"
 description = "Finds stale and excessive access, then drafts review decisions for a human to approve"
 readme = "README.md"
 requires-python = ">=3.12"

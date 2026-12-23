@@ -314,4 +314,12 @@ Alembic migrations, one per change, tested from an empty database in CI. A seed 
 
 ## 10. Backup and recovery
 
-Use `pg_dump`. Keep the encryption key separately: without it, connector credentials must be entered again. A restore is complete when every organisation's audit chain verifies. After a restore, set removal modes to Off until an admin has checked the queue.
+Back up as the table owner, and restore into an empty database on a server that already has the `app` role (`docker/init-app-role.sh` creates it):
+
+```bash
+docker compose exec -T db pg_dump -U owner --format custom access_review > backup.dump
+docker compose exec -T db createdb -U owner restored
+docker compose exec -T db pg_restore -U owner --exit-on-error -d restored < backup.dump
+```
+
+A backup holds personal data, so store it encrypted. Keep the encryption key separately: without it, connector credentials must be entered again. A restore is complete when every organisation's audit chain verifies. After a restore, set removal modes to Off until an admin has checked the queue.
