@@ -42,7 +42,7 @@ flowchart LR
 
 - **Routes** read input, check the role and render a page. They hold no business rules.
 - **Services** own transactions, ownership checks and audit events.
-- **Rules** are pure functions: snapshot data in, findings out. They do not touch the database.
+- **Rules** are pure functions: snapshot data in, findings out. They do not touch the database. They run once, when a snapshot is saved, so its findings never change.
 
 ## 4. Folder structure
 
@@ -54,13 +54,13 @@ app/
   models/            tables
   routes/            one file per area
   services/          imports, campaigns, decisions, evidence, audit, drafts
-  rules/             one file per rule
+  rules/             one file per rule, and the conflicts new organisations start with
   connectors/        one file per system, one shared interface
   jobs/              worker loop and one handler per job type
   security/          passwords, sessions, CSRF, permissions
   templates/  static/
 migrations/
-sample_data/         generator, conflict rules and the list of planted problems
+sample_data/         generator and the list of planted problems
 tests/               unit/  routes/  browser/
 ```
 

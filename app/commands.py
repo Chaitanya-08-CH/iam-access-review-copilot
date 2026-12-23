@@ -24,7 +24,7 @@ SAMPLE_DOMAIN = "northwind.example"
 SAMPLE_TAKEN_ON = "2026-12-01"
 
 
-def seed_demo(factory: SessionFactory, *, if_empty: bool = False) -> None:
+def seed_demo(factory: SessionFactory, *, dormant_days: int, if_empty: bool = False) -> None:
     with factory() as db:
         if db.scalar(text("SELECT installation_has_users()")):
             if if_empty:
@@ -55,11 +55,13 @@ def seed_demo(factory: SessionFactory, *, if_empty: bool = False) -> None:
                     password=password,
                 )
             print(f"  {role.value}@{domain}  {password}")
-        add_sample_snapshot(factory, organisation_id, domain)
+        add_sample_snapshot(factory, organisation_id, domain, dormant_days)
     print("\nThese passwords are shown only once.")
 
 
-def add_sample_snapshot(factory: SessionFactory, organisation_id: int, domain: str) -> None:
+def add_sample_snapshot(
+    factory: SessionFactory, organisation_id: int, domain: str, dormant_days: int
+) -> None:
     def read(name: str) -> bytes:
         # The same people get the organisation's own email addresses, so they match its users.
         return (SAMPLES / name).read_bytes().replace(SAMPLE_DOMAIN.encode(), domain.encode())
@@ -72,6 +74,7 @@ def add_sample_snapshot(factory: SessionFactory, organisation_id: int, domain: s
             name="Sample data",
             taken_on=SAMPLE_TAKEN_ON,
             files=SnapshotFiles(read("identities.csv"), read("accounts.csv"), read("grants.csv")),
+            dormant_days=dormant_days,
         )
 
 
@@ -103,11 +106,12 @@ def main() -> int:
     create.add_argument("--admin-name", required=True)
     arguments = parser.parse_args()
 
-    engine = build_engine(get_settings().database_url.get_secret_value())
+    settings = get_settings()
+    engine = build_engine(settings.database_url.get_secret_value())
     factory = build_session_factory(engine)
     try:
         if arguments.command == "seed-demo":
-            seed_demo(factory, if_empty=arguments.if_empty)
+            seed_demo(factory, dormant_days=settings.dormant_days, if_empty=arguments.if_empty)
         else:
             create_organisation_with_admin(
                 factory, arguments.name, arguments.admin_email, arguments.admin_name

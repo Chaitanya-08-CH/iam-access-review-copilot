@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "components.html" import pages, severity %}
 {% block title %}{{ summary.snapshot.name }}{% endblock %}
 {% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/snapshots">Snapshots</a></nav>{% endblock %}
 {% block content %}
@@ -11,5 +12,54 @@
   <dt>Missing data</dt><dd>Accounts with unknown MFA: {{ summary.unknown_mfa }}. Accounts with an unknown last sign-in: {{ summary.unknown_sign_in }}. The checks that need this data will skip them.</dd>
 </dl>
 <h2>Findings</h2>
-<p>The checks for risky access are not built yet.</p>
+{% if rules | sum(attribute=1) == 0 %}
+<p>No findings in this snapshot.</p>
+{% else %}
+<p>{% for level, count in severities %}{{ severity(level.value) }} {{ count }}{% if not loop.last %}<span class="gap"></span>{% endif %}{% endfor %}</p>
+<table class="table">
+  <thead><tr><th scope="col">Check</th><th scope="col">Severity</th><th scope="col">What it means</th><th scope="col">Findings</th></tr></thead>
+  <tbody>
+    {% for rule, count in rules %}
+    <tr>
+      <td data-label="Check">{{ rule.title }}</td>
+      <td data-label="Severity">{{ severity(rule.severity.value) }}</td>
+      <td data-label="What it means">{{ rule.explanation }}</td>
+      <td data-label="Findings">{% if count %}<a href="?rule={{ rule.name.value }}#findings" aria-label="{{ count }}, show {{ rule.title }}">{{ count }}</a>{% else %}0{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h2 id="findings">Details</h2>
+<form class="filter" method="get" action="#findings">
+  <label for="severity">Severity</label>
+  <select id="severity" name="severity">
+    <option value="">All</option>
+    {% for level, _ in severities %}<option value="{{ level.value }}"{% if level == chosen_severity %} selected{% endif %}>{{ level.value | capitalize }}</option>{% endfor %}
+  </select>
+  <label for="rule">Check</label>
+  <select id="rule" name="rule">
+    <option value="">All</option>
+    {% for rule, _ in rules %}<option value="{{ rule.name.value }}"{% if rule.name == chosen_rule %} selected{% endif %}>{{ rule.title }}</option>{% endfor %}
+  </select>
+  <button class="button">Filter</button>
+</form>
+{% if page.findings %}
+<table class="table">
+  <thead><tr><th scope="col">Finding</th><th scope="col">Person</th><th scope="col">Account</th><th scope="col">Evidence</th></tr></thead>
+  <tbody>
+    {% for finding in page.findings %}
+    <tr>
+      <td data-label="Finding"><div>{{ severity(finding.rule.severity.value) }}<br>{{ finding.rule.title }}</div></td>
+      <td data-label="Person">{{ finding.person or "Nobody" }}</td>
+      <td data-label="Account"><div>{{ finding.application }}<br><code>{{ finding.username }}</code></div></td>
+      <td data-label="Evidence"><dl class="evidence">{% for label, value in finding.evidence %}<div><dt>{{ label }}:</dt> <dd>{{ value }}</dd></div>{% endfor %}</dl></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{{ pages(page.position, "?" ~ (filter_query ~ "&" if filter_query else "")) }}
+{% else %}
+<p>No findings match this filter.</p>
+{% endif %}
+{% endif %}
 {% endblock %}

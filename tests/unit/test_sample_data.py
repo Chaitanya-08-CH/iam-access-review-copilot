@@ -1,8 +1,8 @@
-import csv
 import json
 from collections import Counter
 
 from app import commands
+from app.rules import read_conflict_rules
 from app.services.imports import SnapshotFiles, read_files
 from sample_data import generate as sample
 
@@ -41,14 +41,13 @@ def test_the_files_are_valid_and_hold_the_near_misses() -> None:
 
 
 def test_only_planted_people_hold_conflicting_access() -> None:
-    with (sample.HERE / "conflict_rules.csv").open(newline="", encoding="utf-8") as file:
-        pairs = [
-            {
-                (rule["application_a"], rule["entitlement_a"]),
-                (rule["application_b"], rule["entitlement_b"]),
-            }
-            for rule in csv.DictReader(file)
-        ]
+    pairs = [
+        {
+            (conflict.application_a, conflict.entitlement_a),
+            (conflict.application_b, conflict.entitlement_b),
+        }
+        for conflict in read_conflict_rules()
+    ]
     company = sample.generate()
     conflicts = 0
     for person in company.people:

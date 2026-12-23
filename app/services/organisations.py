@@ -7,7 +7,8 @@ from sqlalchemy.exc import IntegrityError
 
 from app.db import SessionFactory, organisation_session
 from app.errors import Conflict, Invalid
-from app.models import Organisation, Role
+from app.models import ConflictRule, Organisation, Role
+from app.rules import read_conflict_rules
 from app.services import audit, users
 from app.services.audit import Action
 
@@ -40,6 +41,10 @@ def create_organisation(
             action=Action.ORGANISATION_CREATED,
             object_type="organisation",
             object_id=organisation_id,
+        )
+        db.add_all(
+            ConflictRule(organisation_id=organisation_id, **vars(conflict))
+            for conflict in read_conflict_rules()
         )
         users.create_user(
             db,

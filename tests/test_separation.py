@@ -19,6 +19,8 @@ TABLES = [
     "identities",
     "accounts",
     "grants",
+    "sod_rules",
+    "findings",
 ]
 # The job queue is the one planned exception. Its rows hold only IDs. See DATABASE.md.
 WITHOUT_POLICY = {"alembic_version", "jobs"}

@@ -51,6 +51,7 @@ def add_snapshot(factory: SessionFactory, organisation: DemoOrganisation, name: 
             name=name,
             taken_on="2026-12-01",
             files=SnapshotFiles(PEOPLE.encode(), LOGINS.encode(), ACCESS.encode()),
+            dormant_days=90,
         )
 
 
@@ -73,7 +74,7 @@ def test_an_import_is_saved_listed_and_audited(admin: TestClient, superuser: Eng
             LEFT JOIN grants g ON g.account_id = a.id GROUP BY 1, 2 ORDER BY 1
             """)
         ).all()
-    assert details == {"source": "csv", "identities": 2, "accounts": 3, "grants": 3}
+    assert details == {"source": "csv", "identities": 2, "accounts": 3, "grants": 3, "findings": 1}
     assert [tuple(row) for row in owners] == [
         ("lee", "E2", 0),
         ("mona", "E1", 2),
@@ -211,6 +212,7 @@ def test_five_thousand_grants_import_within_the_limit(
         name="Large",
         taken_on="2026-12-01",
         files=SnapshotFiles(*(files[name].encode() for name in files)),
+        dormant_days=90,
     )
     seconds = time.perf_counter() - start
     print(f"{count(superuser, 'grants')} grants in {seconds:.2f} s")

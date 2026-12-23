@@ -1,13 +1,17 @@
 """Importing and viewing snapshots."""
 
 from typing import Annotated
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, File, Form, Path, Request, UploadFile
 from fastapi.responses import RedirectResponse, Response
 
 from app.errors import Invalid
 from app.routes.ids import MAX_ID
+from app.rules import RULES
+from app.rules.base import RuleName, Severity
 from app.security.access import AdminOnly, AdminOrAuditor
+from app.services import findings
 from app.services import snapshots as service
 from app.services.imports import ACCOUNTS, COLUMNS, GRANTS, IDENTITIES, ImportRejected
 from app.services.imports import SnapshotFiles as Files
@@ -89,6 +93,7 @@ def import_snapshot(
             name=name,
             taken_on=taken_on,
             files=Files(**content),
+            dormant_days=request.app.state.settings.dormant_days,
         )
     except ImportRejected as error:
         return _form_page(request, typed=typed, rejected=error, status=error.status)
@@ -99,7 +104,39 @@ def import_snapshot(
 
 @router.get("/snapshots/{snapshot_id}")
 def show_snapshot(
-    request: Request, signed_in: AdminOrAuditor, snapshot_id: Annotated[int, Path(le=MAX_ID)]
+    request: Request,
+    signed_in: AdminOrAuditor,
+    snapshot_id: Annotated[int, Path(le=MAX_ID)],
+    severity: str = "",
+    rule: str = "",
+    page: str = "1",
 ) -> Response:
-    summary = service.get_summary(signed_in.db, signed_in.viewer.organisation_id, snapshot_id)
-    return templates.TemplateResponse(request, "snapshot.html", {"summary": summary})
+    db = signed_in.db
+    summary = service.get_summary(db, signed_in.viewer.organisation_id, snapshot_id)
+    # Unknown values are ignored, so an old link still opens the page.
+    chosen_severity = Severity(severity) if severity in Severity else None
+    chosen_rule = RuleName(rule) if rule in RuleName else None
+    filters = {"severity": chosen_severity, "rule": chosen_rule}
+    counts = findings.count_by_rule(db, snapshot_id)
+    return templates.TemplateResponse(
+        request,
+        "snapshot.html",
+        {
+            "summary": summary,
+            "rules": [(RULES[name], count) for name, count in counts.items()],
+            "severities": [
+                (level, sum(n for name, n in counts.items() if RULES[name].severity is level))
+                for level in Severity
+            ],
+            "page": findings.list_findings(
+                db,
+                snapshot_id,
+                severity=chosen_severity,
+                rule=chosen_rule,
+                page=parse_page(page),
+            ),
+            "chosen_severity": chosen_severity,
+            "chosen_rule": chosen_rule,
+            "filter_query": urlencode({key: value for key, value in filters.items() if value}),
+        },
+    )

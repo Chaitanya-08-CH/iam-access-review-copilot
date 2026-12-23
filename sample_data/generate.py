@@ -17,6 +17,8 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
+from app.rules import read_conflict_rules
+
 HERE = Path(__file__).parent
 SAMPLES = HERE.parent / "app" / "static" / "samples"
 TRUTH = HERE / "truth.json"
@@ -124,7 +126,7 @@ WORKSPACE = [("Workspace", "Member"), ("Workspace", "Shared drives"), ("Travel",
 type Entitlement = tuple[str, str]  # application and entitlement
 
 # What people in each department normally have. The lists for one department are alternatives,
-# and none of them breaks a rule in conflict_rules.csv.
+# and none of them breaks a rule in app/rules/conflict_rules.csv.
 DEPARTMENTS: dict[str, list[list[Entitlement]]] = {
     "Finance": [
         [("Finance ERP", "View ledger"), ("Finance ERP", "Create supplier")],
@@ -319,12 +321,11 @@ class Generator:
             account.mfa = False
             self._plant("PRIV_NO_MFA", [account], [(account, entitlement)])
 
-        with (HERE / "conflict_rules.csv").open(newline="", encoding="utf-8") as file:
-            for rule in csv.DictReader(file):
-                self._plant_conflict(
-                    (rule["application_a"], rule["entitlement_a"]),
-                    (rule["application_b"], rule["entitlement_b"]),
-                )
+        for conflict in read_conflict_rules():
+            self._plant_conflict(
+                (conflict.application_a, conflict.entitlement_a),
+                (conflict.application_b, conflict.entitlement_b),
+            )
 
         for name in ("backup", "build", "old-intern", "report", "test-user"):
             account = self._account("Data Warehouse", f"svc.{name}", "")

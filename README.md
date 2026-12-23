@@ -2,7 +2,7 @@
 
 Finds stale and excessive access, then helps managers decide what to remove. A person makes every decision.
 
-**Status: early development.** Phases 1 to 3 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log and CSV import. Finding risky access and reviewing it are not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+**Status: early development.** Phases 1 to 4 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log, CSV import and five checks for risky access. Reviewing access is not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Try it
 
@@ -12,7 +12,7 @@ You need Docker, Make and OpenSSL.
 make demo
 ```
 
-It prints the passwords of six demo users in two organisations, once. Open http://localhost:8000 and sign in with one. `make stop` stops it, and `make reset` also deletes the demo data.
+It prints the passwords of six demo users in two organisations, once. Open http://localhost:8000 and sign in with one. `make stop` stops it, and `make reset` also deletes the demo data. Use `make reset` after updating the code too, because older snapshots are not checked again by new rules.
 
 ## Develop
 

@@ -119,7 +119,7 @@ erDiagram
 | application_a, entitlement_a, application_b, entitlement_b | text | the pair is unique |
 | reason | text | shown to reviewers |
 
-Seeded from a file in the repository. There is no editing screen.
+Copied from a file in the repository when an organisation is created. There is no editing screen.
 
 ### findings
 | Column | Type | Rules |
@@ -130,7 +130,9 @@ Seeded from a file in the repository. There is no editing screen.
 | grant_id | bigint | FK grants, null when it concerns the whole account |
 | rule | text | one of the six rule names |
 | severity | text | `critical`, `high` or `medium` |
-| facts | jsonb | the values that triggered the rule |
+| facts | jsonb | the values that triggered the rule, without names |
+
+PRIV_NO_MFA has one finding per privileged grant. SOD_CONFLICT has one for each of the two grants, because they can go to different reviewers.
 
 ### campaigns
 | Column | Type | Rules |
@@ -303,11 +305,11 @@ Names, emails and access data are personal data. Real exports must never be comm
 
 ## 8. Append-only audit
 
-Triggers reject updates and deletes on `audit_events` and `decisions`, and on the four snapshot tables (`snapshots`, `identities`, `accounts`, `grants`). Each hash covers the event's fields plus the previous hash in the same organisation. Writing an event locks the organisation's chain briefly, so the order is always clear. A failed sign-in with an unknown email belongs to no organisation, so it goes to the server log without the address.
+Triggers reject updates and deletes on `audit_events` and `decisions`, and on the four snapshot tables (`snapshots`, `identities`, `accounts`, `grants`) and `findings`. Each hash covers the event's fields plus the previous hash in the same organisation. Writing an event locks the organisation's chain briefly, so the order is always clear. A failed sign-in with an unknown email belongs to no organisation, so it goes to the server log without the address.
 
 ## 9. Migrations and seed data
 
-Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with three demo users and a synthetic snapshot. Conflict rules are added in phase 4. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
+Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with three demo users and a synthetic snapshot. Every new organisation gets the conflict rules from `app/rules/conflict_rules.csv`. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
 
 ## 10. Backup and recovery
 

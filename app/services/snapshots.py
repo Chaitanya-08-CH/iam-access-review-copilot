@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.errors import Invalid, NotFound
 from app.models import Account, Grant, Identity, Snapshot, User
-from app.services import audit
+from app.services import audit, findings
 from app.services.audit import Action
 from app.services.imports import SnapshotFiles, SnapshotRows, parse_date, read_files
 from app.services.paging import PAGE_SIZE, PagePosition, find_page
@@ -44,8 +44,12 @@ def import_snapshot(
     name: str,
     taken_on: str,
     files: SnapshotFiles,
+    dormant_days: int,
 ) -> int:
-    """Check the files and save them as one snapshot. Either all of it is saved, or nothing."""
+    """Check the files, save them as one snapshot and run the rules on it.
+
+    Either all of this is saved, or nothing.
+    """
     clean_name, day = _check_form(name, taken_on)
     rows = read_files(files, day)
 
@@ -64,6 +68,7 @@ def import_snapshot(
         db.rollback()
         raise Invalid(fields={"name": "Another snapshot already has this name."}) from error
     _save_rows(db, organisation_id, snapshot.id, rows)
+    finding_count = findings.analyse(db, snapshot, dormant_days)
     audit.record(
         db,
         organisation_id=organisation_id,
@@ -76,6 +81,7 @@ def import_snapshot(
             "identities": len(rows.identities),
             "accounts": len(rows.accounts),
             "grants": len(rows.grants),
+            "findings": finding_count,
         },
     )
     db.commit()
