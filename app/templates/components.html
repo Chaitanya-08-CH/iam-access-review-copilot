@@ -1,0 +1,7 @@
+{% macro notice(text, kind="info") %}
+<div class="notice notice-{{ kind }}" role="status">{{ text }}</div>
+{% endmacro %}
+
+{% macro severity(level) %}
+<span class="severity severity-{{ level }}">{{ level | capitalize }}</span>
+{% endmacro %}

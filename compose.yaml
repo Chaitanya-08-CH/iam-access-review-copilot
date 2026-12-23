@@ -1,0 +1,49 @@
+# Local demo only. `make demo` writes the passwords to .env first.
+name: access-review
+
+x-app: &app
+  build: .
+  image: iam-access-review-copilot
+  environment: &app-env
+    DATABASE_URL: postgresql+psycopg://app:${APP_DB_PASSWORD:?run make demo}@db:5432/access_review
+    SECRET_KEY: ${SECRET_KEY:?run make demo}
+    COOKIE_SECURE: "false"
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: access_review
+      POSTGRES_USER: owner
+      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?run make demo}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run make demo}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/init-app-role.sh:/docker-entrypoint-initdb.d/init-app-role.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "owner", "-d", "access_review"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+psycopg://owner:${OWNER_DB_PASSWORD}@db:5432/access_review
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+
+volumes:
+  db-data:

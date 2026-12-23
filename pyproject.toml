@@ -1,0 +1,48 @@
+[project]
+name = "iam-access-review-copilot"
+version = "0.1.0"
+description = "Finds stale and excessive access, then drafts review decisions for a human to approve"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.20",
+  "fastapi>=0.168",
+  "jinja2>=3.1",
+  "psycopg[binary]>=3.3",
+  "pydantic-settings>=2.16",
+  "sqlalchemy>=2.1",
+  "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = [
+  "httpx2>=2.18",
+  "mypy>=2.5",
+  "pip-audit>=2.10",
+  "pytest>=9.2",
+  "ruff>=0.17",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+strict = true
+files = ["app", "migrations", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+filterwarnings = ["error"]
