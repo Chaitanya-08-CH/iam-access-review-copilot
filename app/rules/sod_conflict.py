@@ -43,7 +43,10 @@ RULE = Rule(
     name=RuleName.SOD_CONFLICT,
     title="Conflicting access",
     severity=Severity.HIGH,
-    explanation="One person holds two entitlements that different people should hold. Both are listed.",
+    explanation=(
+        "One person holds two entitlements that different people should hold. "
+        "Each of the two is listed."
+    ),
     labels={"entitlement": "Entitlement", "conflicts_with": "Conflicts with", "reason": "Why"},
     find=find,
 )
