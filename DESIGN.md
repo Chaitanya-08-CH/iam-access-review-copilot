@@ -92,7 +92,7 @@ Only 120 ms colour changes on hover and focus. Honour reduced-motion settings. A
 
 ## 11. Accessibility
 
-WCAG 2.2 AA. Everything works by keyboard. Focus is a 2 px accent ring with a 2 px offset. Pages have one main heading and landmarks. Notices use a polite live region. Targets are at least 24 px.
+WCAG 2.2 AA. Everything works by keyboard. Focus is a 2 px accent ring with a 2 px offset. Pages have one main heading and landmarks. Notices use a polite live region. Targets are at least 24 px. A notice appears 5 minutes before an idle session ends, with a button to stay signed in. One deliberate exception: the 8-hour limit of a session can't be extended, because it limits the harm of a stolen session.
 
 ## 12. Page guidance
 

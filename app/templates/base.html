@@ -40,5 +40,10 @@
       {% block content %}{% endblock %}
     </main>
   </div>
+  {% if viewer %}
+  <div class="timeout" role="alert" data-idle-minutes="{{ idle_minutes }}">
+    <div class="notice" hidden><p></p><button type="button" class="button">Stay signed in</button></div>
+  </div>
+  {% endif %}
 </body>
 </html>

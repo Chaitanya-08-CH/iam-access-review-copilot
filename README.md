@@ -41,7 +41,7 @@ export TEST_DATABASE_URL=postgresql+psycopg://postgres:throwaway@localhost:5433/
 make test
 ```
 
-The tests create their own database and accounts on that server, and remove them afterwards. One of them runs a full campaign in a real browser. To use a Chromium that is already installed, skip the `playwright install` line and set `BROWSER_PATH`.
+The tests create their own database and accounts on that server, and remove them afterwards. Some use a real browser: they run a full campaign, make a decision with only the keyboard, and check every page with axe at 1280 and 320 pixels wide. To use a Chromium that is already installed, skip the `playwright install` line and set `BROWSER_PATH`.
 
 ## Sample data
 

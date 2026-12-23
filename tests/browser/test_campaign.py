@@ -1,24 +1,18 @@
 """The main journey in a real browser: import, launch, review, close."""
 
-import os
 import threading
-import time
-from collections.abc import Iterator
 
-import pytest
-import uvicorn
 from fastapi import FastAPI
-from playwright.sync_api import Browser, Page, expect, sync_playwright
+from playwright.sync_api import Browser, expect
 from pydantic import BaseModel
 from sqlalchemy import Engine
 
-from app.config import Settings
 from app.db import SessionFactory
-from app.main import create_app
 from app.models import Role
 from app.services.ai import NoAnswer
+from tests.browser.conftest import sign_in
 from tests.campaigns import TOMORROW, add_company, assignments, company, launch
-from tests.conftest import PASSWORD, DemoOrganisation
+from tests.conftest import DemoOrganisation
 
 
 class SlowProvider:
@@ -35,45 +29,6 @@ class SlowProvider:
         if not self.answers:
             raise NoAnswer("no more answers")
         return answer_type.model_validate({"draft": self.answers.pop()})
-
-
-@pytest.fixture
-def app(settings: Settings) -> FastAPI:
-    return create_app(settings)
-
-
-@pytest.fixture
-def address(app: FastAPI) -> Iterator[str]:
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=0, log_level="warning"))
-    thread = threading.Thread(target=server.run)
-    thread.start()
-    try:
-        deadline = time.monotonic() + 10
-        while not server.started:
-            assert time.monotonic() < deadline, "the app did not start"
-            time.sleep(0.05)
-        yield f"http://127.0.0.1:{server.servers[0].sockets[0].getsockname()[1]}"
-    finally:
-        server.should_exit = True
-        thread.join()
-
-
-@pytest.fixture
-def browser() -> Iterator[Browser]:
-    with sync_playwright() as playwright:
-        # Set BROWSER_PATH to use a Chromium that is already installed.
-        started = playwright.chromium.launch(executable_path=os.environ.get("BROWSER_PATH"))
-        yield started
-        started.close()
-
-
-def sign_in(browser: Browser, address: str, email: str) -> Page:
-    page = browser.new_context(base_url=address).new_page()
-    page.goto("/login")
-    page.get_by_label("Email").fill(email)
-    page.get_by_label("Password").fill(PASSWORD)
-    page.get_by_role("button", name="Sign in").click()
-    return page
 
 
 def test_a_full_campaign(

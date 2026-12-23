@@ -19,6 +19,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "axe-playwright-python>=0.1.10",
   "httpx2>=2.18",
   "mypy>=2.5",
   "pip-audit>=2.10",
@@ -45,6 +46,10 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 strict = true
 files = ["app", "migrations", "sample_data", "tests"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "axe_playwright_python.*"  # comes without type information
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

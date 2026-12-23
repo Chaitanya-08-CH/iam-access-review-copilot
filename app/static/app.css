@@ -16,6 +16,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Keeps the focused control clear of the sticky table header. */
+html { scroll-padding-top: 56px; }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -136,6 +139,8 @@ legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 }
 .notice > :last-child { margin-bottom: 0; }
 .notice ul { margin-top: 0; }
+.notice li { margin-bottom: 4px; }
+.timeout { bottom: 0; max-width: 440px; position: fixed; right: 16px; }
 .notice-success { border-left-color: var(--ok); }
 .notice-error { border-left-color: var(--critical); }
 

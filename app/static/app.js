@@ -77,3 +77,41 @@ for (const panel of document.querySelectorAll("[data-draft-from]")) {
     ask.disabled = false;
   });
 }
+
+// Warns before the server ends an idle session, so that typed text isn't lost.
+const timeout = document.querySelector("[data-idle-minutes]");
+if (timeout) {
+  const minute = 60 * 1000;
+  const limit = Number(timeout.dataset.idleMinutes);
+  const notice = timeout.querySelector("div");
+  const message = notice.querySelector("p");
+  const stay = notice.querySelector("button");
+  let timers = [];
+  const showSignedOut = () => {
+    message.textContent = "You were signed out. Copy any text you want to keep, then sign in again.";
+    stay.hidden = true;
+    notice.hidden = false;
+  };
+  const start = () => {
+    timers.forEach(clearTimeout);
+    notice.hidden = true;
+    timers = [
+      setTimeout(() => {
+        message.textContent = "You will be signed out in 5 minutes, because nothing has happened here.";
+        notice.hidden = false;
+      }, (limit - 5) * minute),
+      setTimeout(showSignedOut, limit * minute),
+    ];
+  };
+  stay.addEventListener("click", async () => {
+    try {
+      // Any page counts as activity. A session that has ended leads to the sign-in page.
+      const response = await fetch("/password");
+      if (response.redirected) showSignedOut();
+      else start();
+    } catch {
+      message.textContent = "The server can't be reached. Try again.";
+    }
+  });
+  start();
+}
