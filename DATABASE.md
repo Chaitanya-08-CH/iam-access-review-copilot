@@ -6,6 +6,8 @@ PostgreSQL 17. IDs are `bigint` identity columns. Times are `timestamptz` in UTC
 
 **Every table except `organisations` and `jobs` has `organisation_id`** (FK organisations, required), even where it is not repeated below. Foreign keys between these tables include it, so a row can never point into another organisation. "Unique" means unique within the organisation unless stated.
 
+Columns and tables marked for release 2.0 below are added by the phase that uses them: `removal_batch_limit`, `sso_required`, `sso_subject`, `is_emergency_admin`. Until company sign-in exists, `password_hash` is required.
+
 ## 2. ER diagram
 
 ```mermaid
@@ -272,6 +274,7 @@ Only one active delegation per reviewer and campaign.
 | grants (account_id) | Loading an account |
 | accounts (snapshot_id, application) | Campaign launch |
 | sessions (expires_at) | Clearing old sessions |
+| sessions (user_id) | Ending a user's sessions |
 | jobs (run_after) where status is queued | The worker's next job |
 | delegations (to_user_id, campaign_id) | A delegate's queue |
 | removals (status) | Removal screen |
@@ -288,9 +291,9 @@ Only one active delegation per reviewer and campaign.
 
 ## 6. Ownership and authorization
 
-Row-level security is on, and forced, for every table with `organisation_id` except `jobs`. The policy compares the row with the organisation set for the transaction. The app's database account does not own the tables and cannot bypass the policies.
+Row-level security is on, and forced, for every table with `organisation_id` except `jobs`. The policy compares the row with the organisation set for the transaction. `organisations` has the same protection on its own `id`. The app's database account does not own the tables and cannot bypass the policies.
 
-Two narrow lookups run before the organisation is known: finding a user at sign-in, and finding a session or invitation by its hash. Each is a database function that returns only the IDs and values needed for that check. `jobs` holds only IDs, and the worker sets the organisation before it touches anything else.
+Three narrow lookups run before the organisation is known. Each is a database function that runs as the table owner and returns one value: `organisation_for_email` and `organisation_for_session` return an organisation's ID, and `installation_has_users` returns true or false. Invitations will add one more. `jobs` holds only IDs, and the worker sets the organisation before it touches anything else.
 
 Inside an organisation, reviewer queries also filter by reviewer or active delegation in the service.
 
@@ -304,7 +307,7 @@ Triggers reject updates and deletes on `audit_events` and `decisions`. Each hash
 
 ## 9. Migrations and seed data
 
-Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with conflict rules, three demo users and a synthetic snapshot. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
+Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with three demo users. Conflict rules and a synthetic snapshot are added in phases 3 and 4. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
 
 ## 10. Backup and recovery
 

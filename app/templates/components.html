@@ -5,3 +5,33 @@
 {% macro severity(level) %}
 <span class="severity severity-{{ level }}">{{ level | capitalize }}</span>
 {% endmacro %}
+
+{% macro words(value) %}{{ value | replace("_", " ") | capitalize }}{% endmacro %}
+
+{% macro csrf(token) %}
+<input type="hidden" name="csrf_token" value="{{ token }}">
+{% endmacro %}
+
+{% macro field_error(name, errors) %}
+{% if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+{% endmacro %}
+
+{% macro text_field(name, label, errors, value="", type="text", autocomplete="off", help="") %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  {% if help %}<p class="help" id="{{ name }}-help">{{ help }}</p>{% endif %}
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" autocomplete="{{ autocomplete }}" required
+    {%- if help or errors.get(name) %} aria-describedby="{% if help %}{{ name }}-help {% endif %}{% if errors.get(name) %}{{ name }}-error{% endif %}"{% endif %}
+    {%- if errors.get(name) %} aria-invalid="true"{% endif %}>
+  {{ field_error(name, errors) }}
+</div>
+{% endmacro %}
+
+{% macro error_summary(errors) %}
+{% if errors %}
+<div class="notice notice-error" role="alert">
+  <p>Check the form:</p>
+  <ul>{% for name, message in errors.items() %}<li><a href="#{{ name }}">{{ message }}</a></li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endmacro %}

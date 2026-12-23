@@ -1,9 +1,32 @@
 """The shared Jinja environment. Autoescaping is on for every .html template."""
 
 from pathlib import Path
+from typing import Any
 
+from fastapi import Request
 from fastapi.templating import Jinja2Templates
+
+from app.models import Role
+from app.security.csrf import csrf_token
+from app.services.sessions import Viewer
 
 APP_DIR = Path(__file__).parent
 
-templates = Jinja2Templates(directory=APP_DIR / "templates")
+NAVIGATION: tuple[tuple[str, str, frozenset[Role]], ...] = (
+    ("/audit", "Audit log", frozenset({Role.ADMIN, Role.AUDITOR})),
+    ("/users", "Users", frozenset({Role.ADMIN})),
+)
+
+
+def _page_context(request: Request) -> dict[str, Any]:  # Any: Jinja values have no fixed type
+    viewer: Viewer | None = getattr(request.state, "viewer", None)
+    return {
+        "viewer": viewer,
+        "navigation": [
+            (path, label) for path, label, roles in NAVIGATION if viewer and viewer.role in roles
+        ],
+        "csrf_token": csrf_token(request),
+    }
+
+
+templates = Jinja2Templates(directory=APP_DIR / "templates", context_processors=[_page_context])

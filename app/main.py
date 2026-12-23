@@ -7,11 +7,16 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.config import Settings, get_settings
-from app.db import build_engine
-from app.errors import register_error_handlers
-from app.routes import health, home
+from app.db import build_engine, build_session_factory
+from app.error_pages import register_error_handlers
+from app.routes import audit, auth, health, home, users
+from app.security.access import check_every_route
 from app.security.headers import add_security_headers
+from app.services.sign_in import SignInLimits
 from app.templating import APP_DIR
+
+# Large enough for any form. File uploads will set their own limit.
+MAX_BODY_BYTES = 64 * 1024
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -30,13 +35,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
         openapi_url=None,
         lifespan=lifespan,
+        max_body_size=MAX_BODY_BYTES,
     )
     app.state.settings = settings
     app.state.engine = engine
+    app.state.session_factory = build_session_factory(engine)
+    app.state.sign_in_limits = SignInLimits()
 
     app.middleware("http")(add_security_headers)
     register_error_handlers(app)
     app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
-    app.include_router(health.router)
-    app.include_router(home.router)
+    for area in (health, auth, home, users, audit):
+        app.include_router(area.router)
+    check_every_route(app)
     return app

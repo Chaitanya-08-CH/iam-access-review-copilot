@@ -5,12 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} | Access Review</title>
   <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar"><a class="product" href="/">Access Review</a></header>
-  <main id="main" class="content" tabindex="-1">
-    {% block content %}{% endblock %}
-  </main>
+  <header class="topbar">
+    <a class="product" href="/">Access Review</a>
+    {% if viewer %}
+    <button type="button" class="button menu-button" data-menu-button aria-controls="menu" aria-expanded="false" hidden>Menu</button>
+    <div class="who">
+      <span>{{ viewer.organisation_name }}</span>
+      <span>{{ viewer.display_name }}</span>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button">Sign out</button>
+      </form>
+    </div>
+    {% endif %}
+  </header>
+  <div class="frame">
+    {% if navigation %}
+    <nav id="menu" class="sidebar" aria-label="Main">
+      <ul>
+        {% for path, label in navigation %}
+        <li><a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
+    <main id="main" class="content" tabindex="-1">
+      <h1>{{ self.title() }}</h1>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
 </body>
 </html>

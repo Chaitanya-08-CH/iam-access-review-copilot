@@ -1,0 +1,101 @@
+import pytest
+from fastapi import FastAPI
+from fastapi.routing import APIRoute, iter_route_contexts
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from app.main import create_app
+from app.models import Role
+from app.security.access import Access, Public, check_every_route, declared_access
+from tests.conftest import DemoOrganisation, SignInAs, form_token
+
+ALL = frozenset(Role)
+ADMIN = frozenset({Role.ADMIN})
+ADMIN_AND_AUDITOR = frozenset({Role.ADMIN, Role.AUDITOR})
+
+# The expected roles, written out by hand from API.md. None means public.
+EXPECTED: dict[tuple[str, str], frozenset[Role] | None] = {
+    ("GET", "/health"): None,
+    ("GET", "/login"): None,
+    ("POST", "/login"): None,
+    ("POST", "/logout"): ALL,
+    ("GET", "/"): ALL,
+    ("GET", "/users"): ADMIN,
+    ("POST", "/users"): ADMIN,
+    ("POST", "/users/{user_id}"): ADMIN,
+    ("GET", "/audit"): ADMIN_AND_AUDITOR,
+}
+PROTECTED = [(route, roles) for route, roles in EXPECTED.items() if roles is not None]
+
+
+def test_every_route_declares_the_roles_in_the_api_document(settings: Settings) -> None:
+    found: dict[tuple[str, str], frozenset[Role] | None] = {}
+    for route in iter_route_contexts(create_app(settings).routes):
+        if isinstance(route.original_route, APIRoute):
+            access = declared_access(route.dependant)
+            for method in route.methods or ():
+                key = (method, route.path or "")
+                found[key] = access.roles if isinstance(access, Access) else None
+                assert isinstance(access, Access | Public)
+    assert found == EXPECTED
+
+
+def test_a_route_without_a_declaration_stops_the_app() -> None:
+    app = FastAPI()
+
+    @app.get("/forgotten")
+    def forgotten() -> None: ...
+
+    with pytest.raises(RuntimeError, match="/forgotten does not declare"):
+        check_every_route(app)
+
+
+@pytest.mark.parametrize("role", list(Role))
+def test_each_role_can_open_only_its_routes(
+    alpha: DemoOrganisation, signed_in_as: SignInAs, role: Role
+) -> None:
+    client = signed_in_as(alpha, role)
+    # Any page of this session has the same form token.
+    token = form_token(client, "/" if role is Role.REVIEWER else "/audit")
+    # Signing out comes last, because it ends the session the other checks need.
+    for (method, path), roles in sorted(PROTECTED, key=lambda item: item[0][1] == "/logout"):
+        address = path.replace("{user_id}", str(alpha.user_ids[role]))
+        data = {"csrf_token": token} if method == "POST" else None
+        response = client.request(method, address, data=data)
+        if role in roles:
+            assert response.status_code in (200, 303, 422), (method, path)
+        else:
+            assert response.status_code == 403, (method, path)
+
+
+@pytest.mark.parametrize("route", [route for route, _ in PROTECTED])
+def test_signed_out_visitors_go_to_sign_in(client: TestClient, route: tuple[str, str]) -> None:
+    method, path = route
+    token = form_token(client)
+    data = {"csrf_token": token} if method == "POST" else None
+    response = client.request(method, path.replace("{user_id}", "1"), data=data)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/login"
+
+
+@pytest.mark.parametrize("path", ["/login", "/logout", "/users", "/users/1"])
+@pytest.mark.parametrize("token", [None, "", "0" * 64, "é"])
+def test_forms_need_a_valid_token(
+    alpha: DemoOrganisation, signed_in_as: SignInAs, path: str, token: str | None
+) -> None:
+    client = signed_in_as(alpha, Role.ADMIN)
+    data = {"other": "value"} if token is None else {"csrf_token": token}
+    assert client.post(path, data=data).status_code == 400
+
+
+def test_a_form_token_from_another_browser_is_refused(settings: Settings) -> None:
+    app = create_app(settings)
+    with TestClient(app) as one, TestClient(app) as other:
+        token = form_token(one)
+        form_token(other)
+        assert other.post("/login", data={"csrf_token": token}).status_code == 400
+
+
+def test_oversized_requests_are_refused(client: TestClient) -> None:
+    data = {"csrf_token": form_token(client), "email": "a" * 70_000}
+    assert client.post("/login", data=data).status_code == 413

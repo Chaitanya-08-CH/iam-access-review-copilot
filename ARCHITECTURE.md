@@ -16,6 +16,7 @@ One Python codebase that runs as two processes: a web app and a background worke
 | Company sign-in | Authlib | Tested OpenID Connect client; sign-in security should not be hand-written |
 | Secret storage | cryptography (AES-256-GCM) | Encrypts connector credentials |
 | Validation | Pydantic 2 | Same models for files, forms and settings |
+| Forms | python-multipart | FastAPI needs it to read form posts |
 | Passwords | argon2-cffi | Current password hashing standard |
 | Styles | One hand-written CSS file with the DESIGN.md tokens | No CSS framework needed |
 | Tests | pytest, Playwright for Python | Unit, route and browser tests |
@@ -71,7 +72,8 @@ One session per request. Services commit once per action, with the audit event i
 
 - Email and password sign-in. Server-side sessions with a random token in a `Secure`, `HttpOnly`, `SameSite=Lax` cookie. Only the token's hash is stored. `Secure` can be turned off for local HTTP only.
 - Sessions end after 30 minutes idle or 8 hours in total.
-- Every route declares its allowed roles. A route without a declaration fails a test.
+- Every route declares its allowed roles in `security/access.py`. The app refuses to start if one doesn't.
+- An admin sets a new user's first password. There is no screen yet for changing a password.
 - Services check that a review item belongs to the reviewer or their current delegate. Any other item returns 404.
 - Company sign-in uses OpenID Connect with the authorization code flow, PKCE, state and nonce. Users are matched by issuer and subject, never by email, because some providers don't verify email addresses.
 - When company sign-in is required, password sign-in is refused for everyone except the emergency admin.
@@ -120,7 +122,7 @@ Services raise typed errors (`NotFound`, `Forbidden`, `Conflict`, `Invalid`). On
 | Outbound requests | Okta, Graph and sign-in addresses must be HTTPS; private and local addresses are refused outside the demo |
 | Audit log | No update or delete path in code, database triggers, hash chain |
 
-The hash chain detects edits. It cannot stop someone with full control of the database from rebuilding the whole chain. The evidence manifest records the final hash so an exported copy can be compared.
+The hash chain detects edits and missing events, except events removed from the very end. It cannot stop someone with full control of the database from rebuilding the whole chain. The evidence manifest records the final hash so an exported copy can be compared.
 
 ## 11. Testing
 

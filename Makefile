@@ -2,6 +2,7 @@
 
 demo: .env  ## Start the app at http://localhost:8000
 	docker compose up --build --detach --wait web
+	docker compose exec --no-TTY web python -m app.commands seed-demo --if-empty
 	@echo "Ready: http://localhost:8000"
 
 stop:  ## Stop the app and keep its data

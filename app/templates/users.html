@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, error_summary, field_error, text_field, words %}
+{% block title %}Users{% endblock %}
+{% block content %}
+{{ error_summary(errors) }}
+<table class="table">
+  <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td data-label="Name">{{ user.display_name }}{% if user.id == viewer.user_id %} (you){% endif %}</td>
+      <td data-label="Email">{{ user.email }}</td>
+      <td data-label="Role">
+        <select form="user-{{ user.id }}" name="role" aria-label="Role for {{ user.display_name }}">
+          {% for role in roles %}<option value="{{ role.value }}"{% if role == user.role %} selected{% endif %}>{{ words(role.value) }}</option>{% endfor %}
+        </select>
+      </td>
+      <td data-label="Status">
+        <select form="user-{{ user.id }}" name="status" aria-label="Status of {{ user.display_name }}">
+          <option value="active"{% if user.is_active %} selected{% endif %}>Active</option>
+          <option value="inactive"{% if not user.is_active %} selected{% endif %}>Inactive</option>
+        </select>
+      </td>
+      <td data-label="Change">
+        <form id="user-{{ user.id }}" method="post" action="/users/{{ user.id }}">
+          {{ csrf(csrf_token) }}
+          <button class="button" aria-label="Save changes to {{ user.display_name }}">Save</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Add a user</h2>
+<form class="form" method="post" action="/users">
+  {{ csrf(csrf_token) }}
+  {{ text_field("display_name", "Name", errors, typed.display_name) }}
+  {{ text_field("email", "Email address", errors, typed.email, "email") }}
+  <div class="field">
+    <label for="role">Role</label>
+    <select id="role" name="role" required{% if errors.role %} aria-invalid="true" aria-describedby="role-error"{% endif %}>
+      <option value="">Choose a role</option>
+      {% for role in roles %}<option value="{{ role.value }}"{% if role.value == typed.role %} selected{% endif %}>{{ words(role.value) }}</option>{% endfor %}
+    </select>
+    {{ field_error("role", errors) }}
+  </div>
+  {{ text_field("password", "First password", errors, "", "password", "new-password", "At least " ~ minimum_length ~ " characters. Give it to the person yourself.") }}
+  <button class="button button-primary">Add user</button>
+</form>
+{% endblock %}

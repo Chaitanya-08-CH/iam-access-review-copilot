@@ -47,7 +47,7 @@ All routes need a session except `/login`, `/sso/*`, `/invite/{token}`, `/health
 | POST `/users/{id}` | Change role or active state | Admin |
 | GET `/health` | Database check | Public, no details |
 
-An admin cannot deactivate or demote the last active admin. A record from another organisation always returns 404.
+An admin cannot deactivate or demote the last active admin. A record from another organisation always returns 404, and so does a malformed ID.
 
 Confirming removals sends the batch's hash. If the batch changed since the preview, the request returns 409 and shows the new preview.
 
@@ -80,8 +80,8 @@ Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavail
 | 403 | Role not allowed |
 | 404 | Not found, or an item assigned to someone else |
 | 409 | Campaign already closed, or closing with undecided items; removal batch changed |
-| 413 | File too large |
-| 422 | Invalid input; the form is shown again with messages |
+| 413 | File too large, or a form above 64 KB |
+| 422 | Invalid input or a wrong email or password; the form is shown again with messages |
 | 429 | Too many attempts |
 | 500 | Unexpected; reference ID only |
 

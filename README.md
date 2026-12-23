@@ -2,7 +2,7 @@
 
 Finds stale and excessive access, then helps managers decide what to remove. A person makes every decision.
 
-**Status: early development.** Phase 1 of 15 is done: the app starts, checks its database and shows its base pages. Reviews are not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+**Status: early development.** Phases 1 and 2 of 15 are done: sign-in, roles, user management, separate organisations and a tamper-evident audit log. Importing access data and reviewing it are not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Try it
 
@@ -12,7 +12,7 @@ You need Docker, Make and OpenSSL.
 make demo
 ```
 
-Open http://localhost:8000. `make stop` stops it, and `make reset` also deletes the demo data.
+It prints the passwords of six demo users in two organisations, once. Open http://localhost:8000 and sign in with one. `make stop` stops it, and `make reset` also deletes the demo data.
 
 ## Develop
 
@@ -25,6 +25,8 @@ docker run --rm -d --name access-review-test -p 5433:5432 -e POSTGRES_PASSWORD=t
 export TEST_DATABASE_URL=postgresql+psycopg://postgres:throwaway@localhost:5433/postgres
 make test
 ```
+
+The tests create their own database and accounts on that server, and remove them afterwards.
 
 ## Documents
 

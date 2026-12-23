@@ -5,7 +5,7 @@ from collections.abc import Awaitable, Callable
 from fastapi import Request
 from fastapi.responses import Response
 
-from app.errors import unexpected_error_page
+from app.error_pages import unexpected_error_page
 
 HEADERS = {
     "Content-Security-Policy": (

@@ -1,15 +1,4 @@
-"""Typed errors raised by services, and the one place that turns errors into pages."""
-
-import logging
-import secrets
-
-from fastapi import FastAPI, Request
-from fastapi.responses import Response
-from starlette.exceptions import HTTPException
-
-from app.templating import templates
-
-logger = logging.getLogger("app")
+"""Typed errors raised by services. app/error_pages.py turns them into pages."""
 
 
 class AppError(Exception):
@@ -45,52 +34,16 @@ class Invalid(AppError):
     title = "Some of the information isn't valid"
     message = "Go back, check what you entered and try again."
 
-
-def _page(
-    request: Request, status: int, title: str, message: str, reference: str | None = None
-) -> Response:
-    return templates.TemplateResponse(
-        request,
-        "error.html",
-        {"title": title, "message": message, "reference": reference},
-        status_code=status,
-    )
+    def __init__(self, message: str | None = None, fields: dict[str, str] | None = None) -> None:
+        super().__init__(message)
+        self.fields = fields or {}
 
 
-def _handle_app_error(request: Request, error: Exception) -> Response:
-    assert isinstance(error, AppError)  # noqa: S101  # registered for AppError only
-    return _page(request, error.status, error.title, error.message)
+class BadRequest(AppError):
+    status = 400
+    title = "This form has expired"
+    message = "Go back, reload the page and send it again."
 
 
-def _handle_http_error(request: Request, error: Exception) -> Response:
-    assert isinstance(error, HTTPException)  # noqa: S101  # registered for HTTPException only
-    if error.status_code == NotFound.status:
-        response = _page(request, error.status_code, NotFound.title, NotFound.message)
-    else:
-        response = _page(
-            request,
-            error.status_code,
-            "This request can't be completed",
-            "Go back to the start page and try again.",
-        )
-    response.headers.update(error.headers or {})
-    return response
-
-
-def unexpected_error_page(request: Request, error: Exception) -> Response:
-    """Log the error under a reference ID. The page shows only the ID, never the details."""
-    reference = secrets.token_hex(4)
-    # The query string is left out because it can hold personal data.
-    logger.error(
-        "Unexpected error %s on %s %s",
-        reference,
-        request.method,
-        request.url.path,
-        exc_info=error,
-    )
-    return _page(request, AppError.status, AppError.title, AppError.message, reference)
-
-
-def register_error_handlers(app: FastAPI) -> None:
-    app.add_exception_handler(AppError, _handle_app_error)
-    app.add_exception_handler(HTTPException, _handle_http_error)
+class SignInRequired(Exception):
+    """The request has no valid session. The browser is sent to the sign-in page."""

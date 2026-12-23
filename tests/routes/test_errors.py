@@ -20,8 +20,8 @@ def client_that_raises(settings: Settings, error: Exception) -> TestClient:
     return TestClient(app)
 
 
-def test_start_page_loads_with_security_headers(client: TestClient) -> None:
-    response = client.get("/")
+def test_pages_load_with_security_headers(client: TestClient) -> None:
+    response = client.get("/login")
     assert response.status_code == 200
     for name, value in HEADERS.items():
         assert response.headers[name] == value
@@ -34,7 +34,7 @@ def test_unknown_address_shows_the_not_found_page(client: TestClient) -> None:
 
 
 def test_wrong_method_keeps_its_status_and_allow_header(client: TestClient) -> None:
-    response = client.post("/")
+    response = client.post("/health")
     assert response.status_code == 405
     assert response.headers["allow"] == "GET"
 

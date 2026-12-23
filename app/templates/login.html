@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, text_field %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+{% if error %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endif %}
+<form class="form" method="post" action="/login">
+  {{ csrf(csrf_token) }}
+  {{ text_field("email", "Email address", {}, email, "email", "username") }}
+  {{ text_field("password", "Password", {}, "", "password", "current-password") }}
+  <button class="button button-primary">Sign in</button>
+</form>
+{% endblock %}

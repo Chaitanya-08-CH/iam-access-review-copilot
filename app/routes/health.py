@@ -4,11 +4,12 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from app.db import is_reachable
+from app.security.access import public
 
 router = APIRouter()
 
 
-@router.get("/health")
+@router.get("/health", dependencies=[public])
 def health(request: Request) -> JSONResponse:
     if is_reachable(request.app.state.engine):
         return JSONResponse({"status": "ok"})
