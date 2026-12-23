@@ -16,6 +16,7 @@ HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Cache-Control": "no-store",
 }
+HTTPS_ONLY = "max-age=31536000"  # one year
 
 
 async def add_security_headers(
@@ -28,4 +29,6 @@ async def add_security_headers(
         response = unexpected_error_page(request, error)
     for name, value in HEADERS.items():
         response.headers.setdefault(name, value)
+    if request.app.state.settings.cookie_secure:
+        response.headers["Strict-Transport-Security"] = HTTPS_ONLY
     return response

@@ -14,6 +14,7 @@ def build_engine(url: str) -> Engine:
     return create_engine(
         url,
         pool_pre_ping=True,
+        hide_parameters=True,  # they can be personal data, and errors end up in the log
         connect_args={"connect_timeout": CONNECT_TIMEOUT_SECONDS},
     )
 

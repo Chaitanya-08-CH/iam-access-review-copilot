@@ -2,10 +2,12 @@
 
 import logging
 import secrets
+import traceback
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import RedirectResponse, Response
+from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException
 
 from app.errors import AppError, Invalid, NotFound, SignInRequired
@@ -56,16 +58,35 @@ def _handle_sign_in_required(request: Request, error: Exception) -> Response:
     return RedirectResponse("/login", status_code=303)
 
 
+def _describe(error: BaseException) -> str:
+    """The traceback, for the log.
+
+    A database repeats the row it refused in its message, and that can be personal data. So
+    for a database error only the place and the error code are kept.
+    """
+    chain: list[BaseException] = []
+    step: BaseException | None = error
+    while step is not None and step not in chain:
+        chain.append(step)
+        step = step.__cause__ or step.__context__
+    database_error = next((found for found in chain if isinstance(found, DBAPIError)), None)
+    if database_error is None:
+        return "".join(traceback.format_exception(error))
+    code = getattr(database_error.orig, "sqlstate", None)
+    kind = type(database_error.orig).__name__
+    return "".join(traceback.format_tb(error.__traceback__)) + f"{kind}, SQLSTATE {code}"
+
+
 def unexpected_error_page(request: Request, error: Exception) -> Response:
     """Log the error under a reference ID. The page shows only the ID, never the details."""
     reference = secrets.token_hex(4)
     # The query string is left out because it can hold personal data.
     logger.error(
-        "Unexpected error %s on %s %s",
+        "Unexpected error %s on %s %s\n%s",
         reference,
         request.method,
         request.url.path,
-        exc_info=error,
+        _describe(error),
     )
     return _page(request, AppError.status, AppError.title, AppError.message, reference)
 

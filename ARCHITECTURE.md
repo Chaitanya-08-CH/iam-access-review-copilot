@@ -108,7 +108,7 @@ The app refuses to start when a required value is missing. `.env.example` lists 
 
 ## 9. Error handling
 
-Services raise typed errors (`NotFound`, `Forbidden`, `Conflict`, `Invalid`). One handler maps them to pages and status codes. Unexpected errors show a reference ID and are logged without request bodies.
+Services raise typed errors (`NotFound`, `Forbidden`, `Conflict`, `Invalid`). One handler maps them to pages and status codes. Unexpected errors show a reference ID and are logged without request bodies. For a database error, the log keeps the place and the error code but not the message, because PostgreSQL repeats the refused row in it.
 
 ## 10. Security boundaries
 
@@ -138,6 +138,14 @@ The hash chain detects edits and missing events, except events removed from the 
 ## 12. Deployment
 
 A Dockerfile and `docker compose up` for the local demo: web, worker, PostgreSQL and a local mail viewer. Migrations run as their own step with their own database account. CI runs lint, types, tests, pip-audit and an image build.
+
+To run it for real people instead of as a demo:
+
+- Put it behind a proxy that handles HTTPS, and leave `COOKIE_SECURE` on. The app then also tells browsers to use only HTTPS.
+- Set `FORWARDED_ALLOW_IPS` to the proxy's address. Otherwise everyone seems to come from one address, and 20 wrong passwords in 15 minutes block sign-in for all.
+- Run one web process, because the attempt limits are counted in its memory.
+- Watch `/health`, which returns 503 when the database can't be reached, and errors in the log.
+- Follow DATABASE.md section 10 for backups.
 
 ## 13. Connectors
 

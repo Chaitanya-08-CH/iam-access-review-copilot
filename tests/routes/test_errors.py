@@ -3,8 +3,10 @@ import re
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 from app.config import Settings
+from app.db import SessionFactory, organisation_session
 from app.errors import AppError, Conflict, Forbidden, Invalid, NotFound
 from app.main import create_app
 from app.security.headers import HEADERS
@@ -25,6 +27,13 @@ def test_pages_load_with_security_headers(client: TestClient) -> None:
     assert response.status_code == 200
     for name, value in HEADERS.items():
         assert response.headers[name] == value
+
+
+def test_browsers_remember_https_when_it_is_required(settings: Settings) -> None:
+    name = "Strict-Transport-Security"
+    assert name not in TestClient(create_app(settings)).get("/login").headers
+    secure = settings.model_copy(update={"cookie_secure": True})
+    assert TestClient(create_app(secure)).get("/login").headers[name] == "max-age=31536000"
 
 
 def test_unknown_address_shows_the_not_found_page(client: TestClient) -> None:
@@ -67,3 +76,26 @@ def test_unexpected_error_shows_only_a_reference_that_is_in_the_log(
     message = caplog.records[-1].getMessage()
     assert found.group(1) in message
     assert "person@example.com" not in message
+
+
+def test_a_database_error_is_logged_without_the_values(
+    settings: Settings, factory: SessionFactory, caplog: pytest.LogCaptureFixture
+) -> None:
+    app = create_app(settings)
+    values = {"name": "Private Name"}
+
+    @app.get("/raise")
+    def break_a_database_rule() -> None:
+        with organisation_session(factory, 1) as db:
+            db.execute(
+                # The database repeats the whole failing row in its message.
+                text("INSERT INTO organisations (id, name) VALUES (1, :name)"),
+                values,
+            )
+
+    with caplog.at_level(logging.ERROR, logger="app"):
+        assert TestClient(app).get("/raise").status_code == 500
+    assert "Private Name" not in caplog.text
+    # Still enough to find the cause.
+    assert "break_a_database_rule" in caplog.text
+    assert "23502" in caplog.text
