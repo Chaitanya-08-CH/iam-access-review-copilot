@@ -68,9 +68,11 @@ main:focus { outline: none; }
   padding: 4px 16px;
   transition: background-color 120ms, color 120ms;
 }
-.button:hover { background: var(--paper); }
+a.button { display: inline-block; text-decoration: none; }
+.button:disabled { background: var(--paper); border-color: var(--rule); color: var(--ink-muted); cursor: default; }
+.button:hover:enabled, a.button:hover { background: var(--paper); }
 .button-primary { background: var(--accent); color: var(--surface); }
-.button-primary:hover { background: var(--ink); }
+.button-primary:hover:enabled, a.button-primary:hover { background: var(--ink); }
 
 .form { max-width: 440px; }
 .field { margin-bottom: 16px; }
@@ -93,6 +95,11 @@ input, select {
 .table { background: var(--surface); border: 1px solid var(--rule); border-collapse: collapse; margin-bottom: 24px; width: 100%; }
 .table th, .table td { border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; height: 44px; padding: 8px 12px; text-align: left; }
 .table th { background: var(--surface); position: sticky; top: 0; }
+.table caption { font-weight: 600; padding: 8px 0; text-align: left; }
+.breadcrumb { color: var(--ink-muted); margin-bottom: 4px; }
+.facts { display: grid; gap: 8px 24px; grid-template-columns: max-content 1fr; margin: 0 0 24px; }
+.facts dt { color: var(--ink-muted); }
+.facts dd { margin: 0; max-width: 70ch; }
 .pages { display: flex; gap: 16px; }
 
 .notice {
@@ -132,7 +139,7 @@ input, select {
   .topbar { padding: 8px 16px; }
   .who { margin-left: 0; }
   .content { padding: 16px; }
-  .table, .table tbody, .table tr, .table td { display: block; }
+  .table, .table caption, .table tbody, .table tr, .table td { display: block; }
   .table { background: none; border: 0; }
   .table thead { display: none; }
   .table tr { background: var(--surface); border: 1px solid var(--rule); margin-bottom: 12px; padding: 8px 12px; }

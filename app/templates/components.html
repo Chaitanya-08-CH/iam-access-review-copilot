@@ -8,6 +8,14 @@
 
 {% macro words(value) %}{{ value | replace("_", " ") | capitalize }}{% endmacro %}
 
+{% macro pages(position, address) %}
+<nav class="pages" aria-label="Pages">
+  {% if position.number > 1 %}<a href="{{ address }}page={{ position.number - 1 }}">Newer</a>{% endif %}
+  <span>Page {{ position.number }} of {{ position.last_number }}</span>
+  {% if position.number < position.last_number %}<a href="{{ address }}page={{ position.number + 1 }}">Older</a>{% endif %}
+</nav>
+{% endmacro %}
+
 {% macro csrf(token) %}
 <input type="hidden" name="csrf_token" value="{{ token }}">
 {% endmacro %}

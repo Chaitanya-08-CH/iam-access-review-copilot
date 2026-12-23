@@ -60,7 +60,7 @@ app/
   security/          passwords, sessions, CSRF, permissions
   templates/  static/
 migrations/
-sample_data/         generator and its output
+sample_data/         generator, conflict rules and the list of planted problems
 tests/               unit/  routes/  browser/
 ```
 
@@ -114,7 +114,7 @@ Services raise typed errors (`NotFound`, `Forbidden`, `Conflict`, `Invalid`). On
 | Boundary | Control |
 |---|---|
 | Browser to app | Session, CSRF token on every POST, output escaping, strict Content-Security-Policy |
-| Uploads | CSV only, 5 MB per file, read in memory, never stored under the uploaded name |
+| Uploads | CSV only, 5 MB per file. Kept only in memory or an unnamed temporary file during the import |
 | Exports | Cells starting with `=`, `+`, `-`, `@`, tab or carriage return are prefixed so spreadsheets don't run them |
 | App to AI provider | Reduced data, no tools, checked output |
 | Between organisations | Row-level security, plus an organisation check in services |

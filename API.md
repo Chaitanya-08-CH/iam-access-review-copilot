@@ -17,8 +17,8 @@ All routes need a session except `/login`, `/sso/*`, `/invite/{token}`, `/health
 | GET, POST `/password` | Change your own password; ends your other sessions | All |
 | GET `/` | Redirect to the role's first page | All |
 | GET `/snapshots` | List | Admin, auditor |
-| GET, POST `/snapshots/new` | Import three files, or start a sync | Admin |
-| GET `/snapshots/{id}` | Findings | Admin, auditor |
+| GET, POST `/snapshots/new` | Import three files (release 2.0 adds starting a sync) | Admin |
+| GET `/snapshots/{id}` | Counts, missing data and findings | Admin, auditor |
 | GET `/campaigns` | List | Admin, auditor |
 | GET, POST `/campaigns/new` | Launch | Admin |
 | GET `/campaigns/{id}` | Progress and results | Admin, auditor |
@@ -62,7 +62,11 @@ Confirming removals sends the batch's hash. If the batch changed since the previ
 | accounts.csv | application, username, employee_id, enabled, mfa_enabled, created_on, last_sign_in_on |
 | grants.csv | application, username, entitlement, privileged |
 
-UTF-8 with a header row. Dates are `YYYY-MM-DD`. Booleans are `true` or `false`. An `employee_id` in accounts.csv that has no identity marks the account as orphaned; it is not an import error.
+UTF-8 with a header row. Dates are `YYYY-MM-DD`. Booleans are `true` or `false`. Columns can be in any order, but all of them must be there and no others.
+
+Blank `mfa_enabled` and `last_sign_in_on` mean the system gave no data. Write `never` in `last_sign_in_on` for an account that has never been used. `manager_employee_id` and the `employee_id` of an account may also be blank. No date can be later than the day the files were exported.
+
+Every problem is listed with its file, row and column, up to the first 200, along with the total. An `employee_id` in accounts.csv that has no identity marks the account as orphaned; it is not an import error.
 
 ### Decision form
 `outcome` (`keep` or `revoke`), `reason`, `used_ai_draft`, `csrf_token`.

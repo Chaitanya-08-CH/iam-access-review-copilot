@@ -4,10 +4,12 @@ from fastapi.routing import APIRoute, iter_route_contexts
 from fastapi.testclient import TestClient
 
 from app.config import Settings
+from app.db import SessionFactory
 from app.main import create_app
 from app.models import Role
 from app.security.access import Access, Public, check_every_route, declared_access
 from tests.conftest import DemoOrganisation, SignInAs, form_token
+from tests.routes.test_snapshots import add_snapshot
 
 ALL = frozenset(Role)
 ADMIN = frozenset({Role.ADMIN})
@@ -25,6 +27,10 @@ EXPECTED: dict[tuple[str, str], frozenset[Role] | None] = {
     ("GET", "/users"): ADMIN,
     ("POST", "/users"): ADMIN,
     ("POST", "/users/{user_id}"): ADMIN,
+    ("GET", "/snapshots"): ADMIN_AND_AUDITOR,
+    ("GET", "/snapshots/new"): ADMIN,
+    ("POST", "/snapshots/new"): ADMIN,
+    ("GET", "/snapshots/{snapshot_id}"): ADMIN_AND_AUDITOR,
     ("GET", "/audit"): ADMIN_AND_AUDITOR,
 }
 PROTECTED = [(route, roles) for route, roles in EXPECTED.items() if roles is not None]
@@ -54,14 +60,16 @@ def test_a_route_without_a_declaration_stops_the_app() -> None:
 
 @pytest.mark.parametrize("role", list(Role))
 def test_each_role_can_open_only_its_routes(
-    alpha: DemoOrganisation, signed_in_as: SignInAs, role: Role
+    alpha: DemoOrganisation, signed_in_as: SignInAs, factory: SessionFactory, role: Role
 ) -> None:
+    snapshot_id = add_snapshot(factory, alpha, "December")
     client = signed_in_as(alpha, role)
     # Any page of this session has the same form token.
     token = form_token(client, "/" if role is Role.REVIEWER else "/audit")
     # Signing out comes last, because it ends the session the other checks need.
     for (method, path), roles in sorted(PROTECTED, key=lambda item: item[0][1] == "/logout"):
         address = path.replace("{user_id}", str(alpha.user_ids[role]))
+        address = address.replace("{snapshot_id}", str(snapshot_id))
         data = {"csrf_token": token} if method == "POST" else None
         response = client.request(method, address, data=data)
         if role in roles:
@@ -75,12 +83,16 @@ def test_signed_out_visitors_go_to_sign_in(client: TestClient, route: tuple[str,
     method, path = route
     token = form_token(client)
     data = {"csrf_token": token} if method == "POST" else None
-    response = client.request(method, path.replace("{user_id}", "1"), data=data)
+    response = client.request(
+        method, path.replace("{user_id}", "1").replace("{snapshot_id}", "1"), data=data
+    )
     assert response.status_code == 303
     assert response.headers["location"] == "/login"
 
 
-@pytest.mark.parametrize("path", ["/login", "/logout", "/password", "/users", "/users/1"])
+@pytest.mark.parametrize(
+    "path", ["/login", "/logout", "/password", "/snapshots/new", "/users", "/users/1"]
+)
 @pytest.mark.parametrize("token", [None, "", "0" * 64, "é"])
 def test_forms_need_a_valid_token(
     alpha: DemoOrganisation, signed_in_as: SignInAs, path: str, token: str | None

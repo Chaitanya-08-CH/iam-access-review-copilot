@@ -13,6 +13,7 @@ from app.services.sessions import Viewer
 APP_DIR = Path(__file__).parent
 
 NAVIGATION: tuple[tuple[str, str, frozenset[Role]], ...] = (
+    ("/snapshots", "Snapshots", frozenset({Role.ADMIN, Role.AUDITOR})),
     ("/audit", "Audit log", frozenset({Role.ADMIN, Role.AUDITOR})),
     ("/users", "Users", frozenset({Role.ADMIN})),
 )

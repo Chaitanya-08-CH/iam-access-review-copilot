@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from sqlalchemy import text
 
@@ -10,11 +11,17 @@ from app.db import SessionFactory, build_engine, build_session_factory, organisa
 from app.errors import AppError, Invalid
 from app.models import Role
 from app.security.passwords import generate_password
+from app.services.imports import SnapshotFiles
 from app.services.organisations import create_organisation
+from app.services.snapshots import import_snapshot
 from app.services.users import create_user
 
 DEMO_ORGANISATIONS = {"Northwind Demo": "northwind.example", "Contoso Demo": "contoso.example"}
 DEMO_USERS = {Role.REVIEWER: "Riley Reviewer", Role.AUDITOR: "Avery Auditor"}
+
+SAMPLES = Path(__file__).parent / "static" / "samples"
+SAMPLE_DOMAIN = "northwind.example"
+SAMPLE_TAKEN_ON = "2026-12-01"
 
 
 def seed_demo(factory: SessionFactory, *, if_empty: bool = False) -> None:
@@ -48,7 +55,24 @@ def seed_demo(factory: SessionFactory, *, if_empty: bool = False) -> None:
                     password=password,
                 )
             print(f"  {role.value}@{domain}  {password}")
+        add_sample_snapshot(factory, organisation_id, domain)
     print("\nThese passwords are shown only once.")
+
+
+def add_sample_snapshot(factory: SessionFactory, organisation_id: int, domain: str) -> None:
+    def read(name: str) -> bytes:
+        # The same people get the organisation's own email addresses, so they match its users.
+        return (SAMPLES / name).read_bytes().replace(SAMPLE_DOMAIN.encode(), domain.encode())
+
+    with organisation_session(factory, organisation_id) as db:
+        import_snapshot(
+            db,
+            organisation_id=organisation_id,
+            actor_id=None,
+            name="Sample data",
+            taken_on=SAMPLE_TAKEN_ON,
+            files=SnapshotFiles(read("identities.csv"), read("accounts.csv"), read("grants.csv")),
+        )
 
 
 def create_organisation_with_admin(

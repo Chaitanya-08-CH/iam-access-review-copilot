@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ summary.snapshot.name }}{% endblock %}
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/snapshots">Snapshots</a></nav>{% endblock %}
+{% block content %}
+<dl class="facts">
+  <dt>Data from</dt><dd>{{ summary.snapshot.taken_on }}</dd>
+  <dt>Imported</dt><dd>{{ summary.snapshot.imported_at.strftime("%Y-%m-%d %H:%M") }} UTC by {{ summary.imported_by or "a setup command" }}</dd>
+  <dt>People</dt><dd>{{ "{:,}".format(summary.identities) }}</dd>
+  <dt>Accounts</dt><dd>{{ "{:,}".format(summary.accounts) }}, of which {{ summary.without_owner }} match no person</dd>
+  <dt>Grants</dt><dd>{{ "{:,}".format(summary.grants) }}</dd>
+  <dt>Missing data</dt><dd>Accounts with unknown MFA: {{ summary.unknown_mfa }}. Accounts with an unknown last sign-in: {{ summary.unknown_sign_in }}. The checks that need this data will skip them.</dd>
+</dl>
+<h2>Findings</h2>
+<p>The checks for risky access are not built yet.</p>
+{% endblock %}

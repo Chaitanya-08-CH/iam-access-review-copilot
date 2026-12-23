@@ -9,7 +9,7 @@ from app.templating import templates
 
 router = APIRouter()
 
-FIRST_PAGE = {Role.ADMIN: "/users", Role.AUDITOR: "/audit"}
+FIRST_PAGE = {Role.ADMIN: "/snapshots", Role.AUDITOR: "/audit"}
 
 
 @router.get("/")

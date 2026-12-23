@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "components.html" import csrf, error_summary, field_error, text_field %}
+{% block title %}Import a snapshot{% endblock %}
+{% block breadcrumb %}<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/snapshots">Snapshots</a></nav>{% endblock %}
+{% block content %}
+{{ error_summary(errors) }}
+{% if rejected %}
+<div class="notice notice-error" role="alert">{{ rejected.message }}</div>
+<table class="table">
+  <caption>{% if rejected.total > rejected.problems | length %}The first {{ rejected.problems | length }} of {{ "{:,}".format(rejected.total) }} problems{% else %}{{ rejected.total }} problem{{ "" if rejected.total == 1 else "s" }}{% endif %}</caption>
+  <thead><tr><th scope="col">File</th><th scope="col">Row</th><th scope="col">Column</th><th scope="col">Problem</th></tr></thead>
+  <tbody>
+    {% for problem in rejected.problems %}
+    <tr>
+      <td data-label="File">{{ problem.file }}</td>
+      <td data-label="Row">{{ problem.row or "Whole file" }}</td>
+      <td data-label="Column">{{ problem.column or "Whole row" }}</td>
+      <td data-label="Problem">{{ problem.message }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<p>Export these three files on the same day. If any row has a problem, nothing is imported and every problem is listed.</p>
+<form class="form" method="post" action="/snapshots/new" enctype="multipart/form-data" data-busy-text="Importing">
+  {{ csrf(csrf_token) }}
+  {{ text_field("name", "Name", errors, typed.name, help="For example: December 2026") }}
+  {{ text_field("taken_on", "Day the files were exported", errors, typed.taken_on, "date") }}
+  {% for field, file, columns in files %}
+  <div class="field">
+    <label for="{{ field }}">{{ file }}</label>
+    <p class="help" id="{{ field }}-help">Columns: {{ columns | join(", ") }}. <a href="/static/samples/{{ file }}" download>Download a sample {{ file }}</a></p>
+    <input id="{{ field }}" name="{{ field }}" type="file" accept=".csv,text/csv" required aria-describedby="{{ field }}-help{% if errors.get(field) %} {{ field }}-error{% endif %}"{% if errors.get(field) %} aria-invalid="true"{% endif %}>
+    {{ field_error(field, errors) }}
+  </div>
+  {% endfor %}
+  <button class="button button-primary">Import</button>
+</form>
+{% endblock %}

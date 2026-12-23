@@ -20,7 +20,9 @@ def change(engine: Engine, statement: str) -> None:
         connection.execute(text(statement))
 
 
-@pytest.mark.parametrize(("role", "first_page"), [(Role.ADMIN, "/users"), (Role.AUDITOR, "/audit")])
+@pytest.mark.parametrize(
+    ("role", "first_page"), [(Role.ADMIN, "/snapshots"), (Role.AUDITOR, "/audit")]
+)
 def test_sign_in_opens_the_first_page_of_the_role(
     alpha: DemoOrganisation, signed_in_as: SignInAs, role: Role, first_page: str
 ) -> None:

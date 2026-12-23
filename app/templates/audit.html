@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% from "components.html" import notice, words %}
+{% from "components.html" import notice, pages, words %}
 {% block title %}Audit log{% endblock %}
-{% macro page_link(number, label) %}<a href="/audit?page={{ number }}{% if chosen %}&amp;action={{ chosen.value }}{% endif %}">{{ label }}</a>{% endmacro %}
 {% block content %}
 {% if verification.is_intact %}
 {{ notice("Verified: none of the " ~ verification.event_count ~ " events has been changed.", "success") }}
@@ -32,11 +31,7 @@
     {% endfor %}
   </tbody>
 </table>
-<nav class="pages" aria-label="Pages">
-  {% if page.number > 1 %}{{ page_link(page.number - 1, "Newer") }}{% endif %}
-  <span>Page {{ page.number }} of {{ page.last_number }}</span>
-  {% if page.number < page.last_number %}{{ page_link(page.number + 1, "Older") }}{% endif %}
-</nav>
+{{ pages(page.position, "/audit?" ~ ("action=" ~ chosen.value ~ "&" if chosen else "")) }}
 {% else %}
 <p>No events of this kind yet.</p>
 {% endif %}

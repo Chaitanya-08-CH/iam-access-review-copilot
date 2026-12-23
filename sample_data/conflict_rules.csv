@@ -1,0 +1,6 @@
+application_a,entitlement_a,application_b,entitlement_b,reason
+Finance ERP,Create supplier,Finance ERP,Approve payment,One person could set up a fake supplier and pay it.
+Finance ERP,Post journal,Finance ERP,Approve payment,One person could pay an invoice and hide it in the books.
+HR System,Edit employee,HR System,Run payroll,One person could add a fake employee and pay them.
+Source Control,Write code,Cloud Console,Deploy,One person could put unreviewed code into production.
+Support Desk,Refund customer,CRM,Edit customers,One person could change a customer's details and refund themselves.

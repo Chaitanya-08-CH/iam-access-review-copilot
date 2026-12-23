@@ -7,15 +7,13 @@ from fastapi.responses import RedirectResponse, Response
 
 from app.errors import Invalid
 from app.models import Role
+from app.routes.ids import MAX_ID
 from app.security.access import AdminOnly, SignedIn
 from app.security.passwords import MIN_PASSWORD_LENGTH
 from app.services import users as service
 from app.templating import templates
 
 router = APIRouter()
-
-# The largest ID the database can hold. Anything above it can't exist.
-MAX_ID = 2**63 - 1
 
 
 def _page(

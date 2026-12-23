@@ -2,7 +2,7 @@
 
 Finds stale and excessive access, then helps managers decide what to remove. A person makes every decision.
 
-**Status: early development.** Phases 1 and 2 of 15 are done: sign-in, roles, user management, separate organisations and a tamper-evident audit log. Importing access data and reviewing it are not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+**Status: early development.** Phases 1 to 3 of 15 are done: sign-in, roles, user management, separate organisations, a tamper-evident audit log and CSV import. Finding risky access and reviewing it are not built yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
 ## Try it
 
@@ -27,6 +27,10 @@ make test
 ```
 
 The tests create their own database and accounts on that server, and remove them afterwards.
+
+## Sample data
+
+The demo company is invented. `uv run python -m sample_data.generate` writes its three import files to `app/static/samples/`, and the list of planted problems to `sample_data/truth.json`. The same seed always gives the same files.
 
 ## Documents
 

@@ -6,7 +6,7 @@ PostgreSQL 17. IDs are `bigint` identity columns. Times are `timestamptz` in UTC
 
 **Every table except `organisations` and `jobs` has `organisation_id`** (FK organisations, required), even where it is not repeated below. Foreign keys between these tables include it, so a row can never point into another organisation. "Unique" means unique within the organisation unless stated.
 
-Columns and tables marked for release 2.0 below are added by the phase that uses them: `removal_batch_limit`, `sso_required`, `sso_subject`, `is_emergency_admin`. Until company sign-in exists, `password_hash` is required.
+Columns and tables marked for release 2.0 below are added by the phase that uses them: `removal_batch_limit`, `sso_required`, `sso_subject`, `is_emergency_admin`, `connector_id` and `external_id`. Until company sign-in exists, `password_hash` is required.
 
 ## 2. ER diagram
 
@@ -74,7 +74,7 @@ erDiagram
 | name | text | unique |
 | source | text | `csv` or `connectors` |
 | taken_on | date | required; dormancy is measured from it |
-| imported_by | bigint | FK users |
+| imported_by | bigint | FK users, null for the setup command |
 | imported_at | timestamptz | required |
 
 ### identities
@@ -303,11 +303,11 @@ Names, emails and access data are personal data. Real exports must never be comm
 
 ## 8. Append-only audit
 
-Triggers reject updates and deletes on `audit_events` and `decisions`. Each hash covers the event's fields plus the previous hash in the same organisation. Writing an event locks the organisation's chain briefly, so the order is always clear. A failed sign-in with an unknown email belongs to no organisation, so it goes to the server log without the address.
+Triggers reject updates and deletes on `audit_events` and `decisions`, and on the four snapshot tables (`snapshots`, `identities`, `accounts`, `grants`). Each hash covers the event's fields plus the previous hash in the same organisation. Writing an event locks the organisation's chain briefly, so the order is always clear. A failed sign-in with an unknown email belongs to no organisation, so it goes to the server log without the address.
 
 ## 9. Migrations and seed data
 
-Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with three demo users. Conflict rules and a synthetic snapshot are added in phases 3 and 4. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
+Alembic migrations, one per change, tested from an empty database in CI. A seed command creates two demo organisations, so separation can be seen, each with three demo users and a synthetic snapshot. Conflict rules are added in phase 4. It prints generated passwords once and refuses to run on a database that has users. A second command creates a real organisation and its first admin.
 
 ## 10. Backup and recovery
 

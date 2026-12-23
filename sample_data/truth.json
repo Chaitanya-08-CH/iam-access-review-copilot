@@ -1,0 +1,437 @@
+{
+  "taken_on": "2026-12-01",
+  "dormant_days": 90,
+  "findings": [
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "omar.haddad.320"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "sofia.garcia.319"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "kavya.cohen.318"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "leo.eriksen.317"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "milo.brooks.316"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "LEAVER_ACTIVE",
+      "accounts": [
+        [
+          "Workspace",
+          "wren.haddad.315"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "PRIV_NO_MFA",
+      "accounts": [
+        [
+          "Finance ERP",
+          "priya.khan.314"
+        ]
+      ],
+      "grants": [
+        [
+          "Finance ERP",
+          "priya.khan.314",
+          "ERP admin"
+        ]
+      ]
+    },
+    {
+      "rule": "PRIV_NO_MFA",
+      "accounts": [
+        [
+          "Cloud Console",
+          "kavya.ito.313"
+        ]
+      ],
+      "grants": [
+        [
+          "Cloud Console",
+          "kavya.ito.313",
+          "Cloud admin"
+        ]
+      ]
+    },
+    {
+      "rule": "PRIV_NO_MFA",
+      "accounts": [
+        [
+          "Source Control",
+          "kim.torres.312"
+        ]
+      ],
+      "grants": [
+        [
+          "Source Control",
+          "kim.torres.312",
+          "Organisation owner"
+        ]
+      ]
+    },
+    {
+      "rule": "PRIV_NO_MFA",
+      "accounts": [
+        [
+          "HR System",
+          "emeka.ito.311"
+        ]
+      ],
+      "grants": [
+        [
+          "HR System",
+          "emeka.ito.311",
+          "HR admin"
+        ]
+      ]
+    },
+    {
+      "rule": "PRIV_NO_MFA",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "mei.mensah.310"
+        ]
+      ],
+      "grants": [
+        [
+          "Data Warehouse",
+          "mei.mensah.310",
+          "Warehouse admin"
+        ]
+      ]
+    },
+    {
+      "rule": "SOD_CONFLICT",
+      "accounts": [
+        [
+          "Finance ERP",
+          "farah.fischer.309"
+        ]
+      ],
+      "grants": [
+        [
+          "Finance ERP",
+          "farah.fischer.309",
+          "Create supplier"
+        ],
+        [
+          "Finance ERP",
+          "farah.fischer.309",
+          "Approve payment"
+        ]
+      ]
+    },
+    {
+      "rule": "SOD_CONFLICT",
+      "accounts": [
+        [
+          "Finance ERP",
+          "wren.banerjee.308"
+        ]
+      ],
+      "grants": [
+        [
+          "Finance ERP",
+          "wren.banerjee.308",
+          "Post journal"
+        ],
+        [
+          "Finance ERP",
+          "wren.banerjee.308",
+          "Approve payment"
+        ]
+      ]
+    },
+    {
+      "rule": "SOD_CONFLICT",
+      "accounts": [
+        [
+          "HR System",
+          "kavya.moreau.307"
+        ]
+      ],
+      "grants": [
+        [
+          "HR System",
+          "kavya.moreau.307",
+          "Edit employee"
+        ],
+        [
+          "HR System",
+          "kavya.moreau.307",
+          "Run payroll"
+        ]
+      ]
+    },
+    {
+      "rule": "SOD_CONFLICT",
+      "accounts": [
+        [
+          "Source Control",
+          "leo.eriksen.306"
+        ],
+        [
+          "Cloud Console",
+          "leo.eriksen.306"
+        ]
+      ],
+      "grants": [
+        [
+          "Source Control",
+          "leo.eriksen.306",
+          "Write code"
+        ],
+        [
+          "Cloud Console",
+          "leo.eriksen.306",
+          "Deploy"
+        ]
+      ]
+    },
+    {
+      "rule": "SOD_CONFLICT",
+      "accounts": [
+        [
+          "Support Desk",
+          "sam.jensen.305"
+        ],
+        [
+          "CRM",
+          "sam.jensen.305"
+        ]
+      ],
+      "grants": [
+        [
+          "Support Desk",
+          "sam.jensen.305",
+          "Refund customer"
+        ],
+        [
+          "CRM",
+          "sam.jensen.305",
+          "Edit customers"
+        ]
+      ]
+    },
+    {
+      "rule": "ORPHAN_ACCOUNT",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "svc.backup"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "ORPHAN_ACCOUNT",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "svc.build"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "ORPHAN_ACCOUNT",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "svc.old-intern"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "ORPHAN_ACCOUNT",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "svc.report"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "ORPHAN_ACCOUNT",
+      "accounts": [
+        [
+          "Data Warehouse",
+          "svc.test-user"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "REVOKED_STILL_PRESENT",
+      "accounts": [
+        [
+          "Travel",
+          "leo.bianchi.304"
+        ]
+      ],
+      "grants": [
+        [
+          "Travel",
+          "leo.bianchi.304",
+          "Book travel"
+        ]
+      ]
+    },
+    {
+      "rule": "REVOKED_STILL_PRESENT",
+      "accounts": [
+        [
+          "Travel",
+          "yara.reyes.303"
+        ]
+      ],
+      "grants": [
+        [
+          "Travel",
+          "yara.reyes.303",
+          "Book travel"
+        ]
+      ]
+    },
+    {
+      "rule": "REVOKED_STILL_PRESENT",
+      "accounts": [
+        [
+          "Travel",
+          "omar.kowalski.302"
+        ]
+      ],
+      "grants": [
+        [
+          "Travel",
+          "omar.kowalski.302",
+          "Book travel"
+        ]
+      ]
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "quinn.hansen.301"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "emeka.larsen.300"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "ada.kowalski.299"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "priya.reyes.298"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "diego.ito.297"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "noah.haddad.296"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "kavya.cohen.295"
+        ]
+      ],
+      "grants": []
+    },
+    {
+      "rule": "DORMANT_ACCESS",
+      "accounts": [
+        [
+          "Travel",
+          "carla.reyes.294"
+        ]
+      ],
+      "grants": []
+    }
+  ]
+}

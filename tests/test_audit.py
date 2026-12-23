@@ -122,5 +122,5 @@ def test_pages_hold_fifty_events(alpha: DemoOrganisation, alpha_db: Session) -> 
             object_id=number,
         )
     first, last = audit.list_events(alpha_db, None, 1), audit.list_events(alpha_db, None, 9)
-    assert (len(first.events), first.last_number) == (50, 2)
-    assert (len(last.events), last.number) == (2, 2)
+    assert (len(first.events), first.position.last_number) == (50, 2)
+    assert (len(last.events), last.position.number) == (2, 2)

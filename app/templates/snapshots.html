@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "components.html" import pages %}
+{% block title %}Snapshots{% endblock %}
+{% block content %}
+{% if viewer.role.value == "admin" %}<p><a class="button button-primary" href="/snapshots/new">Import a snapshot</a></p>{% endif %}
+{% if page.snapshots %}
+<table class="table">
+  <thead><tr><th scope="col">Name</th><th scope="col">Data from</th><th scope="col">Imported by</th><th scope="col">Imported (UTC)</th></tr></thead>
+  <tbody>
+    {% for snapshot, imported_by in page.snapshots %}
+    <tr>
+      <td data-label="Name"><a href="/snapshots/{{ snapshot.id }}">{{ snapshot.name }}</a></td>
+      <td data-label="Data from">{{ snapshot.taken_on }}</td>
+      <td data-label="Imported by">{{ imported_by or "Setup command" }}</td>
+      <td data-label="Imported">{{ snapshot.imported_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{{ pages(page.position, "/snapshots?") }}
+{% else %}
+<p>A snapshot is a copy of who has access to what on one day. There are none yet.</p>
+{% endif %}
+{% endblock %}

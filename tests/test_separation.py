@@ -10,7 +10,16 @@ from app.models import Role, User
 from app.services import audit
 from tests.conftest import DemoOrganisation, SignInAs
 
-TABLES = ["organisations", "users", "sessions", "audit_events"]
+TABLES = [
+    "organisations",
+    "users",
+    "sessions",
+    "audit_events",
+    "snapshots",
+    "identities",
+    "accounts",
+    "grants",
+]
 # The job queue is the one planned exception. Its rows hold only IDs. See DATABASE.md.
 WITHOUT_POLICY = {"alembic_version", "jobs"}
 

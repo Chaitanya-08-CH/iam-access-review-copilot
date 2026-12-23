@@ -12,9 +12,9 @@ from sqlalchemy.orm import Session
 
 from app.models import AuditEvent, Organisation, User
 from app.models.audit import Details
+from app.services.paging import PAGE_SIZE, PagePosition, find_page
 
 FIRST_PREVIOUS_HASH = "0" * 64
-PAGE_SIZE = 50
 
 
 class Action(StrEnum):
@@ -23,6 +23,7 @@ class Action(StrEnum):
     SIGN_IN_FAILED = "sign_in_failed"
     SIGNED_OUT = "signed_out"
     PASSWORD_CHANGED = "password_changed"  # noqa: S105  # an event name
+    SNAPSHOT_IMPORTED = "snapshot_imported"
     USER_CREATED = "user_created"
     USER_CHANGED = "user_changed"
 
@@ -113,8 +114,7 @@ def verify(db: Session) -> Verification:
 @dataclass(frozen=True)
 class Page:
     events: Sequence[tuple[AuditEvent, str | None]]  # each with the name of who did it
-    number: int
-    last_number: int
+    position: PagePosition
 
 
 def list_events(db: Session, action: Action | None, page: int) -> Page:
@@ -124,9 +124,8 @@ def list_events(db: Session, action: Action | None, page: int) -> Page:
     if action:
         count_query = count_query.where(AuditEvent.action == action.value)
         query = query.where(AuditEvent.action == action.value)
-    last_number = max(1, -(-(db.scalar(count_query) or 0) // PAGE_SIZE))
-    number = min(max(page, 1), last_number)
+    position = find_page(page, db.scalar(count_query) or 0)
     rows = db.execute(
-        query.order_by(AuditEvent.sequence.desc()).limit(PAGE_SIZE).offset((number - 1) * PAGE_SIZE)
+        query.order_by(AuditEvent.sequence.desc()).limit(PAGE_SIZE).offset(position.offset)
     )
-    return Page([(event, name) for event, name in rows], number, last_number)
+    return Page([(event, name) for event, name in rows], position)

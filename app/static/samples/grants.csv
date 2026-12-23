@@ -1,0 +1,1722 @@
+application,username,entitlement,privileged
+Workspace,admin,Member,false
+Workspace,admin,Shared drives,false
+Travel,admin,Book travel,false
+Source Control,admin,Read code,false
+Cloud Console,admin,View resources,false
+Cloud Console,admin,Deploy,false
+Workspace,reviewer,Member,false
+Workspace,reviewer,Shared drives,false
+Travel,reviewer,Book travel,false
+Finance ERP,reviewer,View ledger,false
+Finance ERP,reviewer,Post journal,false
+Workspace,auditor,Member,false
+Workspace,auditor,Shared drives,false
+Travel,auditor,Book travel,false
+HR System,auditor,View employee,false
+HR System,auditor,Run payroll,false
+Workspace,dana.kowalski.4,Member,false
+Workspace,dana.kowalski.4,Shared drives,false
+Travel,dana.kowalski.4,Book travel,false
+HR System,dana.kowalski.4,View employee,false
+HR System,dana.kowalski.4,Edit employee,false
+Workspace,mei.kaya.5,Member,false
+Workspace,mei.kaya.5,Shared drives,false
+Travel,mei.kaya.5,Book travel,false
+CRM,mei.kaya.5,View customers,false
+Data Warehouse,mei.kaya.5,Query data,false
+Workspace,kim.brooks.6,Member,false
+Workspace,kim.brooks.6,Shared drives,false
+Travel,kim.brooks.6,Book travel,false
+Support Desk,kim.brooks.6,Answer tickets,false
+Support Desk,kim.brooks.6,Refund customer,false
+Workspace,amir.murphy.7,Member,false
+Workspace,amir.murphy.7,Shared drives,false
+Travel,amir.murphy.7,Book travel,false
+Finance ERP,amir.murphy.7,View ledger,false
+Finance ERP,amir.murphy.7,Approve payment,false
+Workspace,priya.cohen.8,Member,false
+Workspace,priya.cohen.8,Shared drives,false
+Travel,priya.cohen.8,Book travel,false
+Source Control,priya.cohen.8,Read code,false
+Source Control,priya.cohen.8,Write code,false
+Data Warehouse,priya.cohen.8,Query data,false
+Workspace,milo.tanaka.9,Member,false
+Workspace,milo.tanaka.9,Shared drives,false
+Travel,milo.tanaka.9,Book travel,false
+Source Control,milo.tanaka.9,Read code,false
+Cloud Console,milo.tanaka.9,View resources,false
+Cloud Console,milo.tanaka.9,Deploy,false
+Workspace,bella.schmidt.10,Member,false
+Workspace,bella.schmidt.10,Shared drives,false
+Travel,bella.schmidt.10,Book travel,false
+HR System,bella.schmidt.10,View employee,false
+HR System,bella.schmidt.10,Edit employee,false
+Workspace,hana.cohen.11,Member,false
+Workspace,hana.cohen.11,Shared drives,false
+Travel,hana.cohen.11,Book travel,false
+CRM,hana.cohen.11,View customers,false
+Data Warehouse,hana.cohen.11,Query data,false
+Workspace,yara.santos.12,Member,false
+Workspace,yara.santos.12,Shared drives,false
+Travel,yara.santos.12,Book travel,false
+Support Desk,yara.santos.12,Answer tickets,false
+Support Desk,yara.santos.12,Refund customer,false
+Workspace,ana.eriksen.13,Member,false
+Workspace,ana.eriksen.13,Shared drives,false
+Travel,ana.eriksen.13,Book travel,false
+Finance ERP,ana.eriksen.13,View ledger,false
+Finance ERP,ana.eriksen.13,Post journal,false
+Workspace,felix.kaya.14,Member,false
+Workspace,felix.kaya.14,Shared drives,false
+Travel,felix.kaya.14,Book travel,false
+Source Control,felix.kaya.14,Read code,false
+Source Control,felix.kaya.14,Write code,false
+Data Warehouse,felix.kaya.14,Query data,false
+Workspace,jamal.lopez.15,Member,false
+Workspace,jamal.lopez.15,Shared drives,false
+Travel,jamal.lopez.15,Book travel,false
+Source Control,jamal.lopez.15,Read code,false
+Cloud Console,jamal.lopez.15,View resources,false
+Cloud Console,jamal.lopez.15,Deploy,false
+Workspace,omar.bianchi.16,Member,false
+Workspace,omar.bianchi.16,Shared drives,false
+Travel,omar.bianchi.16,Book travel,false
+HR System,omar.bianchi.16,View employee,false
+HR System,omar.bianchi.16,Run payroll,false
+Workspace,noah.abbott.17,Member,false
+Workspace,noah.abbott.17,Shared drives,false
+Travel,noah.abbott.17,Book travel,false
+CRM,noah.abbott.17,View customers,false
+CRM,noah.abbott.17,Edit customers,false
+Workspace,felix.jensen.18,Member,false
+Workspace,felix.jensen.18,Shared drives,false
+Travel,felix.jensen.18,Book travel,false
+CRM,felix.jensen.18,View customers,false
+Support Desk,felix.jensen.18,Answer tickets,false
+Workspace,yusuf.torres.19,Member,false
+Workspace,yusuf.torres.19,Shared drives,false
+Travel,yusuf.torres.19,Book travel,false
+Finance ERP,yusuf.torres.19,View ledger,false
+Finance ERP,yusuf.torres.19,Post journal,false
+Workspace,tess.dubois.20,Member,false
+Workspace,tess.dubois.20,Shared drives,false
+Travel,tess.dubois.20,Book travel,false
+Source Control,tess.dubois.20,Read code,false
+Source Control,tess.dubois.20,Write code,false
+Data Warehouse,tess.dubois.20,Query data,false
+Workspace,quinn.okafor.21,Member,false
+Workspace,quinn.okafor.21,Shared drives,false
+Travel,quinn.okafor.21,Book travel,false
+Source Control,quinn.okafor.21,Read code,false
+Cloud Console,quinn.okafor.21,View resources,false
+Cloud Console,quinn.okafor.21,Deploy,false
+Workspace,ben.becker.22,Member,false
+Workspace,ben.becker.22,Shared drives,false
+Travel,ben.becker.22,Book travel,false
+HR System,ben.becker.22,View employee,false
+HR System,ben.becker.22,Run payroll,false
+Workspace,kavya.larsen.23,Member,false
+Workspace,kavya.larsen.23,Shared drives,false
+Travel,kavya.larsen.23,Book travel,false
+CRM,kavya.larsen.23,View customers,false
+Data Warehouse,kavya.larsen.23,Query data,false
+Workspace,emeka.eriksen.24,Member,false
+Workspace,emeka.eriksen.24,Shared drives,false
+Travel,emeka.eriksen.24,Book travel,false
+CRM,emeka.eriksen.24,View customers,false
+Support Desk,emeka.eriksen.24,Answer tickets,false
+Workspace,mei.banerjee.25,Member,false
+Workspace,mei.banerjee.25,Shared drives,false
+Travel,mei.banerjee.25,Book travel,false
+Finance ERP,mei.banerjee.25,View ledger,false
+Finance ERP,mei.banerjee.25,Create supplier,false
+Workspace,yara.haddad.26,Member,false
+Workspace,yara.haddad.26,Shared drives,false
+Travel,yara.haddad.26,Book travel,false
+Source Control,yara.haddad.26,Read code,false
+Source Control,yara.haddad.26,Write code,false
+Data Warehouse,yara.haddad.26,Query data,false
+Workspace,yusuf.garcia.27,Member,false
+Workspace,yusuf.garcia.27,Shared drives,false
+Travel,yusuf.garcia.27,Book travel,false
+Source Control,yusuf.garcia.27,Read code,false
+Cloud Console,yusuf.garcia.27,View resources,false
+Cloud Console,yusuf.garcia.27,Deploy,false
+Workspace,lara.garcia.28,Member,false
+Workspace,lara.garcia.28,Shared drives,false
+Travel,lara.garcia.28,Book travel,false
+HR System,lara.garcia.28,View employee,false
+HR System,lara.garcia.28,Run payroll,false
+Workspace,kavya.schmidt.29,Member,false
+Workspace,kavya.schmidt.29,Shared drives,false
+Travel,kavya.schmidt.29,Book travel,false
+CRM,kavya.schmidt.29,View customers,false
+Data Warehouse,kavya.schmidt.29,Query data,false
+Workspace,chen.hansen.30,Member,false
+Workspace,chen.hansen.30,Shared drives,false
+Travel,chen.hansen.30,Book travel,false
+CRM,chen.hansen.30,View customers,false
+Support Desk,chen.hansen.30,Answer tickets,false
+Workspace,yusuf.garcia.31,Member,false
+Workspace,yusuf.garcia.31,Shared drives,false
+Travel,yusuf.garcia.31,Book travel,false
+Finance ERP,yusuf.garcia.31,View ledger,false
+Finance ERP,yusuf.garcia.31,Create supplier,false
+Workspace,tariq.silva.32,Member,false
+Workspace,tariq.silva.32,Shared drives,false
+Travel,tariq.silva.32,Book travel,false
+Source Control,tariq.silva.32,Read code,false
+Source Control,tariq.silva.32,Write code,false
+Cloud Console,tariq.silva.32,View resources,false
+Workspace,jamal.tanaka.33,Member,false
+Workspace,jamal.tanaka.33,Shared drives,false
+Travel,jamal.tanaka.33,Book travel,false
+Source Control,jamal.tanaka.33,Read code,false
+Cloud Console,jamal.tanaka.33,View resources,false
+Cloud Console,jamal.tanaka.33,Deploy,false
+Workspace,chen.becker.34,Member,false
+Workspace,chen.becker.34,Shared drives,false
+Travel,chen.becker.34,Book travel,false
+HR System,chen.becker.34,View employee,false
+HR System,chen.becker.34,Run payroll,false
+Workspace,ivan.torres.35,Member,false
+Workspace,ivan.torres.35,Shared drives,false
+Travel,ivan.torres.35,Book travel,false
+CRM,ivan.torres.35,View customers,false
+CRM,ivan.torres.35,Edit customers,false
+Workspace,ben.abbott.36,Member,false
+Workspace,ben.abbott.36,Shared drives,false
+Travel,ben.abbott.36,Book travel,false
+Support Desk,ben.abbott.36,Answer tickets,false
+Support Desk,ben.abbott.36,Refund customer,false
+Workspace,amir.larsen.37,Member,false
+Workspace,amir.larsen.37,Shared drives,false
+Travel,amir.larsen.37,Book travel,false
+Finance ERP,amir.larsen.37,View ledger,false
+Finance ERP,amir.larsen.37,Create supplier,false
+Workspace,olga.vega.38,Member,false
+Workspace,olga.vega.38,Shared drives,false
+Travel,olga.vega.38,Book travel,false
+Source Control,olga.vega.38,Read code,false
+Source Control,olga.vega.38,Write code,false
+Cloud Console,olga.vega.38,View resources,false
+Workspace,dana.murphy.39,Member,false
+Workspace,dana.murphy.39,Shared drives,false
+Travel,dana.murphy.39,Book travel,false
+Source Control,dana.murphy.39,Read code,false
+Cloud Console,dana.murphy.39,View resources,false
+Cloud Console,dana.murphy.39,Deploy,false
+Workspace,kim.kowalski.40,Member,false
+Workspace,kim.kowalski.40,Shared drives,false
+Travel,kim.kowalski.40,Book travel,false
+HR System,kim.kowalski.40,View employee,false
+HR System,kim.kowalski.40,Edit employee,false
+Workspace,amir.silva.41,Member,false
+Workspace,amir.silva.41,Shared drives,false
+Travel,amir.silva.41,Book travel,false
+CRM,amir.silva.41,View customers,false
+Data Warehouse,amir.silva.41,Query data,false
+Workspace,dana.banerjee.42,Member,false
+Workspace,dana.banerjee.42,Shared drives,false
+Travel,dana.banerjee.42,Book travel,false
+CRM,dana.banerjee.42,View customers,false
+Support Desk,dana.banerjee.42,Answer tickets,false
+Workspace,diego.moreau.43,Member,false
+Workspace,diego.moreau.43,Shared drives,false
+Travel,diego.moreau.43,Book travel,false
+Finance ERP,diego.moreau.43,View ledger,false
+Finance ERP,diego.moreau.43,Approve payment,false
+Workspace,hana.dubois.44,Member,false
+Workspace,hana.dubois.44,Shared drives,false
+Travel,hana.dubois.44,Book travel,false
+Source Control,hana.dubois.44,Read code,false
+Source Control,hana.dubois.44,Write code,false
+Cloud Console,hana.dubois.44,View resources,false
+Workspace,elena.ito.45,Member,false
+Workspace,elena.ito.45,Shared drives,false
+Travel,elena.ito.45,Book travel,false
+Source Control,elena.ito.45,Read code,false
+Cloud Console,elena.ito.45,View resources,false
+Cloud Console,elena.ito.45,Deploy,false
+Workspace,wren.torres.46,Member,false
+Workspace,wren.torres.46,Shared drives,false
+Travel,wren.torres.46,Book travel,false
+HR System,wren.torres.46,View employee,false
+HR System,wren.torres.46,Edit employee,false
+Workspace,ines.mensah.47,Member,false
+Workspace,ines.mensah.47,Shared drives,false
+Travel,ines.mensah.47,Book travel,false
+CRM,ines.mensah.47,View customers,false
+Data Warehouse,ines.mensah.47,Query data,false
+Workspace,zoe.santos.48,Member,false
+Workspace,zoe.santos.48,Shared drives,false
+Travel,zoe.santos.48,Book travel,false
+CRM,zoe.santos.48,View customers,false
+Support Desk,zoe.santos.48,Answer tickets,false
+Workspace,felix.murphy.49,Member,false
+Workspace,felix.murphy.49,Shared drives,false
+Travel,felix.murphy.49,Book travel,false
+Finance ERP,felix.murphy.49,View ledger,false
+Finance ERP,felix.murphy.49,Approve payment,false
+Workspace,zoe.torres.50,Member,false
+Workspace,zoe.torres.50,Shared drives,false
+Travel,zoe.torres.50,Book travel,false
+Source Control,zoe.torres.50,Read code,false
+Source Control,zoe.torres.50,Write code,false
+Data Warehouse,zoe.torres.50,Query data,false
+Workspace,lara.schmidt.51,Member,false
+Workspace,lara.schmidt.51,Shared drives,false
+Travel,lara.schmidt.51,Book travel,false
+Source Control,lara.schmidt.51,Read code,false
+Cloud Console,lara.schmidt.51,View resources,false
+Cloud Console,lara.schmidt.51,Deploy,false
+Workspace,ines.dubois.52,Member,false
+Workspace,ines.dubois.52,Shared drives,false
+Travel,ines.dubois.52,Book travel,false
+HR System,ines.dubois.52,View employee,false
+HR System,ines.dubois.52,Edit employee,false
+Workspace,tariq.banerjee.53,Member,false
+Workspace,tariq.banerjee.53,Shared drives,false
+Travel,tariq.banerjee.53,Book travel,false
+CRM,tariq.banerjee.53,View customers,false
+Data Warehouse,tariq.banerjee.53,Query data,false
+Workspace,elena.nakamura.54,Member,false
+Workspace,elena.nakamura.54,Shared drives,false
+Travel,elena.nakamura.54,Book travel,false
+Support Desk,elena.nakamura.54,Answer tickets,false
+Support Desk,elena.nakamura.54,Refund customer,false
+Workspace,felix.fischer.55,Member,false
+Workspace,felix.fischer.55,Shared drives,false
+Travel,felix.fischer.55,Book travel,false
+Finance ERP,felix.fischer.55,View ledger,false
+Finance ERP,felix.fischer.55,Approve payment,false
+Workspace,felix.wright.56,Member,false
+Workspace,felix.wright.56,Shared drives,false
+Travel,felix.wright.56,Book travel,false
+Source Control,felix.wright.56,Read code,false
+Source Control,felix.wright.56,Write code,false
+Cloud Console,felix.wright.56,View resources,false
+Workspace,rosa.alvarez.57,Member,false
+Workspace,rosa.alvarez.57,Shared drives,false
+Travel,rosa.alvarez.57,Book travel,false
+Source Control,rosa.alvarez.57,Read code,false
+Cloud Console,rosa.alvarez.57,View resources,false
+Cloud Console,rosa.alvarez.57,Deploy,false
+Workspace,yusuf.yilmaz.58,Member,false
+Workspace,yusuf.yilmaz.58,Shared drives,false
+Travel,yusuf.yilmaz.58,Book travel,false
+HR System,yusuf.yilmaz.58,View employee,false
+HR System,yusuf.yilmaz.58,Edit employee,false
+Workspace,elena.vega.59,Member,false
+Workspace,elena.vega.59,Shared drives,false
+Travel,elena.vega.59,Book travel,false
+CRM,elena.vega.59,View customers,false
+CRM,elena.vega.59,Edit customers,false
+Workspace,ben.nakamura.60,Member,false
+Workspace,ben.nakamura.60,Shared drives,false
+Travel,ben.nakamura.60,Book travel,false
+Support Desk,ben.nakamura.60,Answer tickets,false
+Support Desk,ben.nakamura.60,Refund customer,false
+Workspace,priya.cohen.61,Member,false
+Workspace,priya.cohen.61,Shared drives,false
+Travel,priya.cohen.61,Book travel,false
+Finance ERP,priya.cohen.61,View ledger,false
+Finance ERP,priya.cohen.61,Post journal,false
+Workspace,tess.moreau.62,Member,false
+Workspace,tess.moreau.62,Shared drives,false
+Travel,tess.moreau.62,Book travel,false
+Source Control,tess.moreau.62,Read code,false
+Source Control,tess.moreau.62,Write code,false
+Cloud Console,tess.moreau.62,View resources,false
+Workspace,yusuf.ito.63,Member,false
+Workspace,yusuf.ito.63,Shared drives,false
+Travel,yusuf.ito.63,Book travel,false
+Source Control,yusuf.ito.63,Read code,false
+Cloud Console,yusuf.ito.63,View resources,false
+Cloud Console,yusuf.ito.63,Deploy,false
+Workspace,kavya.garcia.64,Member,false
+Workspace,kavya.garcia.64,Shared drives,false
+Travel,kavya.garcia.64,Book travel,false
+HR System,kavya.garcia.64,View employee,false
+HR System,kavya.garcia.64,Edit employee,false
+Workspace,tess.nakamura.65,Member,false
+Workspace,tess.nakamura.65,Shared drives,false
+Travel,tess.nakamura.65,Book travel,false
+CRM,tess.nakamura.65,View customers,false
+CRM,tess.nakamura.65,Edit customers,false
+Workspace,ivan.mensah.66,Member,false
+Workspace,ivan.mensah.66,Shared drives,false
+Travel,ivan.mensah.66,Book travel,false
+CRM,ivan.mensah.66,View customers,false
+Support Desk,ivan.mensah.66,Answer tickets,false
+Workspace,hana.mensah.67,Member,false
+Workspace,hana.mensah.67,Shared drives,false
+Travel,hana.mensah.67,Book travel,false
+Finance ERP,hana.mensah.67,View ledger,false
+Finance ERP,hana.mensah.67,Create supplier,false
+Workspace,olga.wright.68,Member,false
+Workspace,olga.wright.68,Shared drives,false
+Travel,olga.wright.68,Book travel,false
+Source Control,olga.wright.68,Read code,false
+Source Control,olga.wright.68,Write code,false
+Data Warehouse,olga.wright.68,Query data,false
+Workspace,chen.rossi.69,Member,false
+Workspace,chen.rossi.69,Shared drives,false
+Travel,chen.rossi.69,Book travel,false
+Source Control,chen.rossi.69,Read code,false
+Cloud Console,chen.rossi.69,View resources,false
+Cloud Console,chen.rossi.69,Deploy,false
+Workspace,ivan.singh.70,Member,false
+Workspace,ivan.singh.70,Shared drives,false
+Travel,ivan.singh.70,Book travel,false
+HR System,ivan.singh.70,View employee,false
+HR System,ivan.singh.70,Run payroll,false
+Workspace,omar.reyes.71,Member,false
+Workspace,omar.reyes.71,Shared drives,false
+Travel,omar.reyes.71,Book travel,false
+CRM,omar.reyes.71,View customers,false
+Data Warehouse,omar.reyes.71,Query data,false
+Workspace,amir.hansen.72,Member,false
+Workspace,amir.hansen.72,Shared drives,false
+Travel,amir.hansen.72,Book travel,false
+Support Desk,amir.hansen.72,Answer tickets,false
+Support Desk,amir.hansen.72,Refund customer,false
+Workspace,sofia.haddad.73,Member,false
+Workspace,sofia.haddad.73,Shared drives,false
+Travel,sofia.haddad.73,Book travel,false
+Finance ERP,sofia.haddad.73,View ledger,false
+Finance ERP,sofia.haddad.73,Post journal,false
+Workspace,olga.hansen.74,Member,false
+Workspace,olga.hansen.74,Shared drives,false
+Travel,olga.hansen.74,Book travel,false
+Source Control,olga.hansen.74,Read code,false
+Source Control,olga.hansen.74,Write code,false
+Cloud Console,olga.hansen.74,View resources,false
+Workspace,diego.castro.75,Member,false
+Workspace,diego.castro.75,Shared drives,false
+Travel,diego.castro.75,Book travel,false
+Source Control,diego.castro.75,Read code,false
+Cloud Console,diego.castro.75,View resources,false
+Cloud Console,diego.castro.75,Deploy,false
+Workspace,omar.zhang.76,Member,false
+Workspace,omar.zhang.76,Shared drives,false
+Travel,omar.zhang.76,Book travel,false
+HR System,omar.zhang.76,View employee,false
+HR System,omar.zhang.76,Run payroll,false
+Workspace,priya.lopez.77,Member,false
+Workspace,priya.lopez.77,Shared drives,false
+Travel,priya.lopez.77,Book travel,false
+CRM,priya.lopez.77,View customers,false
+Data Warehouse,priya.lopez.77,Query data,false
+Workspace,olga.haddad.78,Member,false
+Workspace,olga.haddad.78,Shared drives,false
+Travel,olga.haddad.78,Book travel,false
+Support Desk,olga.haddad.78,Answer tickets,false
+Support Desk,olga.haddad.78,Refund customer,false
+Workspace,bella.okafor.79,Member,false
+Workspace,bella.okafor.79,Shared drives,false
+Travel,bella.okafor.79,Book travel,false
+Finance ERP,bella.okafor.79,View ledger,false
+Finance ERP,bella.okafor.79,Create supplier,false
+Workspace,victor.brooks.80,Member,false
+Workspace,victor.brooks.80,Shared drives,false
+Travel,victor.brooks.80,Book travel,false
+Source Control,victor.brooks.80,Read code,false
+Source Control,victor.brooks.80,Write code,false
+Data Warehouse,victor.brooks.80,Query data,false
+Workspace,farah.kaya.81,Member,false
+Workspace,farah.kaya.81,Shared drives,false
+Travel,farah.kaya.81,Book travel,false
+Source Control,farah.kaya.81,Read code,false
+Cloud Console,farah.kaya.81,View resources,false
+Cloud Console,farah.kaya.81,Deploy,false
+Workspace,nadia.santos.82,Member,false
+Workspace,nadia.santos.82,Shared drives,false
+Travel,nadia.santos.82,Book travel,false
+HR System,nadia.santos.82,View employee,false
+HR System,nadia.santos.82,Edit employee,false
+Workspace,sofia.lopez.83,Member,false
+Workspace,sofia.lopez.83,Shared drives,false
+Travel,sofia.lopez.83,Book travel,false
+CRM,sofia.lopez.83,View customers,false
+Data Warehouse,sofia.lopez.83,Query data,false
+Workspace,sofia.eriksen.84,Member,false
+Workspace,sofia.eriksen.84,Shared drives,false
+Travel,sofia.eriksen.84,Book travel,false
+CRM,sofia.eriksen.84,View customers,false
+Support Desk,sofia.eriksen.84,Answer tickets,false
+Workspace,farah.dubois.85,Member,false
+Workspace,farah.dubois.85,Shared drives,false
+Travel,farah.dubois.85,Book travel,false
+Finance ERP,farah.dubois.85,View ledger,false
+Finance ERP,farah.dubois.85,Approve payment,false
+Workspace,farah.becker.86,Member,false
+Workspace,farah.becker.86,Shared drives,false
+Travel,farah.becker.86,Book travel,false
+Source Control,farah.becker.86,Read code,false
+Source Control,farah.becker.86,Write code,false
+Cloud Console,farah.becker.86,View resources,false
+Workspace,quinn.murphy.87,Member,false
+Workspace,quinn.murphy.87,Shared drives,false
+Travel,quinn.murphy.87,Book travel,false
+Source Control,quinn.murphy.87,Read code,false
+Cloud Console,quinn.murphy.87,View resources,false
+Cloud Console,quinn.murphy.87,Deploy,false
+Workspace,omar.abbott.88,Member,false
+Workspace,omar.abbott.88,Shared drives,false
+Travel,omar.abbott.88,Book travel,false
+HR System,omar.abbott.88,View employee,false
+HR System,omar.abbott.88,Edit employee,false
+Workspace,amir.fischer.89,Member,false
+Workspace,amir.fischer.89,Shared drives,false
+Travel,amir.fischer.89,Book travel,false
+CRM,amir.fischer.89,View customers,false
+CRM,amir.fischer.89,Edit customers,false
+Workspace,hana.zhang.90,Member,false
+Workspace,hana.zhang.90,Shared drives,false
+Travel,hana.zhang.90,Book travel,false
+Support Desk,hana.zhang.90,Answer tickets,false
+Support Desk,hana.zhang.90,Refund customer,false
+Workspace,nadia.petrov.91,Member,false
+Workspace,nadia.petrov.91,Shared drives,false
+Travel,nadia.petrov.91,Book travel,false
+Finance ERP,nadia.petrov.91,View ledger,false
+Finance ERP,nadia.petrov.91,Approve payment,false
+Workspace,sofia.vega.92,Member,false
+Workspace,sofia.vega.92,Shared drives,false
+Travel,sofia.vega.92,Book travel,false
+Source Control,sofia.vega.92,Read code,false
+Source Control,sofia.vega.92,Write code,false
+Data Warehouse,sofia.vega.92,Query data,false
+Workspace,zoe.weber.93,Member,false
+Workspace,zoe.weber.93,Shared drives,false
+Travel,zoe.weber.93,Book travel,false
+Source Control,zoe.weber.93,Read code,false
+Cloud Console,zoe.weber.93,View resources,false
+Cloud Console,zoe.weber.93,Deploy,false
+Workspace,sofia.eriksen.94,Member,false
+Workspace,sofia.eriksen.94,Shared drives,false
+Travel,sofia.eriksen.94,Book travel,false
+HR System,sofia.eriksen.94,View employee,false
+HR System,sofia.eriksen.94,Run payroll,false
+Workspace,rosa.petrov.95,Member,false
+Workspace,rosa.petrov.95,Shared drives,false
+Travel,rosa.petrov.95,Book travel,false
+CRM,rosa.petrov.95,View customers,false
+Data Warehouse,rosa.petrov.95,Query data,false
+Workspace,olga.nakamura.96,Member,false
+Workspace,olga.nakamura.96,Shared drives,false
+Travel,olga.nakamura.96,Book travel,false
+CRM,olga.nakamura.96,View customers,false
+Support Desk,olga.nakamura.96,Answer tickets,false
+Workspace,sam.schmidt.97,Member,false
+Workspace,sam.schmidt.97,Shared drives,false
+Travel,sam.schmidt.97,Book travel,false
+Finance ERP,sam.schmidt.97,View ledger,false
+Finance ERP,sam.schmidt.97,Post journal,false
+Workspace,tess.banerjee.98,Member,false
+Workspace,tess.banerjee.98,Shared drives,false
+Travel,tess.banerjee.98,Book travel,false
+Source Control,tess.banerjee.98,Read code,false
+Source Control,tess.banerjee.98,Write code,false
+Cloud Console,tess.banerjee.98,View resources,false
+Workspace,victor.reyes.99,Member,false
+Workspace,victor.reyes.99,Shared drives,false
+Travel,victor.reyes.99,Book travel,false
+Source Control,victor.reyes.99,Read code,false
+Cloud Console,victor.reyes.99,View resources,false
+Cloud Console,victor.reyes.99,Deploy,false
+Workspace,emeka.silva.100,Member,false
+Workspace,emeka.silva.100,Shared drives,false
+Travel,emeka.silva.100,Book travel,false
+HR System,emeka.silva.100,View employee,false
+HR System,emeka.silva.100,Run payroll,false
+Workspace,dana.mensah.101,Member,false
+Workspace,dana.mensah.101,Shared drives,false
+Travel,dana.mensah.101,Book travel,false
+CRM,dana.mensah.101,View customers,false
+CRM,dana.mensah.101,Edit customers,false
+Workspace,hugo.novak.102,Member,false
+Workspace,hugo.novak.102,Shared drives,false
+Travel,hugo.novak.102,Book travel,false
+CRM,hugo.novak.102,View customers,false
+Support Desk,hugo.novak.102,Answer tickets,false
+Workspace,farah.patel.103,Member,false
+Workspace,farah.patel.103,Shared drives,false
+Travel,farah.patel.103,Book travel,false
+Finance ERP,farah.patel.103,View ledger,false
+Finance ERP,farah.patel.103,Create supplier,false
+Workspace,rosa.alvarez.104,Member,false
+Workspace,rosa.alvarez.104,Shared drives,false
+Travel,rosa.alvarez.104,Book travel,false
+Source Control,rosa.alvarez.104,Read code,false
+Source Control,rosa.alvarez.104,Write code,false
+Data Warehouse,rosa.alvarez.104,Query data,false
+Workspace,hugo.schmidt.105,Member,false
+Workspace,hugo.schmidt.105,Shared drives,false
+Travel,hugo.schmidt.105,Book travel,false
+Source Control,hugo.schmidt.105,Read code,false
+Cloud Console,hugo.schmidt.105,View resources,false
+Cloud Console,hugo.schmidt.105,Deploy,false
+Workspace,rosa.fischer.106,Member,false
+Workspace,rosa.fischer.106,Shared drives,false
+Travel,rosa.fischer.106,Book travel,false
+HR System,rosa.fischer.106,View employee,false
+HR System,rosa.fischer.106,Edit employee,false
+Workspace,emeka.petrov.107,Member,false
+Workspace,emeka.petrov.107,Shared drives,false
+Travel,emeka.petrov.107,Book travel,false
+CRM,emeka.petrov.107,View customers,false
+Data Warehouse,emeka.petrov.107,Query data,false
+Workspace,felix.becker.108,Member,false
+Workspace,felix.becker.108,Shared drives,false
+Travel,felix.becker.108,Book travel,false
+Support Desk,felix.becker.108,Answer tickets,false
+Support Desk,felix.becker.108,Refund customer,false
+Workspace,ines.fischer.109,Member,false
+Workspace,ines.fischer.109,Shared drives,false
+Travel,ines.fischer.109,Book travel,false
+Finance ERP,ines.fischer.109,View ledger,false
+Finance ERP,ines.fischer.109,Create supplier,false
+Workspace,noah.singh.110,Member,false
+Workspace,noah.singh.110,Shared drives,false
+Travel,noah.singh.110,Book travel,false
+Source Control,noah.singh.110,Read code,false
+Source Control,noah.singh.110,Write code,false
+Cloud Console,noah.singh.110,View resources,false
+Workspace,felix.yilmaz.111,Member,false
+Workspace,felix.yilmaz.111,Shared drives,false
+Travel,felix.yilmaz.111,Book travel,false
+Source Control,felix.yilmaz.111,Read code,false
+Cloud Console,felix.yilmaz.111,View resources,false
+Cloud Console,felix.yilmaz.111,Deploy,false
+Workspace,jamal.weber.112,Member,false
+Workspace,jamal.weber.112,Shared drives,false
+Travel,jamal.weber.112,Book travel,false
+HR System,jamal.weber.112,View employee,false
+HR System,jamal.weber.112,Edit employee,false
+Workspace,sofia.wright.113,Member,false
+Workspace,sofia.wright.113,Shared drives,false
+Travel,sofia.wright.113,Book travel,false
+CRM,sofia.wright.113,View customers,false
+CRM,sofia.wright.113,Edit customers,false
+Workspace,sam.novak.114,Member,false
+Workspace,sam.novak.114,Shared drives,false
+Travel,sam.novak.114,Book travel,false
+Support Desk,sam.novak.114,Answer tickets,false
+Support Desk,sam.novak.114,Refund customer,false
+Workspace,sofia.brooks.115,Member,false
+Workspace,sofia.brooks.115,Shared drives,false
+Travel,sofia.brooks.115,Book travel,false
+Finance ERP,sofia.brooks.115,View ledger,false
+Finance ERP,sofia.brooks.115,Approve payment,false
+Workspace,felix.santos.116,Member,false
+Workspace,felix.santos.116,Shared drives,false
+Travel,felix.santos.116,Book travel,false
+Source Control,felix.santos.116,Read code,false
+Source Control,felix.santos.116,Write code,false
+Data Warehouse,felix.santos.116,Query data,false
+Workspace,diego.tanaka.117,Member,false
+Workspace,diego.tanaka.117,Shared drives,false
+Travel,diego.tanaka.117,Book travel,false
+Source Control,diego.tanaka.117,Read code,false
+Cloud Console,diego.tanaka.117,View resources,false
+Cloud Console,diego.tanaka.117,Deploy,false
+Workspace,dana.dubois.118,Member,false
+Workspace,dana.dubois.118,Shared drives,false
+Travel,dana.dubois.118,Book travel,false
+HR System,dana.dubois.118,View employee,false
+HR System,dana.dubois.118,Edit employee,false
+Workspace,tariq.mensah.119,Member,false
+Workspace,tariq.mensah.119,Shared drives,false
+Travel,tariq.mensah.119,Book travel,false
+CRM,tariq.mensah.119,View customers,false
+Data Warehouse,tariq.mensah.119,Query data,false
+Workspace,hugo.larsen.120,Member,false
+Workspace,hugo.larsen.120,Shared drives,false
+Travel,hugo.larsen.120,Book travel,false
+CRM,hugo.larsen.120,View customers,false
+Support Desk,hugo.larsen.120,Answer tickets,false
+Workspace,olga.torres.121,Member,false
+Workspace,olga.torres.121,Shared drives,false
+Travel,olga.torres.121,Book travel,false
+Finance ERP,olga.torres.121,View ledger,false
+Finance ERP,olga.torres.121,Create supplier,false
+Workspace,quinn.zhang.122,Member,false
+Workspace,quinn.zhang.122,Shared drives,false
+Travel,quinn.zhang.122,Book travel,false
+Source Control,quinn.zhang.122,Read code,false
+Source Control,quinn.zhang.122,Write code,false
+Data Warehouse,quinn.zhang.122,Query data,false
+Workspace,milo.kaya.123,Member,false
+Workspace,milo.kaya.123,Shared drives,false
+Travel,milo.kaya.123,Book travel,false
+Source Control,milo.kaya.123,Read code,false
+Cloud Console,milo.kaya.123,View resources,false
+Cloud Console,milo.kaya.123,Deploy,false
+Workspace,ada.patel.124,Member,false
+Workspace,ada.patel.124,Shared drives,false
+Travel,ada.patel.124,Book travel,false
+HR System,ada.patel.124,View employee,false
+HR System,ada.patel.124,Edit employee,false
+Workspace,lucia.khan.125,Member,false
+Workspace,lucia.khan.125,Shared drives,false
+Travel,lucia.khan.125,Book travel,false
+CRM,lucia.khan.125,View customers,false
+Data Warehouse,lucia.khan.125,Query data,false
+Workspace,omar.kowalski.126,Member,false
+Workspace,omar.kowalski.126,Shared drives,false
+Travel,omar.kowalski.126,Book travel,false
+Support Desk,omar.kowalski.126,Answer tickets,false
+Support Desk,omar.kowalski.126,Refund customer,false
+Workspace,grace.kowalski.127,Member,false
+Workspace,grace.kowalski.127,Shared drives,false
+Travel,grace.kowalski.127,Book travel,false
+Finance ERP,grace.kowalski.127,View ledger,false
+Finance ERP,grace.kowalski.127,Post journal,false
+Workspace,lucia.dubois.128,Member,false
+Workspace,lucia.dubois.128,Shared drives,false
+Travel,lucia.dubois.128,Book travel,false
+Source Control,lucia.dubois.128,Read code,false
+Source Control,lucia.dubois.128,Write code,false
+Data Warehouse,lucia.dubois.128,Query data,false
+Workspace,lucia.kaya.129,Member,false
+Workspace,lucia.kaya.129,Shared drives,false
+Travel,lucia.kaya.129,Book travel,false
+Source Control,lucia.kaya.129,Read code,false
+Cloud Console,lucia.kaya.129,View resources,false
+Cloud Console,lucia.kaya.129,Deploy,false
+Workspace,felix.larsen.130,Member,false
+Workspace,felix.larsen.130,Shared drives,false
+Travel,felix.larsen.130,Book travel,false
+HR System,felix.larsen.130,View employee,false
+HR System,felix.larsen.130,Edit employee,false
+Workspace,wren.rossi.131,Member,false
+Workspace,wren.rossi.131,Shared drives,false
+Travel,wren.rossi.131,Book travel,false
+CRM,wren.rossi.131,View customers,false
+CRM,wren.rossi.131,Edit customers,false
+Workspace,kim.singh.132,Member,false
+Workspace,kim.singh.132,Shared drives,false
+Travel,kim.singh.132,Book travel,false
+Support Desk,kim.singh.132,Answer tickets,false
+Support Desk,kim.singh.132,Refund customer,false
+Workspace,quinn.kowalski.133,Member,false
+Workspace,quinn.kowalski.133,Shared drives,false
+Travel,quinn.kowalski.133,Book travel,false
+Finance ERP,quinn.kowalski.133,View ledger,false
+Finance ERP,quinn.kowalski.133,Post journal,false
+Workspace,lucia.schmidt.134,Member,false
+Workspace,lucia.schmidt.134,Shared drives,false
+Travel,lucia.schmidt.134,Book travel,false
+Source Control,lucia.schmidt.134,Read code,false
+Source Control,lucia.schmidt.134,Write code,false
+Cloud Console,lucia.schmidt.134,View resources,false
+Workspace,hugo.singh.135,Member,false
+Workspace,hugo.singh.135,Shared drives,false
+Travel,hugo.singh.135,Book travel,false
+Source Control,hugo.singh.135,Read code,false
+Cloud Console,hugo.singh.135,View resources,false
+Cloud Console,hugo.singh.135,Deploy,false
+Workspace,victor.novak.136,Member,false
+Workspace,victor.novak.136,Shared drives,false
+Travel,victor.novak.136,Book travel,false
+HR System,victor.novak.136,View employee,false
+HR System,victor.novak.136,Run payroll,false
+Workspace,sam.brooks.137,Member,false
+Workspace,sam.brooks.137,Shared drives,false
+Travel,sam.brooks.137,Book travel,false
+CRM,sam.brooks.137,View customers,false
+CRM,sam.brooks.137,Edit customers,false
+Workspace,lara.wright.138,Member,false
+Workspace,lara.wright.138,Shared drives,false
+Travel,lara.wright.138,Book travel,false
+CRM,lara.wright.138,View customers,false
+Support Desk,lara.wright.138,Answer tickets,false
+Workspace,kim.zhang.139,Member,false
+Workspace,kim.zhang.139,Shared drives,false
+Travel,kim.zhang.139,Book travel,false
+Finance ERP,kim.zhang.139,View ledger,false
+Finance ERP,kim.zhang.139,Create supplier,false
+Workspace,felix.singh.140,Member,false
+Workspace,felix.singh.140,Shared drives,false
+Travel,felix.singh.140,Book travel,false
+Source Control,felix.singh.140,Read code,false
+Source Control,felix.singh.140,Write code,false
+Data Warehouse,felix.singh.140,Query data,false
+Workspace,noah.petrov.141,Member,false
+Workspace,noah.petrov.141,Shared drives,false
+Travel,noah.petrov.141,Book travel,false
+Source Control,noah.petrov.141,Read code,false
+Cloud Console,noah.petrov.141,View resources,false
+Cloud Console,noah.petrov.141,Deploy,false
+Workspace,olga.olsen.142,Member,false
+Workspace,olga.olsen.142,Shared drives,false
+Travel,olga.olsen.142,Book travel,false
+HR System,olga.olsen.142,View employee,false
+HR System,olga.olsen.142,Edit employee,false
+Workspace,chen.becker.143,Member,false
+Workspace,chen.becker.143,Shared drives,false
+Travel,chen.becker.143,Book travel,false
+CRM,chen.becker.143,View customers,false
+Data Warehouse,chen.becker.143,Query data,false
+Workspace,chen.moreau.144,Member,false
+Workspace,chen.moreau.144,Shared drives,false
+Travel,chen.moreau.144,Book travel,false
+CRM,chen.moreau.144,View customers,false
+Support Desk,chen.moreau.144,Answer tickets,false
+Workspace,nadia.castro.145,Member,false
+Workspace,nadia.castro.145,Shared drives,false
+Travel,nadia.castro.145,Book travel,false
+Finance ERP,nadia.castro.145,View ledger,false
+Finance ERP,nadia.castro.145,Post journal,false
+Workspace,tariq.weber.146,Member,false
+Workspace,tariq.weber.146,Shared drives,false
+Travel,tariq.weber.146,Book travel,false
+Source Control,tariq.weber.146,Read code,false
+Source Control,tariq.weber.146,Write code,false
+Data Warehouse,tariq.weber.146,Query data,false
+Workspace,uma.schmidt.147,Member,false
+Workspace,uma.schmidt.147,Shared drives,false
+Travel,uma.schmidt.147,Book travel,false
+Source Control,uma.schmidt.147,Read code,false
+Cloud Console,uma.schmidt.147,View resources,false
+Cloud Console,uma.schmidt.147,Deploy,false
+Workspace,olga.kowalski.148,Member,false
+Workspace,olga.kowalski.148,Shared drives,false
+Travel,olga.kowalski.148,Book travel,false
+HR System,olga.kowalski.148,View employee,false
+HR System,olga.kowalski.148,Run payroll,false
+Workspace,rosa.larsen.149,Member,false
+Workspace,rosa.larsen.149,Shared drives,false
+Travel,rosa.larsen.149,Book travel,false
+CRM,rosa.larsen.149,View customers,false
+Data Warehouse,rosa.larsen.149,Query data,false
+Workspace,uma.mensah.150,Member,false
+Workspace,uma.mensah.150,Shared drives,false
+Travel,uma.mensah.150,Book travel,false
+Support Desk,uma.mensah.150,Answer tickets,false
+Support Desk,uma.mensah.150,Refund customer,false
+Workspace,olga.vega.151,Member,false
+Workspace,olga.vega.151,Shared drives,false
+Travel,olga.vega.151,Book travel,false
+Finance ERP,olga.vega.151,View ledger,false
+Finance ERP,olga.vega.151,Approve payment,false
+Workspace,kavya.tanaka.152,Member,false
+Workspace,kavya.tanaka.152,Shared drives,false
+Travel,kavya.tanaka.152,Book travel,false
+Source Control,kavya.tanaka.152,Read code,false
+Source Control,kavya.tanaka.152,Write code,false
+Data Warehouse,kavya.tanaka.152,Query data,false
+Workspace,omar.abbott.153,Member,false
+Workspace,omar.abbott.153,Shared drives,false
+Travel,omar.abbott.153,Book travel,false
+Source Control,omar.abbott.153,Read code,false
+Cloud Console,omar.abbott.153,View resources,false
+Cloud Console,omar.abbott.153,Deploy,false
+Workspace,sam.becker.154,Member,false
+Workspace,sam.becker.154,Shared drives,false
+Travel,sam.becker.154,Book travel,false
+HR System,sam.becker.154,View employee,false
+HR System,sam.becker.154,Edit employee,false
+Workspace,ines.abbott.155,Member,false
+Workspace,ines.abbott.155,Shared drives,false
+Travel,ines.abbott.155,Book travel,false
+CRM,ines.abbott.155,View customers,false
+CRM,ines.abbott.155,Edit customers,false
+Workspace,leo.weber.156,Member,false
+Workspace,leo.weber.156,Shared drives,false
+Travel,leo.weber.156,Book travel,false
+Support Desk,leo.weber.156,Answer tickets,false
+Support Desk,leo.weber.156,Refund customer,false
+Workspace,victor.becker.157,Member,false
+Workspace,victor.becker.157,Shared drives,false
+Travel,victor.becker.157,Book travel,false
+Finance ERP,victor.becker.157,View ledger,false
+Finance ERP,victor.becker.157,Approve payment,false
+Workspace,ben.castro.158,Member,false
+Workspace,ben.castro.158,Shared drives,false
+Travel,ben.castro.158,Book travel,false
+Source Control,ben.castro.158,Read code,false
+Source Control,ben.castro.158,Write code,false
+Cloud Console,ben.castro.158,View resources,false
+Workspace,amir.kowalski.159,Member,false
+Workspace,amir.kowalski.159,Shared drives,false
+Travel,amir.kowalski.159,Book travel,false
+Source Control,amir.kowalski.159,Read code,false
+Cloud Console,amir.kowalski.159,View resources,false
+Cloud Console,amir.kowalski.159,Deploy,false
+Workspace,ivan.wright.160,Member,false
+Workspace,ivan.wright.160,Shared drives,false
+Travel,ivan.wright.160,Book travel,false
+HR System,ivan.wright.160,View employee,false
+HR System,ivan.wright.160,Edit employee,false
+Workspace,milo.reyes.161,Member,false
+Workspace,milo.reyes.161,Shared drives,false
+Travel,milo.reyes.161,Book travel,false
+CRM,milo.reyes.161,View customers,false
+Data Warehouse,milo.reyes.161,Query data,false
+Workspace,felix.khan.162,Member,false
+Workspace,felix.khan.162,Shared drives,false
+Travel,felix.khan.162,Book travel,false
+Support Desk,felix.khan.162,Answer tickets,false
+Support Desk,felix.khan.162,Refund customer,false
+Workspace,jamal.alvarez.163,Member,false
+Workspace,jamal.alvarez.163,Shared drives,false
+Travel,jamal.alvarez.163,Book travel,false
+Finance ERP,jamal.alvarez.163,View ledger,false
+Finance ERP,jamal.alvarez.163,Create supplier,false
+Workspace,ben.abbott.164,Member,false
+Workspace,ben.abbott.164,Shared drives,false
+Travel,ben.abbott.164,Book travel,false
+Source Control,ben.abbott.164,Read code,false
+Source Control,ben.abbott.164,Write code,false
+Data Warehouse,ben.abbott.164,Query data,false
+Workspace,ines.brooks.165,Member,false
+Workspace,ines.brooks.165,Shared drives,false
+Travel,ines.brooks.165,Book travel,false
+Source Control,ines.brooks.165,Read code,false
+Cloud Console,ines.brooks.165,View resources,false
+Cloud Console,ines.brooks.165,Deploy,false
+Workspace,sofia.moreau.166,Member,false
+Workspace,sofia.moreau.166,Shared drives,false
+Travel,sofia.moreau.166,Book travel,false
+HR System,sofia.moreau.166,View employee,false
+HR System,sofia.moreau.166,Edit employee,false
+Workspace,dana.nakamura.167,Member,false
+Workspace,dana.nakamura.167,Shared drives,false
+Travel,dana.nakamura.167,Book travel,false
+CRM,dana.nakamura.167,View customers,false
+Data Warehouse,dana.nakamura.167,Query data,false
+Workspace,leo.reyes.168,Member,false
+Workspace,leo.reyes.168,Shared drives,false
+Travel,leo.reyes.168,Book travel,false
+CRM,leo.reyes.168,View customers,false
+Support Desk,leo.reyes.168,Answer tickets,false
+Workspace,hana.khan.169,Member,false
+Workspace,hana.khan.169,Shared drives,false
+Travel,hana.khan.169,Book travel,false
+Finance ERP,hana.khan.169,View ledger,false
+Finance ERP,hana.khan.169,Approve payment,false
+Workspace,ivan.petrov.170,Member,false
+Workspace,ivan.petrov.170,Shared drives,false
+Travel,ivan.petrov.170,Book travel,false
+Source Control,ivan.petrov.170,Read code,false
+Source Control,ivan.petrov.170,Write code,false
+Data Warehouse,ivan.petrov.170,Query data,false
+Workspace,omar.lopez.171,Member,false
+Workspace,omar.lopez.171,Shared drives,false
+Travel,omar.lopez.171,Book travel,false
+Source Control,omar.lopez.171,Read code,false
+Cloud Console,omar.lopez.171,View resources,false
+Cloud Console,omar.lopez.171,Deploy,false
+Workspace,felix.yilmaz.172,Member,false
+Workspace,felix.yilmaz.172,Shared drives,false
+Travel,felix.yilmaz.172,Book travel,false
+HR System,felix.yilmaz.172,View employee,false
+HR System,felix.yilmaz.172,Edit employee,false
+Workspace,wren.lopez.173,Member,false
+Workspace,wren.lopez.173,Shared drives,false
+Travel,wren.lopez.173,Book travel,false
+CRM,wren.lopez.173,View customers,false
+CRM,wren.lopez.173,Edit customers,false
+Workspace,kim.silva.174,Member,false
+Workspace,kim.silva.174,Shared drives,false
+Travel,kim.silva.174,Book travel,false
+CRM,kim.silva.174,View customers,false
+Support Desk,kim.silva.174,Answer tickets,false
+Workspace,nadia.becker.175,Member,false
+Workspace,nadia.becker.175,Shared drives,false
+Travel,nadia.becker.175,Book travel,false
+Finance ERP,nadia.becker.175,View ledger,false
+Finance ERP,nadia.becker.175,Post journal,false
+Workspace,ines.singh.176,Member,false
+Workspace,ines.singh.176,Shared drives,false
+Travel,ines.singh.176,Book travel,false
+Source Control,ines.singh.176,Read code,false
+Source Control,ines.singh.176,Write code,false
+Data Warehouse,ines.singh.176,Query data,false
+Workspace,zoe.becker.177,Member,false
+Workspace,zoe.becker.177,Shared drives,false
+Travel,zoe.becker.177,Book travel,false
+Source Control,zoe.becker.177,Read code,false
+Cloud Console,zoe.becker.177,View resources,false
+Cloud Console,zoe.becker.177,Deploy,false
+Workspace,ines.cohen.178,Member,false
+Workspace,ines.cohen.178,Shared drives,false
+Travel,ines.cohen.178,Book travel,false
+HR System,ines.cohen.178,View employee,false
+HR System,ines.cohen.178,Edit employee,false
+Workspace,zoe.abbott.179,Member,false
+Workspace,zoe.abbott.179,Shared drives,false
+Travel,zoe.abbott.179,Book travel,false
+CRM,zoe.abbott.179,View customers,false
+CRM,zoe.abbott.179,Edit customers,false
+Workspace,mei.yilmaz.180,Member,false
+Workspace,mei.yilmaz.180,Shared drives,false
+Travel,mei.yilmaz.180,Book travel,false
+CRM,mei.yilmaz.180,View customers,false
+Support Desk,mei.yilmaz.180,Answer tickets,false
+Workspace,nadia.olsen.181,Member,false
+Workspace,nadia.olsen.181,Shared drives,false
+Travel,nadia.olsen.181,Book travel,false
+Finance ERP,nadia.olsen.181,View ledger,false
+Finance ERP,nadia.olsen.181,Post journal,false
+Workspace,leo.hansen.182,Member,false
+Workspace,leo.hansen.182,Shared drives,false
+Travel,leo.hansen.182,Book travel,false
+Source Control,leo.hansen.182,Read code,false
+Source Control,leo.hansen.182,Write code,false
+Data Warehouse,leo.hansen.182,Query data,false
+Workspace,carla.haddad.183,Member,false
+Workspace,carla.haddad.183,Shared drives,false
+Travel,carla.haddad.183,Book travel,false
+Source Control,carla.haddad.183,Read code,false
+Cloud Console,carla.haddad.183,View resources,false
+Cloud Console,carla.haddad.183,Deploy,false
+Workspace,jonas.weber.184,Member,false
+Workspace,jonas.weber.184,Shared drives,false
+Travel,jonas.weber.184,Book travel,false
+HR System,jonas.weber.184,View employee,false
+HR System,jonas.weber.184,Run payroll,false
+Workspace,jamal.brooks.185,Member,false
+Workspace,jamal.brooks.185,Shared drives,false
+Travel,jamal.brooks.185,Book travel,false
+CRM,jamal.brooks.185,View customers,false
+CRM,jamal.brooks.185,Edit customers,false
+Workspace,lucia.schmidt.186,Member,false
+Workspace,lucia.schmidt.186,Shared drives,false
+Travel,lucia.schmidt.186,Book travel,false
+Support Desk,lucia.schmidt.186,Answer tickets,false
+Support Desk,lucia.schmidt.186,Refund customer,false
+Workspace,bella.schmidt.187,Member,false
+Workspace,bella.schmidt.187,Shared drives,false
+Travel,bella.schmidt.187,Book travel,false
+Finance ERP,bella.schmidt.187,View ledger,false
+Finance ERP,bella.schmidt.187,Create supplier,false
+Workspace,kavya.ito.188,Member,false
+Workspace,kavya.ito.188,Shared drives,false
+Travel,kavya.ito.188,Book travel,false
+Source Control,kavya.ito.188,Read code,false
+Source Control,kavya.ito.188,Write code,false
+Data Warehouse,kavya.ito.188,Query data,false
+Workspace,ivan.reyes.189,Member,false
+Workspace,ivan.reyes.189,Shared drives,false
+Travel,ivan.reyes.189,Book travel,false
+Source Control,ivan.reyes.189,Read code,false
+Cloud Console,ivan.reyes.189,View resources,false
+Cloud Console,ivan.reyes.189,Deploy,false
+Workspace,ivan.novak.190,Member,false
+Workspace,ivan.novak.190,Shared drives,false
+Travel,ivan.novak.190,Book travel,false
+HR System,ivan.novak.190,View employee,false
+HR System,ivan.novak.190,Edit employee,false
+Workspace,sofia.abbott.191,Member,false
+Workspace,sofia.abbott.191,Shared drives,false
+Travel,sofia.abbott.191,Book travel,false
+CRM,sofia.abbott.191,View customers,false
+CRM,sofia.abbott.191,Edit customers,false
+Workspace,kavya.wright.192,Member,false
+Workspace,kavya.wright.192,Shared drives,false
+Travel,kavya.wright.192,Book travel,false
+CRM,kavya.wright.192,View customers,false
+Support Desk,kavya.wright.192,Answer tickets,false
+Workspace,bella.haddad.193,Member,false
+Workspace,bella.haddad.193,Shared drives,false
+Travel,bella.haddad.193,Book travel,false
+Finance ERP,bella.haddad.193,View ledger,false
+Finance ERP,bella.haddad.193,Post journal,false
+Workspace,noah.banerjee.194,Member,false
+Workspace,noah.banerjee.194,Shared drives,false
+Travel,noah.banerjee.194,Book travel,false
+Source Control,noah.banerjee.194,Read code,false
+Source Control,noah.banerjee.194,Write code,false
+Cloud Console,noah.banerjee.194,View resources,false
+Workspace,chen.okafor.195,Member,false
+Workspace,chen.okafor.195,Shared drives,false
+Travel,chen.okafor.195,Book travel,false
+Source Control,chen.okafor.195,Read code,false
+Cloud Console,chen.okafor.195,View resources,false
+Cloud Console,chen.okafor.195,Deploy,false
+Workspace,carla.abbott.196,Member,false
+Workspace,carla.abbott.196,Shared drives,false
+Travel,carla.abbott.196,Book travel,false
+HR System,carla.abbott.196,View employee,false
+HR System,carla.abbott.196,Edit employee,false
+Workspace,jonas.abbott.197,Member,false
+Workspace,jonas.abbott.197,Shared drives,false
+Travel,jonas.abbott.197,Book travel,false
+CRM,jonas.abbott.197,View customers,false
+CRM,jonas.abbott.197,Edit customers,false
+Workspace,felix.patel.198,Member,false
+Workspace,felix.patel.198,Shared drives,false
+Travel,felix.patel.198,Book travel,false
+CRM,felix.patel.198,View customers,false
+Support Desk,felix.patel.198,Answer tickets,false
+Workspace,ana.brooks.199,Member,false
+Workspace,ana.brooks.199,Shared drives,false
+Travel,ana.brooks.199,Book travel,false
+Finance ERP,ana.brooks.199,View ledger,false
+Finance ERP,ana.brooks.199,Create supplier,false
+Workspace,elena.vega.200,Member,false
+Workspace,elena.vega.200,Shared drives,false
+Travel,elena.vega.200,Book travel,false
+Source Control,elena.vega.200,Read code,false
+Source Control,elena.vega.200,Write code,false
+Data Warehouse,elena.vega.200,Query data,false
+Workspace,victor.fischer.201,Member,false
+Workspace,victor.fischer.201,Shared drives,false
+Travel,victor.fischer.201,Book travel,false
+Source Control,victor.fischer.201,Read code,false
+Cloud Console,victor.fischer.201,View resources,false
+Cloud Console,victor.fischer.201,Deploy,false
+Workspace,diego.rossi.202,Member,false
+Workspace,diego.rossi.202,Shared drives,false
+Travel,diego.rossi.202,Book travel,false
+HR System,diego.rossi.202,View employee,false
+HR System,diego.rossi.202,Edit employee,false
+Workspace,dana.dubois.203,Member,false
+Workspace,dana.dubois.203,Shared drives,false
+Travel,dana.dubois.203,Book travel,false
+CRM,dana.dubois.203,View customers,false
+CRM,dana.dubois.203,Edit customers,false
+Workspace,kim.lopez.204,Member,false
+Workspace,kim.lopez.204,Shared drives,false
+Travel,kim.lopez.204,Book travel,false
+Support Desk,kim.lopez.204,Answer tickets,false
+Support Desk,kim.lopez.204,Refund customer,false
+Workspace,hana.mensah.205,Member,false
+Workspace,hana.mensah.205,Shared drives,false
+Travel,hana.mensah.205,Book travel,false
+Finance ERP,hana.mensah.205,View ledger,false
+Finance ERP,hana.mensah.205,Create supplier,false
+Workspace,kavya.torres.206,Member,false
+Workspace,kavya.torres.206,Shared drives,false
+Travel,kavya.torres.206,Book travel,false
+Source Control,kavya.torres.206,Read code,false
+Source Control,kavya.torres.206,Write code,false
+Data Warehouse,kavya.torres.206,Query data,false
+Workspace,olga.fischer.207,Member,false
+Workspace,olga.fischer.207,Shared drives,false
+Travel,olga.fischer.207,Book travel,false
+Source Control,olga.fischer.207,Read code,false
+Cloud Console,olga.fischer.207,View resources,false
+Cloud Console,olga.fischer.207,Deploy,false
+Workspace,amir.zhang.208,Member,false
+Workspace,amir.zhang.208,Shared drives,false
+Travel,amir.zhang.208,Book travel,false
+HR System,amir.zhang.208,View employee,false
+HR System,amir.zhang.208,Edit employee,false
+Workspace,wren.eriksen.209,Member,false
+Workspace,wren.eriksen.209,Shared drives,false
+Travel,wren.eriksen.209,Book travel,false
+CRM,wren.eriksen.209,View customers,false
+CRM,wren.eriksen.209,Edit customers,false
+Workspace,olga.alvarez.210,Member,false
+Workspace,olga.alvarez.210,Shared drives,false
+Travel,olga.alvarez.210,Book travel,false
+Support Desk,olga.alvarez.210,Answer tickets,false
+Support Desk,olga.alvarez.210,Refund customer,false
+Workspace,rosa.torres.211,Member,false
+Workspace,rosa.torres.211,Shared drives,false
+Travel,rosa.torres.211,Book travel,false
+Finance ERP,rosa.torres.211,View ledger,false
+Finance ERP,rosa.torres.211,Post journal,false
+Workspace,dana.petrov.212,Member,false
+Workspace,dana.petrov.212,Shared drives,false
+Travel,dana.petrov.212,Book travel,false
+Source Control,dana.petrov.212,Read code,false
+Source Control,dana.petrov.212,Write code,false
+Cloud Console,dana.petrov.212,View resources,false
+Workspace,farah.nakamura.213,Member,false
+Workspace,farah.nakamura.213,Shared drives,false
+Travel,farah.nakamura.213,Book travel,false
+Source Control,farah.nakamura.213,Read code,false
+Cloud Console,farah.nakamura.213,View resources,false
+Cloud Console,farah.nakamura.213,Deploy,false
+Workspace,olga.novak.214,Member,false
+Workspace,olga.novak.214,Shared drives,false
+Travel,olga.novak.214,Book travel,false
+HR System,olga.novak.214,View employee,false
+HR System,olga.novak.214,Edit employee,false
+Workspace,wren.castro.215,Member,false
+Workspace,wren.castro.215,Shared drives,false
+Travel,wren.castro.215,Book travel,false
+CRM,wren.castro.215,View customers,false
+CRM,wren.castro.215,Edit customers,false
+Workspace,olga.banerjee.216,Member,false
+Workspace,olga.banerjee.216,Shared drives,false
+Travel,olga.banerjee.216,Book travel,false
+CRM,olga.banerjee.216,View customers,false
+Support Desk,olga.banerjee.216,Answer tickets,false
+Workspace,uma.mensah.217,Member,false
+Workspace,uma.mensah.217,Shared drives,false
+Travel,uma.mensah.217,Book travel,false
+Finance ERP,uma.mensah.217,View ledger,false
+Finance ERP,uma.mensah.217,Create supplier,false
+Workspace,mei.lopez.218,Member,false
+Workspace,mei.lopez.218,Shared drives,false
+Travel,mei.lopez.218,Book travel,false
+Source Control,mei.lopez.218,Read code,false
+Source Control,mei.lopez.218,Write code,false
+Data Warehouse,mei.lopez.218,Query data,false
+Workspace,bella.olsen.219,Member,false
+Workspace,bella.olsen.219,Shared drives,false
+Travel,bella.olsen.219,Book travel,false
+Source Control,bella.olsen.219,Read code,false
+Cloud Console,bella.olsen.219,View resources,false
+Cloud Console,bella.olsen.219,Deploy,false
+Workspace,hugo.wright.220,Member,false
+Workspace,hugo.wright.220,Shared drives,false
+Travel,hugo.wright.220,Book travel,false
+HR System,hugo.wright.220,View employee,false
+HR System,hugo.wright.220,Run payroll,false
+Workspace,uma.singh.221,Member,false
+Workspace,uma.singh.221,Shared drives,false
+Travel,uma.singh.221,Book travel,false
+CRM,uma.singh.221,View customers,false
+Data Warehouse,uma.singh.221,Query data,false
+Workspace,ben.banerjee.222,Member,false
+Workspace,ben.banerjee.222,Shared drives,false
+Travel,ben.banerjee.222,Book travel,false
+CRM,ben.banerjee.222,View customers,false
+Support Desk,ben.banerjee.222,Answer tickets,false
+Workspace,chen.moreau.223,Member,false
+Workspace,chen.moreau.223,Shared drives,false
+Travel,chen.moreau.223,Book travel,false
+Finance ERP,chen.moreau.223,View ledger,false
+Finance ERP,chen.moreau.223,Create supplier,false
+Workspace,diego.vega.224,Member,false
+Workspace,diego.vega.224,Shared drives,false
+Travel,diego.vega.224,Book travel,false
+Source Control,diego.vega.224,Read code,false
+Source Control,diego.vega.224,Write code,false
+Data Warehouse,diego.vega.224,Query data,false
+Workspace,rosa.dubois.225,Member,false
+Workspace,rosa.dubois.225,Shared drives,false
+Travel,rosa.dubois.225,Book travel,false
+Source Control,rosa.dubois.225,Read code,false
+Cloud Console,rosa.dubois.225,View resources,false
+Cloud Console,rosa.dubois.225,Deploy,false
+Workspace,dana.dubois.226,Member,false
+Workspace,dana.dubois.226,Shared drives,false
+Travel,dana.dubois.226,Book travel,false
+HR System,dana.dubois.226,View employee,false
+HR System,dana.dubois.226,Edit employee,false
+Workspace,yusuf.nakamura.227,Member,false
+Workspace,yusuf.nakamura.227,Shared drives,false
+Travel,yusuf.nakamura.227,Book travel,false
+CRM,yusuf.nakamura.227,View customers,false
+CRM,yusuf.nakamura.227,Edit customers,false
+Workspace,ana.kowalski.228,Member,false
+Workspace,ana.kowalski.228,Shared drives,false
+Travel,ana.kowalski.228,Book travel,false
+CRM,ana.kowalski.228,View customers,false
+Support Desk,ana.kowalski.228,Answer tickets,false
+Workspace,zoe.eriksen.229,Member,false
+Workspace,zoe.eriksen.229,Shared drives,false
+Travel,zoe.eriksen.229,Book travel,false
+Finance ERP,zoe.eriksen.229,View ledger,false
+Finance ERP,zoe.eriksen.229,Approve payment,false
+Workspace,ben.wright.230,Member,false
+Workspace,ben.wright.230,Shared drives,false
+Travel,ben.wright.230,Book travel,false
+Source Control,ben.wright.230,Read code,false
+Source Control,ben.wright.230,Write code,false
+Cloud Console,ben.wright.230,View resources,false
+Workspace,wren.patel.231,Member,false
+Workspace,wren.patel.231,Shared drives,false
+Travel,wren.patel.231,Book travel,false
+Source Control,wren.patel.231,Read code,false
+Cloud Console,wren.patel.231,View resources,false
+Cloud Console,wren.patel.231,Deploy,false
+Workspace,hana.novak.232,Member,false
+Workspace,hana.novak.232,Shared drives,false
+Travel,hana.novak.232,Book travel,false
+HR System,hana.novak.232,View employee,false
+HR System,hana.novak.232,Edit employee,false
+Workspace,leo.petrov.233,Member,false
+Workspace,leo.petrov.233,Shared drives,false
+Travel,leo.petrov.233,Book travel,false
+CRM,leo.petrov.233,View customers,false
+CRM,leo.petrov.233,Edit customers,false
+Workspace,hana.ito.234,Member,false
+Workspace,hana.ito.234,Shared drives,false
+Travel,hana.ito.234,Book travel,false
+CRM,hana.ito.234,View customers,false
+Support Desk,hana.ito.234,Answer tickets,false
+Workspace,chen.abbott.235,Member,false
+Workspace,chen.abbott.235,Shared drives,false
+Travel,chen.abbott.235,Book travel,false
+Finance ERP,chen.abbott.235,View ledger,false
+Finance ERP,chen.abbott.235,Post journal,false
+Workspace,uma.larsen.236,Member,false
+Workspace,uma.larsen.236,Shared drives,false
+Travel,uma.larsen.236,Book travel,false
+Source Control,uma.larsen.236,Read code,false
+Source Control,uma.larsen.236,Write code,false
+Cloud Console,uma.larsen.236,View resources,false
+Workspace,diego.okafor.237,Member,false
+Workspace,diego.okafor.237,Shared drives,false
+Travel,diego.okafor.237,Book travel,false
+Source Control,diego.okafor.237,Read code,false
+Cloud Console,diego.okafor.237,View resources,false
+Cloud Console,diego.okafor.237,Deploy,false
+Workspace,carla.okafor.238,Member,false
+Workspace,carla.okafor.238,Shared drives,false
+Travel,carla.okafor.238,Book travel,false
+HR System,carla.okafor.238,View employee,false
+HR System,carla.okafor.238,Run payroll,false
+Workspace,ana.zhang.239,Member,false
+Workspace,ana.zhang.239,Shared drives,false
+Travel,ana.zhang.239,Book travel,false
+CRM,ana.zhang.239,View customers,false
+CRM,ana.zhang.239,Edit customers,false
+Workspace,tess.wright.240,Member,false
+Workspace,tess.wright.240,Shared drives,false
+Travel,tess.wright.240,Book travel,false
+Support Desk,tess.wright.240,Answer tickets,false
+Support Desk,tess.wright.240,Refund customer,false
+Workspace,carla.cohen.241,Member,false
+Workspace,carla.cohen.241,Shared drives,false
+Travel,carla.cohen.241,Book travel,false
+Finance ERP,carla.cohen.241,View ledger,false
+Finance ERP,carla.cohen.241,Create supplier,false
+Workspace,priya.okafor.242,Member,false
+Workspace,priya.okafor.242,Shared drives,false
+Travel,priya.okafor.242,Book travel,false
+Source Control,priya.okafor.242,Read code,false
+Source Control,priya.okafor.242,Write code,false
+Cloud Console,priya.okafor.242,View resources,false
+Workspace,priya.alvarez.243,Member,false
+Workspace,priya.alvarez.243,Shared drives,false
+Travel,priya.alvarez.243,Book travel,false
+Source Control,priya.alvarez.243,Read code,false
+Cloud Console,priya.alvarez.243,View resources,false
+Cloud Console,priya.alvarez.243,Deploy,false
+Workspace,jonas.garcia.244,Member,false
+Workspace,jonas.garcia.244,Shared drives,false
+Travel,jonas.garcia.244,Book travel,false
+HR System,jonas.garcia.244,View employee,false
+HR System,jonas.garcia.244,Run payroll,false
+Workspace,elena.khan.245,Member,false
+Workspace,elena.khan.245,Shared drives,false
+Travel,elena.khan.245,Book travel,false
+CRM,elena.khan.245,View customers,false
+Data Warehouse,elena.khan.245,Query data,false
+Workspace,lucia.khan.246,Member,false
+Workspace,lucia.khan.246,Shared drives,false
+Travel,lucia.khan.246,Book travel,false
+CRM,lucia.khan.246,View customers,false
+Support Desk,lucia.khan.246,Answer tickets,false
+Workspace,noah.patel.247,Member,false
+Workspace,noah.patel.247,Shared drives,false
+Travel,noah.patel.247,Book travel,false
+Finance ERP,noah.patel.247,View ledger,false
+Finance ERP,noah.patel.247,Post journal,false
+Workspace,grace.kowalski.248,Member,false
+Workspace,grace.kowalski.248,Shared drives,false
+Travel,grace.kowalski.248,Book travel,false
+Source Control,grace.kowalski.248,Read code,false
+Source Control,grace.kowalski.248,Write code,false
+Data Warehouse,grace.kowalski.248,Query data,false
+Workspace,lara.garcia.249,Member,false
+Workspace,lara.garcia.249,Shared drives,false
+Travel,lara.garcia.249,Book travel,false
+Source Control,lara.garcia.249,Read code,false
+Cloud Console,lara.garcia.249,View resources,false
+Cloud Console,lara.garcia.249,Deploy,false
+Workspace,emeka.bianchi.250,Member,false
+Workspace,emeka.bianchi.250,Shared drives,false
+Travel,emeka.bianchi.250,Book travel,false
+HR System,emeka.bianchi.250,View employee,false
+HR System,emeka.bianchi.250,Edit employee,false
+Workspace,tess.fischer.251,Member,false
+Workspace,tess.fischer.251,Shared drives,false
+Travel,tess.fischer.251,Book travel,false
+CRM,tess.fischer.251,View customers,false
+CRM,tess.fischer.251,Edit customers,false
+Workspace,dana.garcia.252,Member,false
+Workspace,dana.garcia.252,Shared drives,false
+Travel,dana.garcia.252,Book travel,false
+Support Desk,dana.garcia.252,Answer tickets,false
+Support Desk,dana.garcia.252,Refund customer,false
+Workspace,yusuf.dubois.253,Member,false
+Workspace,yusuf.dubois.253,Shared drives,false
+Travel,yusuf.dubois.253,Book travel,false
+Finance ERP,yusuf.dubois.253,View ledger,false
+Finance ERP,yusuf.dubois.253,Post journal,false
+Workspace,priya.kowalski.254,Member,false
+Workspace,priya.kowalski.254,Shared drives,false
+Travel,priya.kowalski.254,Book travel,false
+Source Control,priya.kowalski.254,Read code,false
+Source Control,priya.kowalski.254,Write code,false
+Cloud Console,priya.kowalski.254,View resources,false
+Workspace,chen.rossi.255,Member,false
+Workspace,chen.rossi.255,Shared drives,false
+Travel,chen.rossi.255,Book travel,false
+Source Control,chen.rossi.255,Read code,false
+Cloud Console,chen.rossi.255,View resources,false
+Cloud Console,chen.rossi.255,Deploy,false
+Workspace,nadia.kaya.256,Member,false
+Workspace,nadia.kaya.256,Shared drives,false
+Travel,nadia.kaya.256,Book travel,false
+HR System,nadia.kaya.256,View employee,false
+HR System,nadia.kaya.256,Run payroll,false
+Workspace,victor.kowalski.257,Member,false
+Workspace,victor.kowalski.257,Shared drives,false
+Travel,victor.kowalski.257,Book travel,false
+CRM,victor.kowalski.257,View customers,false
+Data Warehouse,victor.kowalski.257,Query data,false
+Workspace,jamal.mensah.258,Member,false
+Workspace,jamal.mensah.258,Shared drives,false
+Travel,jamal.mensah.258,Book travel,false
+CRM,jamal.mensah.258,View customers,false
+Support Desk,jamal.mensah.258,Answer tickets,false
+Workspace,jamal.silva.259,Member,false
+Workspace,jamal.silva.259,Shared drives,false
+Travel,jamal.silva.259,Book travel,false
+Finance ERP,jamal.silva.259,View ledger,false
+Finance ERP,jamal.silva.259,Create supplier,false
+Workspace,leo.olsen.260,Member,false
+Workspace,leo.olsen.260,Shared drives,false
+Travel,leo.olsen.260,Book travel,false
+Source Control,leo.olsen.260,Read code,false
+Source Control,leo.olsen.260,Write code,false
+Cloud Console,leo.olsen.260,View resources,false
+Workspace,ben.vega.261,Member,false
+Workspace,ben.vega.261,Shared drives,false
+Travel,ben.vega.261,Book travel,false
+Source Control,ben.vega.261,Read code,false
+Cloud Console,ben.vega.261,View resources,false
+Cloud Console,ben.vega.261,Deploy,false
+Workspace,tariq.mensah.262,Member,false
+Workspace,tariq.mensah.262,Shared drives,false
+Travel,tariq.mensah.262,Book travel,false
+HR System,tariq.mensah.262,View employee,false
+HR System,tariq.mensah.262,Run payroll,false
+Workspace,lara.rossi.263,Member,false
+Workspace,lara.rossi.263,Shared drives,false
+Travel,lara.rossi.263,Book travel,false
+CRM,lara.rossi.263,View customers,false
+Data Warehouse,lara.rossi.263,Query data,false
+Workspace,yusuf.fischer.264,Member,false
+Workspace,yusuf.fischer.264,Shared drives,false
+Travel,yusuf.fischer.264,Book travel,false
+Support Desk,yusuf.fischer.264,Answer tickets,false
+Support Desk,yusuf.fischer.264,Refund customer,false
+Workspace,emeka.yilmaz.265,Member,false
+Workspace,emeka.yilmaz.265,Shared drives,false
+Travel,emeka.yilmaz.265,Book travel,false
+Finance ERP,emeka.yilmaz.265,View ledger,false
+Finance ERP,emeka.yilmaz.265,Create supplier,false
+Workspace,tess.vega.266,Member,false
+Workspace,tess.vega.266,Shared drives,false
+Travel,tess.vega.266,Book travel,false
+Source Control,tess.vega.266,Read code,false
+Source Control,tess.vega.266,Write code,false
+Data Warehouse,tess.vega.266,Query data,false
+Workspace,wren.ito.267,Member,false
+Workspace,wren.ito.267,Shared drives,false
+Travel,wren.ito.267,Book travel,false
+Source Control,wren.ito.267,Read code,false
+Cloud Console,wren.ito.267,View resources,false
+Cloud Console,wren.ito.267,Deploy,false
+Workspace,chen.okafor.268,Member,false
+Workspace,chen.okafor.268,Shared drives,false
+Travel,chen.okafor.268,Book travel,false
+HR System,chen.okafor.268,View employee,false
+HR System,chen.okafor.268,Run payroll,false
+Workspace,quinn.abbott.269,Member,false
+Workspace,quinn.abbott.269,Shared drives,false
+Travel,quinn.abbott.269,Book travel,false
+CRM,quinn.abbott.269,View customers,false
+Data Warehouse,quinn.abbott.269,Query data,false
+Workspace,leo.schmidt.270,Member,false
+Workspace,leo.schmidt.270,Shared drives,false
+Travel,leo.schmidt.270,Book travel,false
+Support Desk,leo.schmidt.270,Answer tickets,false
+Support Desk,leo.schmidt.270,Refund customer,false
+Workspace,sam.khan.271,Member,false
+Workspace,sam.khan.271,Shared drives,false
+Travel,sam.khan.271,Book travel,false
+Finance ERP,sam.khan.271,View ledger,false
+Finance ERP,sam.khan.271,Approve payment,false
+Workspace,grace.kaya.272,Member,false
+Workspace,grace.kaya.272,Shared drives,false
+Travel,grace.kaya.272,Book travel,false
+Source Control,grace.kaya.272,Read code,false
+Source Control,grace.kaya.272,Write code,false
+Cloud Console,grace.kaya.272,View resources,false
+Workspace,milo.torres.273,Member,false
+Workspace,milo.torres.273,Shared drives,false
+Travel,milo.torres.273,Book travel,false
+Source Control,milo.torres.273,Read code,false
+Cloud Console,milo.torres.273,View resources,false
+Cloud Console,milo.torres.273,Deploy,false
+Workspace,jonas.zhang.274,Member,false
+Workspace,jonas.zhang.274,Shared drives,false
+Travel,jonas.zhang.274,Book travel,false
+HR System,jonas.zhang.274,View employee,false
+HR System,jonas.zhang.274,Edit employee,false
+Workspace,ivan.ito.275,Member,false
+Workspace,ivan.ito.275,Shared drives,false
+Travel,ivan.ito.275,Book travel,false
+CRM,ivan.ito.275,View customers,false
+CRM,ivan.ito.275,Edit customers,false
+Workspace,felix.singh.276,Member,false
+Workspace,felix.singh.276,Shared drives,false
+Travel,felix.singh.276,Book travel,false
+Support Desk,felix.singh.276,Answer tickets,false
+Support Desk,felix.singh.276,Refund customer,false
+Workspace,ivan.bianchi.277,Member,false
+Workspace,ivan.bianchi.277,Shared drives,false
+Travel,ivan.bianchi.277,Book travel,false
+Finance ERP,ivan.bianchi.277,View ledger,false
+Finance ERP,ivan.bianchi.277,Post journal,false
+Workspace,yara.kaya.278,Member,false
+Workspace,yara.kaya.278,Shared drives,false
+Travel,yara.kaya.278,Book travel,false
+Source Control,yara.kaya.278,Read code,false
+Source Control,yara.kaya.278,Write code,false
+Cloud Console,yara.kaya.278,View resources,false
+Workspace,ivan.haddad.279,Member,false
+Workspace,ivan.haddad.279,Shared drives,false
+Travel,ivan.haddad.279,Book travel,false
+Source Control,ivan.haddad.279,Read code,false
+Cloud Console,ivan.haddad.279,View resources,false
+Cloud Console,ivan.haddad.279,Deploy,false
+Workspace,noah.moreau.280,Member,false
+Workspace,noah.moreau.280,Shared drives,false
+Travel,noah.moreau.280,Book travel,false
+HR System,noah.moreau.280,View employee,false
+HR System,noah.moreau.280,Run payroll,false
+Workspace,ivan.nakamura.281,Member,false
+Workspace,ivan.nakamura.281,Shared drives,false
+Travel,ivan.nakamura.281,Book travel,false
+CRM,ivan.nakamura.281,View customers,false
+Data Warehouse,ivan.nakamura.281,Query data,false
+Workspace,quinn.khan.282,Member,false
+Workspace,quinn.khan.282,Shared drives,false
+Travel,quinn.khan.282,Book travel,false
+Support Desk,quinn.khan.282,Answer tickets,false
+Support Desk,quinn.khan.282,Refund customer,false
+Workspace,emeka.murphy.283,Member,false
+Workspace,emeka.murphy.283,Shared drives,false
+Travel,emeka.murphy.283,Book travel,false
+Finance ERP,emeka.murphy.283,View ledger,false
+Finance ERP,emeka.murphy.283,Post journal,false
+Workspace,ben.rossi.284,Member,false
+Workspace,ben.rossi.284,Shared drives,false
+Travel,ben.rossi.284,Book travel,false
+Source Control,ben.rossi.284,Read code,false
+Source Control,ben.rossi.284,Write code,false
+Data Warehouse,ben.rossi.284,Query data,false
+Cloud Console,ben.rossi.284,Cloud admin,true
+Workspace,mei.zhang.285,Member,false
+Workspace,mei.zhang.285,Shared drives,false
+Travel,mei.zhang.285,Book travel,false
+Source Control,mei.zhang.285,Read code,false
+Cloud Console,mei.zhang.285,View resources,false
+Cloud Console,mei.zhang.285,Deploy,false
+Cloud Console,mei.zhang.285,Cloud admin,true
+Workspace,milo.olsen.286,Member,false
+Workspace,milo.olsen.286,Shared drives,false
+Travel,milo.olsen.286,Book travel,false
+HR System,milo.olsen.286,View employee,false
+HR System,milo.olsen.286,Edit employee,false
+Cloud Console,milo.olsen.286,Cloud admin,true
+Workspace,yusuf.wright.287,Member,false
+Workspace,yusuf.wright.287,Shared drives,false
+Travel,yusuf.wright.287,Book travel,false
+CRM,yusuf.wright.287,View customers,false
+Data Warehouse,yusuf.wright.287,Query data,false
+Cloud Console,yusuf.wright.287,Cloud admin,true
+Workspace,ben.novak.288,Member,false
+Workspace,ben.novak.288,Shared drives,false
+Travel,ben.novak.288,Book travel,false
+CRM,ben.novak.288,View customers,false
+Support Desk,ben.novak.288,Answer tickets,false
+Cloud Console,ben.novak.288,Cloud admin,true
+Workspace,noah.kaya.289,Member,false
+Workspace,noah.kaya.289,Shared drives,false
+Travel,noah.kaya.289,Book travel,false
+Finance ERP,noah.kaya.289,View ledger,false
+Finance ERP,noah.kaya.289,Post journal,false
+Cloud Console,noah.kaya.289,Cloud admin,true
+Workspace,felix.dubois.290,Member,false
+Workspace,felix.dubois.290,Shared drives,false
+Travel,felix.dubois.290,Book travel,false
+Source Control,felix.dubois.290,Read code,false
+Source Control,felix.dubois.290,Write code,false
+Cloud Console,felix.dubois.290,View resources,false
+Workspace,bella.hansen.291,Member,false
+Workspace,bella.hansen.291,Shared drives,false
+Travel,bella.hansen.291,Book travel,false
+Source Control,bella.hansen.291,Read code,false
+Cloud Console,bella.hansen.291,View resources,false
+Cloud Console,bella.hansen.291,Deploy,false
+Workspace,priya.petrov.292,Member,false
+Workspace,priya.petrov.292,Shared drives,false
+Travel,priya.petrov.292,Book travel,false
+HR System,priya.petrov.292,View employee,false
+HR System,priya.petrov.292,Run payroll,false
+Workspace,dana.nakamura.293,Member,false
+Workspace,dana.nakamura.293,Shared drives,false
+Travel,dana.nakamura.293,Book travel,false
+CRM,dana.nakamura.293,View customers,false
+CRM,dana.nakamura.293,Edit customers,false
+Workspace,carla.reyes.294,Member,false
+Workspace,carla.reyes.294,Shared drives,false
+Travel,carla.reyes.294,Book travel,false
+Support Desk,carla.reyes.294,Answer tickets,false
+Support Desk,carla.reyes.294,Refund customer,false
+Workspace,kavya.cohen.295,Member,false
+Workspace,kavya.cohen.295,Shared drives,false
+Travel,kavya.cohen.295,Book travel,false
+Finance ERP,kavya.cohen.295,View ledger,false
+Finance ERP,kavya.cohen.295,Create supplier,false
+Workspace,noah.haddad.296,Member,false
+Workspace,noah.haddad.296,Shared drives,false
+Travel,noah.haddad.296,Book travel,false
+Source Control,noah.haddad.296,Read code,false
+Source Control,noah.haddad.296,Write code,false
+Data Warehouse,noah.haddad.296,Query data,false
+Workspace,diego.ito.297,Member,false
+Workspace,diego.ito.297,Shared drives,false
+Travel,diego.ito.297,Book travel,false
+Source Control,diego.ito.297,Read code,false
+Cloud Console,diego.ito.297,View resources,false
+Cloud Console,diego.ito.297,Deploy,false
+Workspace,priya.reyes.298,Member,false
+Workspace,priya.reyes.298,Shared drives,false
+Travel,priya.reyes.298,Book travel,false
+HR System,priya.reyes.298,View employee,false
+HR System,priya.reyes.298,Edit employee,false
+Workspace,ada.kowalski.299,Member,false
+Workspace,ada.kowalski.299,Shared drives,false
+Travel,ada.kowalski.299,Book travel,false
+CRM,ada.kowalski.299,View customers,false
+CRM,ada.kowalski.299,Edit customers,false
+Workspace,emeka.larsen.300,Member,false
+Workspace,emeka.larsen.300,Shared drives,false
+Travel,emeka.larsen.300,Book travel,false
+CRM,emeka.larsen.300,View customers,false
+Support Desk,emeka.larsen.300,Answer tickets,false
+Workspace,quinn.hansen.301,Member,false
+Workspace,quinn.hansen.301,Shared drives,false
+Travel,quinn.hansen.301,Book travel,false
+Finance ERP,quinn.hansen.301,View ledger,false
+Finance ERP,quinn.hansen.301,Post journal,false
+Workspace,omar.kowalski.302,Member,false
+Workspace,omar.kowalski.302,Shared drives,false
+Travel,omar.kowalski.302,Book travel,false
+Source Control,omar.kowalski.302,Read code,false
+Source Control,omar.kowalski.302,Write code,false
+Data Warehouse,omar.kowalski.302,Query data,false
+Workspace,yara.reyes.303,Member,false
+Workspace,yara.reyes.303,Shared drives,false
+Travel,yara.reyes.303,Book travel,false
+Source Control,yara.reyes.303,Read code,false
+Cloud Console,yara.reyes.303,View resources,false
+Cloud Console,yara.reyes.303,Deploy,false
+Workspace,leo.bianchi.304,Member,false
+Workspace,leo.bianchi.304,Shared drives,false
+Travel,leo.bianchi.304,Book travel,false
+HR System,leo.bianchi.304,View employee,false
+HR System,leo.bianchi.304,Edit employee,false
+Workspace,sam.jensen.305,Member,false
+Workspace,sam.jensen.305,Shared drives,false
+Travel,sam.jensen.305,Book travel,false
+Support Desk,sam.jensen.305,Refund customer,false
+CRM,sam.jensen.305,Edit customers,false
+Workspace,leo.eriksen.306,Member,false
+Workspace,leo.eriksen.306,Shared drives,false
+Travel,leo.eriksen.306,Book travel,false
+Source Control,leo.eriksen.306,Write code,false
+Cloud Console,leo.eriksen.306,Deploy,false
+Workspace,kavya.moreau.307,Member,false
+Workspace,kavya.moreau.307,Shared drives,false
+Travel,kavya.moreau.307,Book travel,false
+HR System,kavya.moreau.307,Edit employee,false
+HR System,kavya.moreau.307,Run payroll,false
+Workspace,wren.banerjee.308,Member,false
+Workspace,wren.banerjee.308,Shared drives,false
+Travel,wren.banerjee.308,Book travel,false
+Finance ERP,wren.banerjee.308,Post journal,false
+Finance ERP,wren.banerjee.308,Approve payment,false
+Workspace,farah.fischer.309,Member,false
+Workspace,farah.fischer.309,Shared drives,false
+Travel,farah.fischer.309,Book travel,false
+Finance ERP,farah.fischer.309,Create supplier,false
+Finance ERP,farah.fischer.309,Approve payment,false
+Workspace,mei.mensah.310,Member,false
+Workspace,mei.mensah.310,Shared drives,false
+Travel,mei.mensah.310,Book travel,false
+HR System,mei.mensah.310,View employee,false
+HR System,mei.mensah.310,Run payroll,false
+Data Warehouse,mei.mensah.310,Warehouse admin,true
+Workspace,emeka.ito.311,Member,false
+Workspace,emeka.ito.311,Shared drives,false
+Travel,emeka.ito.311,Book travel,false
+CRM,emeka.ito.311,View customers,false
+CRM,emeka.ito.311,Edit customers,false
+HR System,emeka.ito.311,HR admin,true
+Workspace,kim.torres.312,Member,false
+Workspace,kim.torres.312,Shared drives,false
+Travel,kim.torres.312,Book travel,false
+CRM,kim.torres.312,View customers,false
+Support Desk,kim.torres.312,Answer tickets,false
+Source Control,kim.torres.312,Organisation owner,true
+Workspace,kavya.ito.313,Member,false
+Workspace,kavya.ito.313,Shared drives,false
+Travel,kavya.ito.313,Book travel,false
+Finance ERP,kavya.ito.313,View ledger,false
+Finance ERP,kavya.ito.313,Approve payment,false
+Cloud Console,kavya.ito.313,Cloud admin,true
+Workspace,priya.khan.314,Member,false
+Workspace,priya.khan.314,Shared drives,false
+Travel,priya.khan.314,Book travel,false
+Source Control,priya.khan.314,Read code,false
+Source Control,priya.khan.314,Write code,false
+Data Warehouse,priya.khan.314,Query data,false
+Finance ERP,priya.khan.314,ERP admin,true
+Workspace,wren.haddad.315,Member,false
+Workspace,wren.haddad.315,Shared drives,false
+Travel,wren.haddad.315,Book travel,false
+Source Control,wren.haddad.315,Read code,false
+Cloud Console,wren.haddad.315,View resources,false
+Cloud Console,wren.haddad.315,Deploy,false
+Workspace,milo.brooks.316,Member,false
+Workspace,milo.brooks.316,Shared drives,false
+Travel,milo.brooks.316,Book travel,false
+HR System,milo.brooks.316,View employee,false
+HR System,milo.brooks.316,Edit employee,false
+Workspace,leo.eriksen.317,Member,false
+Workspace,leo.eriksen.317,Shared drives,false
+Travel,leo.eriksen.317,Book travel,false
+CRM,leo.eriksen.317,View customers,false
+Data Warehouse,leo.eriksen.317,Query data,false
+Workspace,kavya.cohen.318,Member,false
+Workspace,kavya.cohen.318,Shared drives,false
+Travel,kavya.cohen.318,Book travel,false
+CRM,kavya.cohen.318,View customers,false
+Support Desk,kavya.cohen.318,Answer tickets,false
+Workspace,sofia.garcia.319,Member,false
+Workspace,sofia.garcia.319,Shared drives,false
+Travel,sofia.garcia.319,Book travel,false
+Finance ERP,sofia.garcia.319,View ledger,false
+Finance ERP,sofia.garcia.319,Approve payment,false
+Workspace,omar.haddad.320,Member,false
+Workspace,omar.haddad.320,Shared drives,false
+Travel,omar.haddad.320,Book travel,false
+Source Control,omar.haddad.320,Read code,false
+Source Control,omar.haddad.320,Write code,false
+Cloud Console,omar.haddad.320,View resources,false
+Data Warehouse,svc.backup,Query data,false
+Data Warehouse,svc.build,Query data,false
+Data Warehouse,svc.old-intern,Query data,false
+Data Warehouse,svc.report,Query data,false
+Data Warehouse,svc.test-user,Query data,false
+Data Warehouse,svc.retired,Query data,false
