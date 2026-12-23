@@ -8,6 +8,9 @@ x-app: &app
     DATABASE_URL: postgresql+psycopg://app:${APP_DB_PASSWORD:?run make demo}@db:5432/access_review
     SECRET_KEY: ${SECRET_KEY:?run make demo}
     COOKIE_SECURE: "false"
+    AI_PROVIDER: ${AI_PROVIDER:-}
+    AI_MODEL: ${AI_MODEL:-}
+    AI_API_KEY: ${AI_API_KEY:-}
 
 services:
   db:

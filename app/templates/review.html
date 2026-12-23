@@ -60,6 +60,18 @@
         <button type="button" class="button" data-copy-from="draft" data-copy-to="reason" hidden>Use this text</button>
       </div>
       {% endif %}
+      {% if ai_drafts_on and listed.is_flagged %}
+      <div class="panel" data-draft-from="/reviews/{{ listed.item.id }}/draft" hidden>
+        <h3>AI draft <span class="advice">AI advice</span></h3>
+        <p class="help">An outside AI service writes this from the evidence. It isn't told whose access this is. Check the text before you use it.</p>
+        <div hidden>
+          <p class="reason" id="ai-draft"></p>
+          <button type="button" class="button" data-copy-from="ai-draft" data-copy-to="reason" data-copy-marks="used-ai-draft" hidden>Use this draft</button>
+        </div>
+        <div class="actions"><button type="button" class="button">Write a draft</button> <span role="status"></span></div>
+        <input type="hidden" name="used_ai_draft" id="used-ai-draft" value="{{ typed.used_ai_draft }}">
+      </div>
+      {% endif %}
       <button class="button button-primary">Save decision</button>
     </form>
     {% else %}
@@ -69,7 +81,7 @@
     <h3>History</h3>
     <ol class="history">
       {% for decision, name in review.history %}
-      <li><strong>{{ words(decision.outcome) }}</strong> by {{ name }}, {{ decision.decided_at.strftime("%Y-%m-%d %H:%M") }} UTC{% if decision.reason %}<br><span class="reason">{{ decision.reason }}</span>{% endif %}</li>
+      <li><strong>{{ words(decision.outcome) }}</strong> by {{ name }}, {{ decision.decided_at.strftime("%Y-%m-%d %H:%M") }} UTC{% if decision.used_ai_draft %}, with an AI draft{% endif %}{% if decision.reason %}<br><span class="reason">{{ decision.reason }}</span>{% endif %}</li>
       {% endfor %}
     </ol>
     {% endif %}

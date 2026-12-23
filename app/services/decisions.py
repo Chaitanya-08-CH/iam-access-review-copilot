@@ -119,6 +119,7 @@ def save_decision(
     item_id: int,
     outcome: str,
     reason: str,
+    used_ai_draft: bool = False,
 ) -> None:
     # Locked first, so that the campaign can't close between the check and the save.
     audit.lock_organisation(db, organisation_id)
@@ -134,6 +135,7 @@ def save_decision(
         review_item_id=item_id,
         outcome=chosen.value,
         reason=clean_reason,
+        used_ai_draft=used_ai_draft and clean_reason is not None,
         decided_by=reviewer_id,
         decided_at=datetime.now(UTC),
     )

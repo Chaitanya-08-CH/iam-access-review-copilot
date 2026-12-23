@@ -123,6 +123,7 @@ legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 .tabs [aria-current] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
 .dialog { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; color: var(--ink); max-width: 440px; padding: 24px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.panel .actions { align-items: center; margin-top: 12px; }
 .pages { display: flex; gap: 16px; }
 
 .notice {
@@ -137,6 +138,8 @@ legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 .notice ul { margin-top: 0; }
 .notice-success { border-left-color: var(--ok); }
 .notice-error { border-left-color: var(--critical); }
+
+.advice { border: 1px solid var(--ink-muted); border-radius: 4px; color: var(--ink-muted); font-size: 13px; font-weight: 400; margin-left: 8px; padding: 0 8px; }
 
 .severity { font-weight: 600; white-space: nowrap; }
 .severity::before {

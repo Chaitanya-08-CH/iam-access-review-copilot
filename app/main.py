@@ -13,6 +13,8 @@ from app.routes import audit, auth, campaigns, health, home, password, reviews, 
 from app.security.access import check_every_route
 from app.security.headers import add_security_headers
 from app.security.rate_limit import RateLimiter
+from app.services import drafts
+from app.services.ai import build_provider
 from app.services.sign_in import FAILURES_PER_EMAIL, WINDOW_SECONDS, SignInLimits
 from app.templating import APP_DIR
 
@@ -43,6 +45,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.session_factory = build_session_factory(engine)
     app.state.sign_in_limits = SignInLimits()
     app.state.password_limiter = RateLimiter(FAILURES_PER_EMAIL, WINDOW_SECONDS)
+    app.state.ai_provider = build_provider(settings)
+    app.state.draft_limiter = RateLimiter(drafts.DRAFTS_PER_USER, drafts.WINDOW_SECONDS)
 
     app.middleware("http")(add_security_headers)
     register_error_handlers(app)

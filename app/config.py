@@ -1,7 +1,7 @@
 """Settings read from the environment. The app does not start if a required value is missing."""
 
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -23,12 +23,18 @@ def _is_postgresql(value: SecretStr) -> SecretStr:
 
 class Settings(BaseSettings):
     # hide_input_in_errors keeps secret values out of start-up error messages.
-    model_config = SettingsConfigDict(hide_input_in_errors=True, extra="ignore")
+    model_config = SettingsConfigDict(
+        hide_input_in_errors=True, extra="ignore", env_ignore_empty=True
+    )
 
     database_url: Annotated[SecretStr, AfterValidator(_is_postgresql)]
     secret_key: Annotated[SecretStr, AfterValidator(_long_enough)]
     cookie_secure: bool = True
     dormant_days: int = Field(default=90, ge=1)
+    # AI drafts are off unless all three are set.
+    ai_provider: Literal["anthropic"] | None = None
+    ai_model: str | None = None
+    ai_api_key: SecretStr | None = None
 
 
 @lru_cache

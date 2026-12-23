@@ -69,10 +69,10 @@ Blank `mfa_enabled` and `last_sign_in_on` mean the system gave no data. Write `n
 Every problem is listed with its file, row and column, up to the first 200, along with the total. An `employee_id` in accounts.csv that has no identity marks the account as orphaned; it is not an import error.
 
 ### Decision form
-`outcome` (`keep` or `revoke`), `reason`, `csrf_token`. Phase 7 adds `used_ai_draft`.
+`outcome` (`keep` or `revoke`), `reason`, `csrf_token`, and `used_ai_draft`, which is `1` if the reviewer copied an AI draft into the reason.
 
 ### Draft response
-Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavailable"}` with status 503.
+Success: `{"draft": "text", "source": "ai"}`. Failure: `{"error": "draft_unavailable"}` with status 503, or 429 after too many requests. AI being off counts as a failure. The other errors in section 5 return their normal page, for example 409 for an item that no check flagged.
 
 ### Evidence pack
 | File | Contents |

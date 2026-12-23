@@ -53,7 +53,7 @@ app/
   db.py              engine and session
   models/            tables
   routes/            one file per area
-  services/          imports, campaigns, decisions, evidence, audit, drafts
+  services/          imports, campaigns, decisions, evidence, audit, ai, drafts
   rules/             one file per rule, and the conflicts new organisations start with
   connectors/        one file per system, one shared interface
   jobs/              worker loop and one handler per job type
@@ -80,11 +80,12 @@ One session per request. Services commit once per action, with the audit event i
 
 ## 7. AI drafts and scores
 
-- Off unless `AI_PROVIDER`, `AI_MODEL` and `AI_API_KEY` are all set. The provider sits behind one small interface.
-- Sent: rule, entitlement, application, dates and flags. Not sent: names, emails, usernames or employee IDs.
+- Off unless `AI_PROVIDER`, `AI_MODEL` and `AI_API_KEY` are all set. The provider sits behind one small interface. The only one so far is `anthropic`, called through its official library, which handles sign-in, schemas and error types.
+- Sent: rule, entitlement, application, dates and flags. Not sent: names, emails, usernames or employee IDs. Entitlement and application names are sent as imported, so leave AI off if a system puts people's names in them.
 - Imported text is untrusted. It is passed as data, and the model has no tools.
 - The reply must match a schema and be 500 characters or fewer. Otherwise the template draft stays.
-- Timeout is 15 seconds with no automatic retry.
+- Drafts are asked for only on flagged items, because the text describes the findings. `used_ai_draft` is kept with the decision and is in the evidence pack.
+- Timeout is 15 seconds with no automatic retry. No database connection is held while waiting.
 - Scores use the same reduced data and run as a background job. The reply must hold a whole number from 0 to 100 and up to three reasons, each naming a fact that was sent. Anything else becomes "No score".
 - Scores live in their own table. The rules, decision and removal code never read it.
 - Each score stores the model and prompt version, so the evaluation can be repeated.

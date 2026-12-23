@@ -59,7 +59,7 @@ Each phase ends with a working, tested application. Phases 1 to 8 make release 1
 ## Phase 7: AI drafts (only if D2 is approved)
 - **Goal:** optional help with wording.
 - **Tasks:** 7.1 provider interface and one provider. 7.2 button and fallback.
-- **Modules:** `services/drafts.py`
+- **Modules:** `services/ai.py`, `services/drafts.py`
 - **Needs:** phase 5
 - **Database/API:** `/reviews/{id}/draft`
 - **Tests:** no personal fields sent, timeout, bad output, hostile imported text

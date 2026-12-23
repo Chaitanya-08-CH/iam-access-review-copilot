@@ -44,6 +44,36 @@ for (const copy of document.querySelectorAll("[data-copy-from]")) {
   copy.addEventListener("click", () => {
     target.value = [target.value.trim(), source.textContent].filter(Boolean).join("\n");
     target.dispatchEvent(new Event("input"));
+    if (copy.dataset.copyMarks) document.getElementById(copy.dataset.copyMarks).value = "1";
     target.focus();
+  });
+}
+
+// Asks for an AI draft. It is only shown. Using and saving it are separate steps.
+for (const panel of document.querySelectorAll("[data-draft-from]")) {
+  const result = panel.querySelector("div");
+  const draft = result.querySelector("p");
+  const ask = panel.querySelector(".actions button");
+  const status = panel.querySelector("[role=status]");
+  panel.hidden = false;
+  ask.addEventListener("click", async () => {
+    ask.disabled = true;
+    status.textContent = "Writing a draft";
+    try {
+      const token = panel.closest("form").elements.csrf_token.value;
+      const response = await fetch(panel.dataset.draftFrom, {
+        method: "POST",
+        body: new URLSearchParams({ csrf_token: token }),
+      });
+      // An expired session leads to the sign-in page, which isn't JSON and also ends up below.
+      const answer = await response.json();
+      if (!answer.draft) throw new Error(answer.error);
+      draft.textContent = answer.draft;
+      result.hidden = false;
+      status.textContent = "Draft ready.";
+    } catch {
+      status.textContent = "Draft not available. The standard text is still here.";
+    }
+    ask.disabled = false;
   });
 }

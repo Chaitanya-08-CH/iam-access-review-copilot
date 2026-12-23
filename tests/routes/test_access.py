@@ -45,6 +45,7 @@ EXPECTED: dict[tuple[str, str], frozenset[Role] | None] = {
     ("GET", "/reviews"): ADMIN_AND_REVIEWER,
     ("GET", "/reviews/{item_id}"): ADMIN_AND_REVIEWER,
     ("POST", "/reviews/{item_id}/decision"): ADMIN_AND_REVIEWER,
+    ("POST", "/reviews/{item_id}/draft"): ADMIN_AND_REVIEWER,
     ("GET", "/audit"): ADMIN_AND_AUDITOR,
 }
 PROTECTED = [(route, roles) for route, roles in EXPECTED.items() if roles is not None]
@@ -108,6 +109,10 @@ def test_each_role_can_open_only_its_routes(
             data["snapshot"] = str(snapshot_id)
         response = client.request(method, address, data=data)
         if role in roles:
+            if path.endswith("/draft"):
+                # Drafts are off, or this item has nothing to describe.
+                assert response.status_code in (409, 503)
+                continue
             # 409: the campaign has undecided items, so it can't be closed or exported yet.
             assert response.status_code in (200, 303, 409, 422), (method, path)
         else:
@@ -134,6 +139,7 @@ def test_signed_out_visitors_go_to_sign_in(client: TestClient, route: tuple[str,
         "/campaigns/new",
         "/campaigns/1/close",
         "/reviews/1/decision",
+        "/reviews/1/draft",
         "/users",
         "/users/1",
     ],

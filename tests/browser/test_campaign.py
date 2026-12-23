@@ -7,21 +7,44 @@ from collections.abc import Iterator
 
 import pytest
 import uvicorn
+from fastapi import FastAPI
 from playwright.sync_api import Browser, Page, expect, sync_playwright
+from pydantic import BaseModel
+from sqlalchemy import Engine
 
 from app.config import Settings
 from app.db import SessionFactory
 from app.main import create_app
 from app.models import Role
-from tests.campaigns import TOMORROW, company
+from app.services.ai import NoAnswer
+from tests.campaigns import TOMORROW, add_company, assignments, company, launch
 from tests.conftest import PASSWORD, DemoOrganisation
 
 
+class SlowProvider:
+    """Answers once the test says so, and then has no answer."""
+
+    def __init__(self) -> None:
+        self.may_answer = threading.Event()
+        self.answers = ["This person has left, but the account can <b>still</b> sign in."]
+
+    def ask[Answer: BaseModel](
+        self, instructions: str, data: str, answer_type: type[Answer]
+    ) -> Answer:
+        self.may_answer.wait(timeout=10)
+        if not self.answers:
+            raise NoAnswer("no more answers")
+        return answer_type.model_validate({"draft": self.answers.pop()})
+
+
 @pytest.fixture
-def address(settings: Settings) -> Iterator[str]:
-    server = uvicorn.Server(
-        uvicorn.Config(create_app(settings), host="127.0.0.1", port=0, log_level="warning")
-    )
+def app(settings: Settings) -> FastAPI:
+    return create_app(settings)
+
+
+@pytest.fixture
+def address(app: FastAPI) -> Iterator[str]:
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=0, log_level="warning"))
     thread = threading.Thread(target=server.run)
     thread.start()
     try:
@@ -101,3 +124,44 @@ def test_a_full_campaign(
     dialog.get_by_role("button", name="Close campaign").click()
     expect(admin.get_by_text("1 to revoke, 2 to keep")).to_be_visible()
     expect(admin.get_by_role("button", name="Close campaign")).to_have_count(0)
+
+
+def test_an_ai_draft(
+    alpha: DemoOrganisation,
+    factory: SessionFactory,
+    superuser: Engine,
+    app: FastAPI,
+    address: str,
+    browser: Browser,
+) -> None:
+    provider = SlowProvider()
+    app.state.ai_provider = provider
+    items = assignments(superuser, launch(factory, alpha, add_company(factory, alpha)))
+    page = sign_in(browser, address, alpha.email(Role.REVIEWER))
+    page.goto(f"/reviews/{items['omar: Read'][0]}")
+    reason = page.get_by_label("Reason")
+    reason.fill("Typed by hand.")
+    write = page.get_by_role("button", name="Write a draft")
+    use = page.get_by_role("button", name="Use this draft")
+    expect(use).to_be_hidden()
+
+    write.click()
+    expect(page.get_by_text("Writing a draft")).to_be_visible()
+    expect(write).to_be_disabled()
+    provider.may_answer.set()
+    expect(page.get_by_text("can <b>still</b> sign in.")).to_be_visible()
+    expect(reason).to_have_value("Typed by hand.")
+
+    use.click()
+    expect(reason).to_have_value(
+        "Typed by hand.\nThis person has left, but the account can <b>still</b> sign in."
+    )
+    write.click()
+    expect(
+        page.get_by_text("Draft not available. The standard text is still here.")
+    ).to_be_visible()
+    expect(page.get_by_role("button", name="Use this text")).to_be_visible()
+    page.get_by_role("radio", name="Revoke").check()
+    page.get_by_role("button", name="Save decision").click()
+    page.goto(f"/reviews/{items['omar: Read'][0]}")
+    expect(page.get_by_text("with an AI draft")).to_be_visible()

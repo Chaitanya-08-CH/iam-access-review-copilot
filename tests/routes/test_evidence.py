@@ -56,6 +56,7 @@ def closed(
             item_id=omar,
             outcome="keep",
             reason="=HYPERLINK(1) for Zoë",
+            used_ai_draft=True,
         )
     decide_all(factory, alpha, campaign_id, frozenset({omar}))
     close(factory, alpha, campaign_id)
@@ -92,8 +93,13 @@ def test_the_pack_holds_the_whole_story(closed: Closed) -> None:
     rows = read_rows(files["decisions.csv"])
     assert len(rows) == 9  # eight items, one of them decided twice
     assert [
-        (row["outcome"], row["reason"], row["final"]) for row in rows if row["username"] == "omar"
-    ] == [("keep", "'=HYPERLINK(1) for Zoë", "false"), ("revoke", REASON, "true")]
+        (row["outcome"], row["reason"], row["used_ai_draft"], row["final"])
+        for row in rows
+        if row["username"] == "omar"
+    ] == [
+        ("keep", "'=HYPERLINK(1) for Zoë", "true", "false"),
+        ("revoke", REASON, "false", "true"),
+    ]
     assert {(row["rule"], row["username"]) for row in read_rows(files["findings.csv"])} == {
         ("LEAVER_ACTIVE", "omar"),
         ("ORPHAN_ACCOUNT", "robot"),

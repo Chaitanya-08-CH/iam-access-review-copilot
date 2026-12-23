@@ -89,8 +89,14 @@ def superuser(database: tuple[str, Engine]) -> Engine:
 
 @pytest.fixture
 def settings(database: tuple[str, Engine]) -> Iterator[Settings]:
+    # AI is turned off here, so that a key in the developer's own environment is never used.
     yield Settings(
-        database_url=SecretStr(database[0]), secret_key=SecretStr("x" * 32), cookie_secure=False
+        database_url=SecretStr(database[0]),
+        secret_key=SecretStr("x" * 32),
+        cookie_secure=False,
+        ai_provider=None,
+        ai_model=None,
+        ai_api_key=None,
     )
     with database[1].begin() as connection:
         # Skips the append-only trigger for this one transaction.
