@@ -8,7 +8,7 @@ from collections.abc import Iterator
 import pytest
 import uvicorn
 from fastapi import FastAPI
-from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 from app.config import Settings
 from app.main import create_app
@@ -52,4 +52,6 @@ def sign_in(browser: Browser, address: str, email: str, width: int = 1280) -> Pa
     page.get_by_label("Email").fill(email)
     page.get_by_label("Password").fill(PASSWORD)
     page.get_by_role("button", name="Sign in").click()
+    # Without this, the next key press could still go to the sign-in page.
+    expect(page.get_by_role("button", name="Sign out")).to_be_visible()
     return page
